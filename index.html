@@ -3706,7 +3706,37 @@ guests  # {"Ana", "Raj", "Mei", "Lee", "Zoe"}
 a new list, set or dict : *comprehension*
 an action on each item, such as print, save or send : *plain loop*
 ~~~
-Use a loop when you need break, several steps for each item, or more than two for and if parts. If you cannot read it in one go, split it.
+The other reason is readability. If you cannot read it in one go, write a loop and name each step.
+```
+orders = {"Ana": [12, 80], "Raj": [5, 45], "test": [99]}
+["big" if p > 50 else "small" for who, prices in orders.items() if who != "test" for p in prices if p > 10]  # ["small", "big", "small"], hard to read
+sizes = []
+for who, prices in orders.items():
+    if who == "test":
+        continue
+    for p in prices:
+        if p > 10:
+            size = "big" if p > 50 else "small"
+            sizes.append(size)
+sizes  # ["small", "big", "small"], the same result
+```
+~~~ strip: How much fits in one line
+one for, one if : *comprehension*
+two fors : *comprehension* // once you know the order
+two fors, several ifs and an if else : !comprehension! // too much, use a loop
+break, try or several steps per item : *loop*
+~~~
+A comprehension holds only expressions, so try and break cannot go inside it. One bad value stops the whole thing. A loop can skip it.
+```
+[int(t) for t in ["21", "n/a", "19"]]  # ValueError, and no list at all
+temps = []
+for t in ["21", "n/a", "19"]:
+    try:
+        temps.append(int(t))
+    except ValueError:
+        pass
+temps  # [21, 19], the bad one is skipped
+```
 
 ## Solving and debugging
 
