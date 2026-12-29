@@ -1,0 +1,3911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Cheatsheet</title>
+<meta name="claude:search" content="A Python cheatsheet and interview revision guide. Search or browse short entries on strings, booleans, loops, lists, tuples, dictionaries, sets, nested data and comprehensions, each with runnable examples, results and diagrams. A button shows interview entries only. Also called a Python cheat sheet or study notes.">
+<meta name="description" content="A running Python cheatsheet with short examples, results and interview notes.">
+<style>
+:root{
+  --paper:#f3f5f1; --card:#fbfcfa; --ink:#18231e; --soft:#56635c; --line:#d5dcd4;
+  --accent:#0b5f4f; --good:#0b5f4f; --bad:#a92a1c; --mark:#f4cf57; --markink:#3b2e00;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:"Avenir Next",Avenir,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --paper:#111815; --card:#18211d; --ink:#e6ece7; --soft:#9aa9a0; --line:#2c3933;
+  --accent:#6fcdb6; --good:#7fd6c0; --bad:#ff9b8a; --mark:#d9b03c; --markink:#1d1600;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{max-width:1120px;margin:auto;padding:12px 24px;display:flex;gap:12px;align-items:center}
+h1{font-size:19px;margin:0 auto 0 0;letter-spacing:-.01em;white-space:nowrap}
+#q{width:min(340px,40vw);height:40px;padding:0 12px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.btn{height:40px;padding:0 13px;background:none;border:1px solid var(--line);border-radius:6px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"]{background:var(--mark);border-color:var(--mark);color:var(--markink)}
+.wrap{max-width:1120px;margin:auto;padding:28px 24px 80px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px}
+nav{position:sticky;top:92px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35}
+nav a{display:block;padding:5px 0;color:var(--soft);text-decoration:none}
+nav a:hover{color:var(--accent)}
+nav a.top{color:var(--ink);font-weight:600;margin-top:16px}
+nav a.top:first-child{margin-top:0}
+h2{font-size:27px;line-height:1.2;letter-spacing:-.02em;margin:52px 0 6px;text-wrap:balance}
+section:first-of-type h2{margin-top:0}
+.entry{padding:20px 0 22px;border-top:1px solid var(--line)}
+h2 + .entry,.lead + .entry{margin-top:14px}
+h3{font-size:18px;line-height:1.3;margin:0 0 6px}
+h3.code{font:600 15px/1.4 var(--mono)}
+h3 a{text-decoration:none}
+h3 a:hover{color:var(--accent)}
+.imp{display:inline-block;margin-left:8px;padding:1px 7px;background:var(--mark);color:var(--markink);border-radius:3px;font:600 12px/1.5 var(--sans);vertical-align:2px}
+p{margin:0 0 10px;max-width:66ch}
+.rule{padding:9px 14px;background:var(--mark);color:var(--markink);border-radius:6px}
+.lead{color:var(--soft)}
+.block{position:relative;margin:0 0 14px;background:var(--card);border:1px solid var(--line);border-radius:6px;font:14px/1.6 var(--mono);overflow-x:auto}
+.block:last-child{margin-bottom:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44%);gap:20px;padding:5px 14px}
+.row:first-child{padding-top:10px}.row:last-child{padding-bottom:10px}
+.row span{white-space:pre-wrap;overflow-wrap:anywhere}
+.out{color:var(--good)}
+.out.err{color:var(--bad)}
+.row.solo{grid-template-columns:minmax(0,1fr)}
+.row.note{color:var(--soft)}
+.copy{position:absolute;right:6px;top:6px;padding:2px 9px;font:12px/1.7 var(--sans);background:var(--card);border:1px solid var(--line);border-radius:4px;cursor:pointer;opacity:0}
+.block:hover .copy,.copy:focus-visible{opacity:1}
+figure{margin:0 0 14px;overflow-x:auto}
+figure:last-child{margin-bottom:0}
+figcaption{font-size:14px;color:var(--soft);margin-bottom:6px}
+figure svg{display:block;max-width:100%;height:auto;font:14px var(--mono)}
+figure .nm{fill:none;stroke:var(--accent);stroke-width:1.5}
+figure .ob{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
+figure text{fill:var(--ink)}
+figure .ix{fill:var(--soft);font-size:11px}
+figure .ar{fill:none;stroke:var(--accent);stroke-width:1.5}
+figure .on{fill:var(--accent);stroke:var(--ink);stroke-width:1.5}
+figure .bad{fill:none;stroke:var(--bad);stroke-width:1.5;stroke-dasharray:4 3}
+figure .off{fill:none;stroke:var(--line);stroke-width:1.5}
+figure text.ton{fill:var(--paper)}
+figure text.tbad{fill:var(--bad)}
+figure text.toff{fill:var(--soft)}
+figure .lb{fill:var(--soft);font-size:13px}
+figure .nt{fill:var(--good);font:13px var(--sans)}
+figure .ln{stroke:var(--accent);stroke-width:1.5}
+figure .hd,figure .dt{fill:var(--accent)}
+#none{display:none;color:var(--soft)}
+[hidden]{display:none!important}
+@media (max-width:820px){
+  .bar{flex-wrap:wrap;padding:10px 16px}
+  h1{flex:1 0 100%}
+  #q{flex:1;width:auto;min-width:0}
+  .wrap{grid-template-columns:minmax(0,1fr);padding:22px 16px 60px}
+  nav{display:none}
+  html{scroll-padding-top:124px}
+  .row{grid-template-columns:minmax(0,1fr);gap:0}
+  .out{padding-left:16px}
+}
+@media (hover:none){.copy{opacity:1;position:static;display:block;margin:0 0 8px 12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,nav,.copy{display:none!important}.wrap{display:block;padding:0}.entry{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <h1>Python Cheatsheet</h1>
+  <input id="q" type="search" placeholder="Search, or press /" aria-label="Search the cheatsheet" autocomplete="off">
+  <button class="btn" id="imp" aria-pressed="false">Interview only</button>
+  <button class="btn" id="theme">Dark</button>
+</div></header>
+<div class="wrap">
+  <nav aria-label="Contents"></nav>
+  <main><p id="none">Nothing matches. Try a method name such as split, or an error such as TypeError.</p></main>
+</div>
+
+<!--
+HOW TO ADD AN ENTRY: edit the text below. No build step.
+  ## Section          ### Entry title         ### ! Entry title  (interview entry)
+  ### `code` title    plain text = paragraph  ``` starts and ends a code block
+  In code, two spaces then # puts the text in the result column.
+  Pointer diagram:    ~~~ caption   starts it, ~~~ ends it. One object per line:
+    a, b -> 1 | 2     two names, one list      s => "sun"   a single value
+    a -> @p | 3       a cell that points to an inner list     @p : 1 | 2   that inner list
+  RULE: text          a highlighted rule
+  Two circles:        ~~~ venn: caption    then   left name , right name
+    only left , both , only right     then per picture   code : LBR letters to fill : title
+  Strip diagram:      ~~~ strip: caption   starts it. One row per line:
+    label : 1 | *2* | !3! | ~4~ | _   // note     *lit*  !left out!  ~skipped~  _ gap
+    . label : 0 | 1   small plain text            =   lines joining the rows above and below
+-->
+<script type="text/plain" id="content">
+## Joining and repeating strings
+
+### Join with + and repeat with *
++ joins two strings into a new one, which is called concatenation. * repeats a string a whole number of times.
+```
+"rain" + "bow"  # "rainbow"
+"ha" * 3  # "hahaha"
+```
+
+### Spaces are your job
+Neither operator adds a space for you.
+```
+"ice" + "cream"  # "icecream"
+"ice" + " " + "cream"  # "ice cream"
+"go " * 3 + "team"  # "go go go team"
+```
+
+### Strings only join to strings
+To put a number into text, convert it with str() or use an f-string.
+```
+floor = 12
+"Floor: " + floor  # TypeError
+"Floor: " + str(floor)  # "Floor: 12"
+f"Floor: {floor}"  # "Floor: 12"
+print("Floor:", floor)  # prints Floor: 12
+```
+With a comma, print() converts the number and adds the space for you.
+
+### Quotes decide what the operator does
+```
+4 + 2  # 6
+"4" + "2"  # "42"
+"4" * 2  # "44"
+"ha" * 1.5  # TypeError, needs a whole number
+```
+
+## String methods
+In every entry, s is the string you are working on.
+
+### `s.lower()   s.upper()`
+A copy in all lowercase or all uppercase.
+```
+"Austin".lower()  # "austin"
+"Austin".upper()  # "AUSTIN"
+```
+
+### `s.title()`
+Capitalizes each word and lowercases the rest. It also capitalizes after an apostrophe.
+```
+"the great gatsby".title()  # "The Great Gatsby"
+"it's late".title()  # "It'S Late"
+```
+
+### `s.strip()   s.lstrip()   s.rstrip()`
+Removes whitespace (spaces, tabs, newlines) from both ends, the left end only, or the right end only.
+```
+"  mango ".strip()  # "mango"
+"  mango ".lstrip()  # "mango "
+"  mango ".rstrip()  # "  mango"
+```
+~~~ strip: Each dot is a space
+original : · | · | mango | ·
+strip() : _ | _ | mango
+lstrip() : _ | _ | mango | ·
+rstrip() : · | · | mango
+~~~
+
+### `s.replace(old, new)`
+A copy with every old swapped for new. Pass a count to limit how many.
+```
+"2026/12/26".replace("/", ".")  # "2026.12.26"
+"2026/12/26".replace("/", ".", 1)  # "2026.12/26"
+```
+
+### `s.split(sep)`
+A list of the pieces between separators.
+```
+"red;green;blue".split(";")  # ["red", "green", "blue"]
+```
+~~~ strip: split cuts at each separator and drops it
+text : red | !;! | green | !;! | blue
+=
+list : "red" | _ | "green" | _ | "blue"
+~~~
+With no argument, it cuts on any run of spaces, tabs or newlines and ignores the ends. That is not the same as split(" "), which cuts at every single space and leaves empty strings.
+```
+"  to \t be\n".split()  # ["to", "be"]
+"  to be ".split(" ")  # ["", "", "to", "be", ""]
+```
+
+### ! Letters or words: list(text) and text.split()
+list(text) gives every character, spaces included. text.split() gives the words, and it is already a list.
+```
+memo = "so far so good"
+list(memo)[:4]  # ["s", "o", " ", "f"]
+memo.split()  # ["so", "far", "so", "good"]
+list(memo.split()) == memo.split()  # True, list() adds nothing here
+[memo]  # ["so far so good"], brackets make a list of one item
+```
+~~~ strip: The same text, two ways to cut it
+list("so far") : s | o | ~space~ | f | a | r
+"so far".split() : so | far
+~~~
+The same choice decides what you count.
+```
+len(memo)  # 14, characters
+len(memo.split())  # 4, words
+len(set(memo.split()))  # 3, different words
+len(set(memo))  # 8, different characters, the space is one of them
+```
+
+### `sep.join(pieces)`
+Glues strings into one, with sep between them. It is called on the separator, and the list goes inside the parentheses.
+```
+tags = ["sql", "python", "ml"]
+", ".join(tags)  # "sql, python, ml"
+"".join(tags)  # "sqlpythonml"
+```
+~~~ strip: join puts the separator between the pieces
+list : "sql" | _ | "python" | _ | "ml"
+=
+text : sql | *,* | python | *,* | ml
+~~~
+The dot inside the quotes is a separator. The dot after the quotes calls the method. Joins can be nested, but an f-string is easier to read for a fixed pattern.
+```
+folder, name, ext = "data", "sales", "csv"
+".".join([name, ext])  # "sales.csv"
+"/".join([folder, ".".join([name, ext])])  # "data/sales.csv"
+f"{folder}/{name}.{ext}"  # "data/sales.csv"
+```
+What goes wrong:
+```
+"."join([name, ext])  # SyntaxError, the second dot is missing
+tags.join(", ")  # AttributeError, lists have no join
+", ".join([1, 2])  # TypeError, every piece must be a string
+"/".join("cat")  # "c/a/t", a string is joined letter by letter
+```
+
+### `s.count(sub)`
+How many times sub appears, without overlaps.
+```
+"pepper".count("p")  # 3
+"aaaa".count("aa")  # 2
+```
+
+### `s.startswith(p)   s.endswith(p)`
+True or False.
+```
+"invoice_07".startswith("inv")  # True
+"photo.png".endswith(".jpg")  # False
+```
+
+### Checks that give True or False: isdigit, isalpha and others
+Each one asks whether every character passes. An empty string gives False for all of these.
+```
+"78701".isdigit()  # True, all digits
+"Maya".isalpha()  # True, all letters
+"Maya Rao".isalpha()  # False, a space is not a letter
+"room12".isalnum()  # True, letters or digits
+"room 12".isalnum()  # False
+" \t".isspace()  # True, all whitespace
+"".isdigit()  # False
+```
+The case checks look only at the letters, and need at least one.
+```
+"B2B".isupper()  # True, the 2 is ignored
+"b2b".islower()  # True
+"42".isupper()  # False, no letters
+"Red Fox".istitle()  # True
+```
+isidentifier tells you whether text could be a variable name.
+```
+"total_1".isidentifier()  # True
+"1_total".isidentifier()  # False, cannot start with a digit
+```
+
+### isdigit is not a number check
+It rejects decimals and signs, because a dot, plus or minus is not a digit. Try the conversion instead.
+```
+"3.5".isdigit()  # False
+"+4".isdigit()  # False
+def is_number(text):
+    try:
+        float(text)
+        return True
+    except ValueError:
+        return False
+is_number("3.5")  # True
+is_number("+4")  # True
+is_number("4 kg")  # False
+```
+It also accepts characters that int() cannot read. isdecimal is stricter.
+```
+"²".isdigit()  # True
+int("²")  # ValueError
+"²".isdecimal()  # False
+```
+
+## Using string methods well
+
+### Strings never change in place
+Each method returns a new value. Assign the result or it is lost.
+```
+town = "  Dallas "
+town.strip()  # "Dallas", then thrown away
+town  # "  Dallas "
+town = town.strip()  # "Dallas"
+```
+
+### Jupyter can hide that mistake
+A notebook displays the value of the last line in a cell, so an unsaved result looks like it worked.
+```
+# Cell 1
+team = "falcons"
+team.upper()  # "FALCONS" is displayed
+# Cell 2
+print(team)  # prints falcons
+```
+Rerunning a cell also repeats any reassignment in it.
+```
+# Cell 1
+label = "draft"
+# Cell 2, run twice
+label = label + "!"
+label = label + "!"  # "draft!!"
+```
+
+### Searching: in, not in, find and index
+Use in for a yes or no answer. It is case sensitive.
+```
+path = "reports/summary.csv"
+"summary" in path  # True
+"Summary" in path  # False
+"Summary".lower() in path.lower()  # True, ignores case
+"draft" not in path  # True
+```
+in matches any run of characters, not whole words. Split first to match a word. The left side must be text.
+```
+"rent" in "current bill"  # True, inside current
+"rent" in "current bill".split()  # False, no such word
+"" in "current bill"  # True, empty text is in every string
+5 in "250"  # TypeError
+"5" in "250"  # True
+```
+To look for several pieces, use any or all.
+```
+note = "late fee waived"
+any(w in note for w in ["fee", "fine"])  # True
+all(w in note for w in ["fee", "fine"])  # False
+```
+Use find or index for the position. They differ only when the piece is missing.
+```
+path.find("/")  # 7
+path.index("/")  # 7
+path.find("?")  # -1, code carries on
+path.index("?")  # ValueError, code stops
+```
+~~~ strip: find and index give the position of the first match
+. position : 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
+path starts : r | e | p | o | r | t | s | */* | s | u | m
+~~~
+Never use find as a yes or no test. 0 counts as False and -1 counts as True.
+```
+bool(path.find("reports"))  # False, but it is there at 0
+bool(path.find("?"))  # True, but it is missing
+```
+-1 is also a valid index, so slicing with it quietly drops the last character. Check with in first.
+```
+f = "notes"
+f[:f.find(".")]  # "note"
+f[:f.find(".")] if "." in f else f  # "notes"
+```
+
+## Comparing strings
+
+### == needs exactly the same characters
+Case counts. Convert both sides to lowercase to ignore it.
+```
+"Texas" == "texas"  # False
+"Texas".lower() == "TEXAS".lower()  # True
+```
+
+### Order goes by character code
+Every character has a number, which ord() gives you. Python walks both strings from position 0, and the first position that differs decides. If one string runs out first, the shorter one is smaller.
+```
+ord("c")  # 99
+ord("d")  # 100
+"cat" < "dog"  # True, c is before d
+"card" < "care"  # True, decided at position 3
+"car" < "card"  # True, the shorter one runs out first
+```
+~~~ strip: The first position that differs decides
+. position : 0 | 1 | 2 | 3
+"card" : c | a | r | *d*
+=
+"care" : c | a | r | *e*
+. code : _ | _ | _ | 100 and 101
+~~~
+
+### Capitals come before lowercase
+Every capital A to Z has a smaller code than every lowercase a to z, so the order is not truly alphabetical. Sort with key=str.lower to fix it.
+```
+ord("Z")  # 90
+ord("a")  # 97
+"Zebra" < "ant"  # True
+sorted(["pear", "Kiwi", "fig"])  # ["Kiwi", "fig", "pear"]
+sorted(["pear", "Kiwi", "fig"], key=str.lower)  # ["fig", "Kiwi", "pear"]
+```
+
+### Numbers stored as text compare as text
+Only the first differing character matters, so the size of the number is ignored. Convert to int first.
+```
+"25" < "3"  # True, 2 is before 3
+int("25") < int("3")  # False
+sorted(["25", "3", "100"])  # ["100", "25", "3"]
+sorted(["25", "3", "100"], key=int)  # ["3", "25", "100"]
+"25" < 3  # TypeError, text and number do not mix
+```
+== is quieter. It gives False with no error, so convert typed text first. input() always gives text.
+```
+guess = "42"
+guess == 42  # False, no warning
+int(guess) == 42  # True
+int("4.2")  # ValueError, use float() for decimals
+```
+Text dates sort correctly only as year, month, day with leading zeros.
+```
+"2026-03-09" < "2026-12-01"  # True, correct
+"3/9/2026" < "12/1/2026"  # False, wrong
+```
+
+## f-strings
+
+### Put values into text
+Put an f before the quotes. Python works out anything inside { } and writes the result into the text.
+```
+dish, cost, bowls = "ramen", 4.5, 3
+f"{bowls} bowls of {dish}"  # "3 bowls of ramen"
+f"Half price: {cost / 2}"  # "Half price: 2.25"
+f"{len(dish)} letters"  # "5 letters"
+```
+When several values go into one piece of text, an f-string beats +. You see the finished shape, and numbers need no str().
+```
+room, level, guest = 204, 2, "Mia"
+"Room " + str(room) + ", level " + str(level) + ": " + guest  # "Room 204, level 2: Mia"
+f"Room {room}, level {level}: {guest}"  # "Room 204, level 2: Mia"
+```
+~~~ strip: Only the parts in braces are replaced
+f-string : Room | *{room}* | , level | *{level}* | : | *{guest}*
+=
+result : Room | *204* | , level | *2* | : | *Mia*
+~~~
+Split a long one across lines inside parentheses. Every line that has braces needs its own f. Double the braces to show a real one.
+```
+note = (f"Room {room}, "
+        f"level {level}")
+note  # "Room 204, level 2"
+f"{{room}} is {room}"  # "{room} is 204"
+```
+
+### Format specs
+Add a colon and a format spec to control how the value looks. Padding sets a minimum width, so longer values are never cut.
+```
+f"{13.5:.2f}"  # "13.50", exactly 2 decimals
+f"{48250:,}"  # "48,250", commas between thousands
+f"{48250.5:,.2f}"  # "48,250.50", commas and 2 decimals
+f"{0.873:.1%}"  # "87.3%", times 100 with a percent sign
+f"{'tea':>8}"  # "     tea", aligned right in 8
+f"{'tea':<8}"  # "tea     ", aligned left in 8
+f"{'tea':^8}"  # "  tea   ", centered in 8
+f"{4.5:>9.2f}"  # "     4.50", right in 9 with 2 decimals
+```
+~~~ strip: The same width of 8, aligned three ways. Each dot is a space
+>8 : · | · | · | · | · | t | e | a
+<8 : t | e | a | · | · | · | · | ·
+^8 : · | · | t | e | a | · | · | ·
+~~~
+
+### Expression first, then the format
+The order inside the braces is {expression:format}. A symbol such as $ is plain text, so it goes outside.
+```
+hours, rate = 12, 85.5
+f"${hours * rate:,.2f}"  # "$1,026.00"
+f"${hours * rate}:.2f"  # "$1026.0:.2f", format printed as text
+f"{$hours * rate:.2f}"  # SyntaxError
+f"${hours * rate: .2f}"  # "$ 1026.00", the space is kept
+```
+~~~ strip: Reading {4.5:>9.2f} from left to right
+{4.5:>9.2f} : *4.5* | : | > | 9 | .2 | f
+. value | format starts | align right | total width | 2 decimals | fixed point
+~~~
+
+### f-string slips
+```
+"Hot {dish}"  # "Hot {dish}", the f is missing
+f"{cost:.2f}" + 1  # TypeError, the result is a string
+f"{dish:.2f}"  # ValueError, .2f needs a number
+f"{cost=}"  # "cost=4.5", handy for debugging
+```
+
+## String questions in interviews
+
+### ! Reverse a string
+The step of -1 walks backwards. A blank start and stop mean the whole string, so it runs from the last character to the first.
+```
+"stressed"[::-1]  # "desserts"
+```
+~~~ strip: Step -1 reads from the end to the start
+. position : 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7
+"stressed" : s | t | r | e | s | s | e | d
+[::-1] : d | e | s | s | e | r | t | s
+. read from : 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0
+~~~
+
+### ! Check a palindrome
+A palindrome reads the same backwards, so compare the string with its reverse.
+```
+word = "rotator"
+word == word[::-1]  # True
+```
+Ask whether case, spaces and punctuation count. If they do not, clean the text first.
+```
+text = "Never odd or even"
+clean = "".join(c for c in text.lower() if c.isalnum())
+clean == clean[::-1]  # True
+```
+If slicing is not allowed, compare from both ends. Both versions take O(n) time, but this one makes no copy, so it uses O(1) memory instead of O(n).
+```
+def is_palindrome(s):
+    left, right = 0, len(s) - 1
+    while left < right:
+        if s[left] != s[right]:
+            return False
+        left += 1
+        right -= 1
+    return True
+is_palindrome("rotator")  # True
+```
+~~~ strip: left and right move toward the middle
+. position : 0 | 1 | 2 | 3 | 4 | 5 | 6
+pass 1 : *r* | o | t | a | t | o | *r* // match
+pass 2 : r | *o* | t | a | t | *o* | r // match
+pass 3 : r | o | *t* | a | *t* | o | r // match
+result : r | o | t | *a* | t | o | r // True, they met
+~~~
+
+### ! Reverse the order of words
+Split the sentence, reverse the list, join it with spaces.
+```
+line = "ship small changes"
+" ".join(line.split()[::-1])  # "changes small ship"
+line[::-1]  # "segnahc llams pihs", reverses letters
+" ".join(line.split().reverse())  # TypeError, reverse() returns None
+```
+~~~ strip: split, reverse, join
+split : "ship" | "small" | "changes"
+[::-1] : "changes" | "small" | "ship"
+join : changes | small | ship
+~~~
+
+### ! Change one character
+You cannot, because strings are immutable. Build a new string from slices instead.
+```
+s = "bold"
+s[1] = "a"  # TypeError
+s[:1] + "a" + s[2:]  # "bald"
+```
+~~~ strip: A new string is built around the changed character
+. position : 0 | 1 | 2 | 3
+s : b | !o! | l | d
+=
+new : b | *a* | l | d
+~~~
+replace also works, but it goes by value, not position, so it changes every match unless you pass a count.
+To change many characters, convert to a list once, edit it, then join.
+```
+chars = list("cool")
+chars[0], chars[3] = "p", "r"
+"".join(chars)  # "poor"
+```
+
+### ! Build a long string from many pieces
+Each + can copy everything built so far, so a loop can take O(n²) time in total. Collect the pieces in a list and join once, which is O(n).
+```
+pieces = []
+for n in range(1, 4):
+    pieces.append(f"row{n}")
+",".join(pieces)  # "row1,row2,row3"
+```
+
+## Slices and paths
+
+### Expecting a slice to include its stop
+The stop is the first position not taken.
+```
+"monday"[0:2]  # "mo"
+"monday"[:3]  # "mon"
+```
+
+### Backslashes in a Windows path
+\t is a tab and \n is a newline. Double the backslash or use a raw string.
+```
+len("C:\temp")  # 6, the \t became one tab
+len("C:\\temp")  # 7
+len(r"C:\temp")  # 7
+```
+
+## Numbers
+
+### Compare floats with math.isclose
+Most decimals cannot be stored exactly in binary, so a result can be off by a tiny amount. Do not compare floats with ==.
+```
+import math
+1.1 + 2.2  # 3.3000000000000003
+1.1 + 2.2 == 3.3  # False
+math.isclose(1.1 + 2.2, 3.3)  # True
+```
+Fractions built from powers of 2, such as halves and quarters, are exact.
+```
+0.5 + 0.25 == 0.75  # True
+```
+isclose uses a relative tolerance of 1e-09 by default, which fails when you compare with 0. Pass abs_tol for that.
+```
+math.isclose(1e-12, 0)  # False
+math.isclose(1e-12, 0, abs_tol=1e-9)  # True
+```
+For money, use Decimal and build it from strings.
+```
+from decimal import Decimal
+Decimal("1.10") + Decimal("2.20") == Decimal("3.30")  # True
+Decimal(1.1) == Decimal("1.1")  # False, the float was already off
+```
+
+### ! Division and rounding surprises
+```
+8 / 2  # 4.0, / always gives a float
+7 // 2  # 3
+-7 // 2  # -4, // rounds down, not toward 0
+int(-3.7)  # -3, int cuts toward 0
+round(2.5)  # 2, a tie goes to the even number
+round(3.5)  # 4
+round(2.675, 2)  # 2.67, the float is stored slightly below 2.675
+5 / 0  # ZeroDivisionError
+```
+
+## Booleans
+
+### Write True, False and None exactly
+Capital first letter, no quotes. SQL and JSON spellings do not work.
+```
+ready = false  # NameError
+ready = TRUE  # NameError
+ready = null  # NameError, Python uses None
+"True" == True  # False, text is not a boolean
+```
+
+### Order: comparisons, not, and, or
+Python groups comparisons first, then not, then and, then or.
+```
+not 3 > 5  # True, means not (3 > 5)
+not True or True  # True, means (not True) or True
+not (True or True)  # False
+```
+Add parentheses whenever you mix and with or. They can change the answer.
+```
+age, member, banned = 15, True, True
+member or age >= 18 and not banned  # True, a banned member gets in
+(member or age >= 18) and not banned  # False
+```
+~~~ strip: Parentheses change what is grouped
+without : member | or | *age >= 18 and not banned* // True
+with : *member or age >= 18* | and | not banned // False
+~~~
+
+### ! Short circuit evaluation
+Grouping is not running order. Python runs and and or from left to right and stops as soon as the answer is known. A false left side settles and. A true left side settles or.
+```
+4 > 3 or int("x")  # True, int("x") never runs
+4 < 3 and int("x")  # False, int("x") never runs
+4 > 3 and int("x")  # ValueError, this one has to run
+```
+~~~ strip: The right side runs only when it is needed
+4 > 3 or int("x") : *True* | ~int("x")~ // True, right side skipped
+4 < 3 and int("x") : *False* | ~int("x")~ // False, right side skipped
+4 > 3 and int("x") : True | !int("x")! // has to run, ValueError
+~~~
+Use it to guard a risky step.
+```
+nums = []
+len(nums) > 0 and nums[0] > 10  # False, nums[0] never runs
+nums[0] > 10 and len(nums) > 0  # IndexError, wrong order
+```
+Put the cheap check first so the slow one can be skipped.
+```
+def slow_check():
+    print("working")
+    return True
+False and slow_check()  # False, slow_check never runs
+```
+
+### ! Truthiness: what counts as false
+Every value counts as true or false wherever Python needs a yes or no, such as in if, while, not, and, or. One that counts as true is truthy, and one that counts as false is falsy. Falsy values are False, None, zero of any number type, and anything empty.
+```
+bool({"a": 1}.get("b"))  # False, get found nothing and gave None
+bool(5 - 5)  # False, zero
+bool(0.5 - 0.5)  # False, 0.0 is zero too
+bool("  ".strip())  # False, empty string
+bool("".split())  # False, empty list
+bool(set())  # False, empty set
+```
+Almost everything else is truthy, including values that only look empty or false.
+```
+bool("0.0")  # True, text, not a number
+bool("None")  # True, text, not None
+bool("\n")  # True, a newline is a character
+bool([0])  # True, the list has one item
+bool(-1)  # True, only zero is falsy
+bool(float("nan"))  # True, nan is not zero
+```
+~~~ strip: Falsy and truthy at a glance
+falsy : False | None | 0 | 0.0 | "" | [] | {}
+truthy : *"0.0"* | *"None"* | *-1* | *nan* | *" "* | *[0]* | *{0: 0}*
+~~~
+So bool() cannot read text answers. Convert the text yourself.
+```
+bool("no")  # True, wrong
+"no".lower() in ("yes", "true", "1")  # False, right
+bool(float("0.0"))  # False, right
+```
+Truthiness also gives a short way to test for empty.
+```
+cart = []
+"empty" if not cart else "ready"  # "empty"
+```
+
+### ! and and or return a value, not always True or False
+You get back whichever side settled the answer.
+```
+"Sam" or "guest"  # "Sam"
+"" or "guest"  # "guest", a common way to set a default
+[] and "go"  # []
+"ready" and "go"  # "go"
+```
+In a chain, or gives the first truthy value and and gives the first falsy one. If there is none, you get the last value.
+```
+"" or [] or "backup"  # "backup"
+"" or [] or 0  # 0, none are truthy
+"a" and 0 and "b"  # 0
+"a" and "b" and "c"  # "c", none are falsy
+```
+The trap: or throws away a real 0 or empty string. Test for None instead when those are valid values.
+```
+discount = 0
+discount or 15  # 15, wrong, 0 was a real value
+15 if discount is None else discount  # 0, right
+```
+
+### ! True counts as 1 and False as 0
+bool is a kind of int, so you can do arithmetic with it. Summing booleans counts the True values, and dividing by the length gives the share.
+```
+isinstance(True, int)  # True
+True + True  # 2
+temps = [68, 91, 75, 99]
+sum([t > 80 for t in temps])  # 2, how many are above 80
+sum([t > 80 for t in temps]) / len(temps)  # 0.5, the share
+```
+~~~ strip: Each True adds 1
+temps : 68 | 91 | 75 | 99
+=
+t > 80 : False | *True* | False | *True*
+=
+counts as : 0 | 1 | 0 | 1 // sum is 2
+~~~
+The side effect is that True and 1 are the same dictionary key.
+```
+{1: "one", True: "yes"}  # {1: "yes"}
+```
+
+### Checking one name against several values
+or does not share the comparison. The second value stands alone, and any text that is not empty counts as True.
+```
+color = "red"
+color == "blue" or "green"  # "green", counts as True
+color == "blue" or color == "green"  # False
+color in ("blue", "green")  # False, shorter
+```
+
+### ! == compares values, is compares identity
+== asks whether two objects hold equal values. is asks whether two names point to the very same object.
+```
+mine = ["tea", "milk"]
+yours = ["tea", "milk"]
+ours = mine
+mine == yours  # True, equal contents
+mine is yours  # False, two separate lists
+mine is ours  # True, one list with two names
+```
+~~~ Equal contents, but two objects
+mine, ours -> "tea" | "milk"
+yours -> "tea" | "milk"
+~~~
+Use is for None, and == for everything else.
+```
+found = {"tea": 2}.get("rice")
+found is None  # True
+found is not None  # False
+```
+== has one odd case: nan is not equal to anything, even itself.
+```
+gap = float("nan")
+gap == gap  # False
+import math
+math.isnan(gap)  # True
+```
+is can look right with small numbers, because CPython reuses the integers from -5 to 256. Do not rely on it.
+```
+int("7") is int("7")  # True, by luck
+int("1000") is int("1000")  # False
+int("1000") == int("1000")  # True
+```
+
+## Functions and methods
+
+### len(x), not x.len()
+len is a built in function, because it works on many types. A method, called with a dot, belongs to one type. Rule of thumb: works on many types, wrap it, as in len(x). Specific to one type, use a dot, as in x.upper().
+```
+"tiger".len()  # AttributeError
+len("tiger")  # 5
+len(["a", "b"])  # 2
+len({"id": 7})  # 1
+"tiger".upper()  # "TIGER", a method, only text has it
+["a", "b"].upper()  # AttributeError
+```
+Behind the scenes, len(x) asks the object for its length through a special method named __len__.
+```
+"tiger".__len__()  # 5, works, but write len()
+```
+
+### Other built in functions that work this way
+```
+sum([4, 6])  # 10
+min([4, 6])  # 4
+max("kite")  # "t", works on text too
+abs(-9)  # 9
+round(3.14159, 2)  # 3.14
+sorted("cab")  # ["a", "b", "c"]
+list(reversed([1, 2, 3]))  # [3, 2, 1]
+any([0, 0, 5])  # True, at least one is truthy
+all([1, 0, 5])  # False, not every one is truthy
+isinstance(3, int)  # True
+type(3.5).__name__  # "float"
+repr("hi")  # "'hi'", shows the quotes
+```
+
+### sorted(x) or x.sort()
+The function returns a new list and works on anything you can loop over. The method changes the list in place and returns None. reversed(x) also leaves the original alone, while x.reverse() changes it.
+```
+marks = [70, 95, 82]
+sorted(marks)  # [70, 82, 95]
+marks  # [70, 95, 82], unchanged
+marks.sort()  # None
+marks  # [70, 82, 95], changed
+"cab".sort()  # AttributeError, only lists have sort
+```
+Both take reverse and key.
+```
+sorted([3, 9, 4], reverse=True)  # [9, 4, 3]
+sorted(["fig", "banana", "plum"], key=len)  # ["fig", "plum", "banana"]
+sorted([2, "a"])  # TypeError, mixed types
+```
+Never assign the result of sort(). You lose the list.
+```
+marks = marks.sort()
+marks is None  # True
+```
+
+## Loops
+
+### for loops with range
+range gives whole numbers and always leaves out stop. start is 0 and step is 1 unless you set them.
+```
+list(range(4))  # [0, 1, 2, 3], range(stop)
+list(range(7, 10))  # [7, 8, 9], range(start, stop)
+list(range(10, 40, 10))  # [10, 20, 30], range(start, stop, step)
+```
+~~~ strip: The dashed number is stop, which is left out
+range(4) : 0 | 1 | 2 | 3 | !4!
+range(7, 10) : 7 | 8 | 9 | !10!
+range(10, 40, 10) : 10 | 20 | 30 | !40!
+~~~
+Use it to repeat a block of code.
+```
+total = 0
+for n in range(1, 4):
+    total = total + n
+total  # 6, from 1 + 2 + 3
+```
+stop is left out even when the steps land on it exactly. Add 1 to include it.
+```
+list(range(1, 6))  # [1, 2, 3, 4, 5], stops before 6
+list(range(1, 6 + 1))  # [1, 2, 3, 4, 5, 6]
+```
+A negative step counts down, and stop is still left out. Without it, a start above stop gives nothing and no error.
+```
+list(range(3, 0, -1))  # [3, 2, 1]
+list(range(3, 0))  # [], the loop never runs
+```
+What range does not accept:
+```
+range(1, 9, 0)  # ValueError, step cannot be 0
+range(0, 1, 0.5)  # TypeError, whole numbers only
+```
+
+### range is not a list
+It works out each number when asked, so a huge range takes almost no memory. Wrap it in list() to see the numbers.
+```
+repr(range(4))  # "range(0, 4)"
+len(range(1_000_000_000))  # 1000000000, instant
+50 in range(0, 100, 10)  # True
+range(7, 10)[0]  # 7
+```
+
+### enumerate gives the position and the item
+Each pass gives a pair, a tuple of position and item. Two names after for unpack the pair.
+```
+list(enumerate(["gold", "silver"]))  # [(0, "gold"), (1, "silver")]
+lines = []
+for i, medal in enumerate(["gold", "silver"]):
+    lines.append(f"{i}: {medal}")
+lines  # ["0: gold", "1: silver"]
+```
+~~~ strip: Each item comes with its position
+i : 0 | 1
+=
+medal : "gold" | "silver"
+~~~
+Counting starts at 0. Pass start to change the numbers, for example to show ranks.
+```
+list(enumerate(["gold", "silver"], start=1))  # [(1, "gold"), (2, "silver")]
+```
+With one name, you get the whole pair. Without enumerate, two names try to unpack the item itself.
+```
+[pair for pair in enumerate("hi")]  # [(0, "h"), (1, "i")]
+[i for i, medal in ["gold", "silver"]]  # ValueError, too many letters to unpack
+```
+Prefer it to range(len(...)), which is harder to read and makes it easy to index the wrong thing. If you do not need the position, loop over the items alone.
+```
+cities = ["Lima", "Oslo"]
+[cities[i] for i in range(len(cities))]  # ["Lima", "Oslo"], works but clumsy
+[c for c in cities]  # ["Lima", "Oslo"], items only
+[(i, c) for i, c in enumerate(cities)]  # [(0, "Lima"), (1, "Oslo")], both
+```
+A common use is finding every position of something. find gives only the first.
+```
+[i for i, ch in enumerate("pepper") if ch == "p"]  # [0, 2, 3]
+```
+
+### ! zip pairs up items by position
+Each pass gives a tuple with one item from each list. It works with two or more.
+```
+drinks = ["tea", "juice", "cola"]
+prices = [2, 4, 3]
+list(zip(drinks, prices))  # [("tea", 2), ("juice", 4), ("cola", 3)]
+cheap = []
+for drink, price in zip(drinks, prices):
+    if price < 4:
+        cheap.append(drink)
+cheap  # ["tea", "cola"]
+dict(zip(drinks, prices))  # {"tea": 2, "juice": 4, "cola": 3}
+```
+~~~ strip: zip joins the items at the same position
+drinks : "tea" | "juice" | "cola"
+=
+prices : 2 | 4 | 3
+~~~
+Pairs also answer questions that need both lists. Put the value you compare first.
+```
+max(zip(prices, drinks))  # (4, "juice"), the highest price and its drink
+sorted(zip(prices, drinks))  # [(2, "tea"), (3, "cola"), (4, "juice")]
+```
+If the lengths differ, zip stops at the shorter one and drops the rest with no warning. Pass strict=True to get an error instead (Python 3.10 and later).
+```
+list(zip(["a", "b", "c"], [1, 2]))  # [("a", 1), ("b", 2)], c is lost
+list(zip(["a", "b", "c"], [1, 2], strict=True))  # ValueError
+```
+~~~ strip: The longer list loses its extra item
+first : "a" | "b" | !"c"!
+=
+second : 1 | 2 | _
+~~~
+To keep every item, fill the gaps with zip_longest.
+```
+from itertools import zip_longest
+list(zip_longest(["a", "b", "c"], [1, 2], fillvalue=0))  # [("a", 1), ("b", 2), ("c", 0)]
+```
+A zip can be used only once. Wrap it in list() to keep the pairs. enumerate works the same way.
+```
+pairs = zip("ab", [1, 2])
+list(pairs)  # [("a", 1), ("b", 2)]
+list(pairs)  # [], already used up
+```
+
+### Changing the loop variable does not skip ahead
+The new value lasts only for the rest of that pass. The next pass moves the name to the next item anyway.
+```
+seen = []
+for n in range(4):
+    seen.append(n)
+    n = n + 2
+seen  # [0, 1, 2, 3], nothing was skipped
+```
+Use a while loop when you control the counting yourself.
+```
+seen = []
+n = 0
+while n < 4:
+    seen.append(n)
+    n = n + 2
+seen  # [0, 2]
+```
+For a fixed jump, give range a step. To skip certain items, use continue, covered next.
+```
+list(range(0, 4, 2))  # [0, 2]
+```
+
+### ! pass, continue and break
+pass does nothing, and the code after it still runs. continue skips the rest of this pass and moves to the next item. break ends the whole loop.
+```
+out = []
+for fruit in ["fig", "lime", "plum"]:
+    if fruit == "lime":
+        pass
+    out.append(fruit)
+out  # ["fig", "lime", "plum"], pass changed nothing
+out = []
+for fruit in ["fig", "lime", "plum"]:
+    if fruit == "lime":
+        continue
+    out.append(fruit)
+out  # ["fig", "plum"], lime was skipped
+out = []
+for fruit in ["fig", "lime", "plum"]:
+    if fruit == "lime":
+        break
+    out.append(fruit)
+out  # ["fig"], the loop ended at lime
+```
+~~~ strip: What ends up in out
+pass : *fig* | *lime* | *plum* // lime is kept
+continue : *fig* | !lime! | *plum* // lime is skipped
+break : *fig* | !lime! | ~plum~ // the loop ends, plum is never seen
+~~~
+pass works anywhere Python needs a statement, such as a function you have not written yet. continue and break work only inside a loop.
+```
+def later():
+    pass
+later()  # None
+if True: continue  # SyntaxError, not in a loop
+```
+In a while loop, move the counter before continue, or the loop never ends.
+```
+kept = []
+n = 0
+while n < 4:
+    n = n + 1
+    if n == 2:
+        continue
+    kept.append(n)
+kept  # [1, 3, 4]
+```
+
+## Loop patterns
+
+### ! Accumulate: totals, products and running balances
+Set a name before the loop, update it for each item, use it after. Start at 0 to add and 1 to multiply, because those values change nothing.
+```
+product = 1
+for n in [2, 5, 3]:
+    product = product * n
+product  # 30, starting at 0 would always give 0
+```
+For a balance after each step, save the total on every pass.
+```
+balance = 0
+history = []
+for amount in [50, -20, 15]:
+    balance = balance + amount
+    history.append(balance)
+history  # [50, 30, 45]
+```
+~~~ strip: Each balance is the one before plus the amount
+amount : 50 | -20 | 15
+=
+balance : 50 | 30 | 45
+~~~
+For a total per group, keep one total for each key.
+```
+totals = {}
+for team, points in [("red", 5), ("blue", 3), ("red", 2)]:
+    totals[team] = totals.get(team, 0) + points
+totals  # {"red": 7, "blue": 3}
+```
+Set the starting value before the loop. Inside it, the value resets on every pass and only the last item counts.
+```
+for n in [4, 6, 9]:
+    total = 0
+    total = total + n
+total  # 9, wrong, should be 19
+```
+Text can start at "", but for many pieces collect them in a list and join.
+
+### ! Count: add 1 only when the item passes a test
+Decide what the boundary should do. > leaves it out and >= includes it.
+```
+scores = [55, 70, 70, 90]
+above = 0
+for s in scores:
+    if s > 70:
+        above = above + 1
+above  # 1
+sum(1 for s in scores if s >= 70)  # 3, the short form
+```
+
+### ! Find the largest without max()
+Start from the first item, not 0. If every number is negative, starting at 0 gives an answer that is not in the data. Handle an empty list first.
+```
+def largest(nums):
+    if not nums:
+        return None
+    best = nums[0]
+    for n in nums[1:]:
+        if n > best:
+            best = n
+    return best
+largest([-8, -3, -5])  # -3
+largest([])  # None
+max([])  # ValueError
+max([], default=None)  # None
+```
+~~~ strip: best changes only when a larger number appears
+n : -8 | -3 | -5
+=
+best : -8 | *-3* | -3
+~~~
+float("-inf") also works as a start, because every ordinary number is larger. On an empty list it would give back -inf.
+```
+-1_000_000 > float("-inf")  # True
+```
+On a tie, > keeps the first item and >= moves to the last.
+```
+runs = [("Ana", 9), ("Raj", 12), ("Lee", 12)]
+first = last = runs[0]
+for r in runs[1:]:
+    if r[1] > first[1]:
+        first = r
+    if r[1] >= last[1]:
+        last = r
+first[0]  # "Raj"
+last[0]  # "Lee"
+```
+
+### ! Search: stop at the first match with break and else
+The else of a loop runs only when the loop was not ended by break. That includes a loop with no items. Line it up with for, not with if.
+```
+def first_even(nums):
+    for n in nums:
+        if n % 2 == 0:
+            found = n
+            break
+    else:  # no break
+        found = "none"
+    return found
+first_even([7, 4, 6])  # 4
+first_even([7, 9])  # "none"
+first_even([])  # "none"
+```
+~~~ strip: else runs only when there was no break
+[7, 4, 6] : 7 | *4* | ~6~ // break, so else is skipped
+[7, 9] : 7 | 9 // no break, so else runs
+~~~
+Without break, you get the last match, and else always runs.
+```
+hit = None
+for n in [7, 4, 6]:
+    if n % 2 == 0:
+        hit = n
+hit  # 6, the last match, not the first
+```
+If the else is lined up with if, it runs for every item that does not match.
+```
+log = []
+for n in [7, 9, 4]:
+    if n % 2 == 0:
+        log.append("found")
+        break
+    else:
+        log.append("none")
+log  # ["none", "none", "found"]
+```
+
+### ! Flag: remember that something happened
+Set it to False before the loop, flip it to True when the event happens, read it after.
+```
+has_gap = False
+for reading in [12, None, 15]:
+    if reading is None:
+        has_gap = True
+        break
+has_gap  # True
+any(r is None for r in [12, None, 15])  # True, the short form
+```
+
+### ! Compare each item with the one before
+With enumerate, skip position 0. There, i - 1 is -1, which quietly reads the last item.
+```
+steps = [10, 12, 11, 15]
+[i for i, s in enumerate(steps) if i > 0 and s > steps[i - 1]]  # [1, 3]
+steps[0 - 1]  # 15, the last item, not an error
+```
+zip pairs each item with the next one and avoids the problem.
+```
+[b - a for a, b in zip(steps, steps[1:])]  # [2, -1, 4]
+```
+~~~ strip: The list lined up with itself, one step along
+steps : 10 | 12 | 11
+=
+steps[1:] : 12 | 11 | 15
+=
+difference : *2* | *-1* | *4*
+~~~
+
+## Number and loop questions in interviews
+
+### ! Work with digits without using a string
+% 10 gives the last digit. // 10 removes it. Repeat until nothing is left.
+```
+638 % 10  # 8
+638 // 10  # 63
+```
+Add the digits:
+```
+def digit_sum(n):
+    n = abs(n)
+    total = 0
+    while n > 0:
+        total = total + n % 10
+        n = n // 10
+    return total
+digit_sum(5081)  # 14
+digit_sum(-26)  # 8
+digit_sum(0)  # 0, the loop never runs
+```
+Reverse an integer. Each pass shifts the result left and adds the next digit.
+```
+def reverse_int(n):
+    sign = -1 if n < 0 else 1
+    n = abs(n)
+    result = 0
+    while n > 0:
+        result = result * 10 + n % 10
+        n = n // 10
+    return sign * result
+reverse_int(918)  # 819
+reverse_int(-350)  # -53, the leading zero is lost
+```
+~~~ strip: reverse_int(918), pass by pass
+. pass : 1 | 2 | 3
+n : 918 | 91 | 9
+=
+n % 10 : 8 | 1 | 9
+=
+result : 8 | 81 | *819*
+~~~
+Check whether a number reads the same backwards. By the usual rule, a negative number does not, because of the minus sign.
+```
+def reads_same(n):
+    return n >= 0 and reverse_int(n) == n
+reads_same(7227)  # True
+reads_same(7228)  # False
+reads_same(-55)  # False
+```
+
+### ! Why negative numbers need abs first
+In Python, // rounds down, not toward 0, and % takes the sign of the number on the right. So // 10 on a negative number gets stuck at -1 and never reaches 0.
+```
+-63 % 10  # 7, not 3
+-63 // 10  # -7, not -6
+-1 // 10  # -1, stuck
+```
+
+### ! Does this loop always end?
+Name the variable the condition depends on, then show that every pass moves it toward making the condition False. Here n is a positive whole number and n // 2 is always smaller, so it reaches 1.
+```
+n = 20
+steps = 0
+while n > 1:
+    n = n // 2
+    steps = steps + 1
+steps  # 4, from 20 to 10, 5, 2, 1
+```
+~~~ strip: Always smaller, so it must reach 1
+. pass : start | 1 | 2 | 3 | 4
+n : 20 | 10 | 5 | 2 | *1*
+~~~
+Moving toward the target is not enough if the loop can step over it. With != and floats, it may never be exactly equal. Use < instead.
+```
+x = 0.0
+for _ in range(10):
+    x = x + 0.1
+x == 1.0  # False, so while x != 1.0 would never stop
+x  # 0.9999999999999999
+```
+
+### ! for or while?
+Use for when you know the sequence. Use while when you know only the stopping rule.
+```
+total = 0
+for price in [3, 4, 5]:
+    total = total + price
+total  # 12, the items are known
+savings = 100
+years = 0
+while savings < 200:
+    savings = savings * 1.1
+    years = years + 1
+years  # 8, the number of passes was not known
+```
+
+### ! Check the most specific case first
+In a chain of if and elif, only the first match runs. If a wider test comes first, the narrower one is never reached.
+```
+def label(n):
+    if n % 6 == 0:
+        return "both"
+    elif n % 2 == 0:
+        return "two"
+    elif n % 3 == 0:
+        return "three"
+    return str(n)
+[label(n) for n in [2, 3, 5, 12]]  # ["two", "three", "5", "both"]
+```
+With the first test moved down, 12 would give "two". This is the trap in FizzBuzz.
+
+## Lists
+
+### Positions start at 0
+The last position is len(x) - 1, or just -1.
+```
+days = ["Mon", "Tue", "Wed"]
+days[0]  # "Mon", the first
+days[1]  # "Tue", the second
+days[-1]  # "Wed", the last
+days[len(days)]  # IndexError, one past the end
+```
+~~~ strip: Two ways to count
+. from the start : 0 | 1 | 2
+days : "Mon" | "Tue" | "Wed"
+. from the end : -3 | -2 | -1
+~~~
+A slice past the end gives what is there, with no error.
+```
+days[1:99]  # ["Tue", "Wed"]
+days[50:]  # []
+```
+
+### Slices build a new list
+x[start:stop] takes items from start up to, not including, stop. Leave a side blank to go all the way.
+```
+laps = [31, 29, 30, 28, 33]
+laps[1:3]  # [29, 30]
+laps[:2]  # [31, 29], the first two
+laps[-2:]  # [28, 33], the last two
+laps[::2]  # [31, 30, 33], every second item
+part = laps[:2]
+part[0] = 0
+laps  # [31, 29, 30, 28, 33], unchanged
+```
+~~~ strip: The items each slice takes
+. position : 0 | 1 | 2 | 3 | 4
+laps[1:3] : 31 | *29* | *30* | 28 | 33
+laps[:2] : *31* | *29* | 30 | 28 | 33
+laps[-2:] : 31 | 29 | 30 | *28* | *33*
+laps[::2] : *31* | 29 | *30* | 28 | *33*
+~~~
+On the left of =, a slice does the opposite. It changes the original list.
+```
+laps[:2] = [25]
+laps  # [25, 30, 28, 33], two items replaced by one
+```
+
+### ! A list changes in place
+Strings and numbers are immutable, so you can only replace them. A list is mutable: these change the list object itself.
+```
+queue = ["Mia", "Tom"]
+before = id(queue)
+queue.append("Zoe")
+queue  # ["Mia", "Tom", "Zoe"], added at the end
+queue[0] = "Ann"
+queue  # ["Ann", "Tom", "Zoe"], one position replaced
+queue.pop()  # "Zoe", removed and handed back
+queue.insert(1, "Kai")
+queue  # ["Ann", "Kai", "Tom"]
+queue.remove("Kai")
+queue  # ["Ann", "Tom"]
+id(queue) == before  # True, still the same object
+```
+Do not assign the result of append, insert, remove or sort. They return None. pop is the exception, because it returns the item.
+```
+["Mia"].append("Tom")  # None
+```
+
+### ! append adds one item, extend adds each item
+Append a list and you get a list inside a list. Extend with text and you get single letters.
+```
+bag = ["pen"]
+bag.append(["cap", "ink"])
+bag  # ["pen", ["cap", "ink"]]
+bag = ["pen"]
+bag.extend(["cap", "ink"])
+bag  # ["pen", "cap", "ink"]
+bag.extend("ab")
+bag  # ["pen", "cap", "ink", "a", "b"]
+```
+~~~ strip: append adds one item, extend adds each one
+append : "pen" | *["cap", "ink"]* // 2 items
+extend : "pen" | *"cap"* | *"ink"* // 3 items
+~~~
+
+### Remove items: pop, remove, del and clear
+pop and del go by position. remove goes by value and takes only the first match.
+```
+nums = [5, 8, 5, 9]
+nums.pop(1)  # 8, the item at position 1
+nums  # [5, 5, 9]
+nums.remove(5)
+nums  # [5, 9], only the first 5 is gone
+nums.remove(77)  # ValueError, not in the list
+del nums[0]
+nums  # [9]
+nums.clear()
+nums  # []
+nums.pop()  # IndexError, nothing left
+```
+To remove every match, build a new list.
+```
+[n for n in [5, 8, 5, 9] if n != 5]  # [8, 9]
+```
+
+### Find items: in, index and count
+Check with in before index, because a missing value raises an error. Lists have no find method.
+```
+pets = ["cat", "dog", "cat"]
+"dog" in pets  # True
+"do" in pets  # False, a list needs the whole item to match
+pets.index("cat")  # 0, the first one
+pets.count("cat")  # 2
+pets.count("owl")  # 0
+pets.index("owl")  # ValueError
+pets.find("dog")  # AttributeError
+```
+
+### insert never fails on position
+A position past the end adds at the end.
+```
+trip = ["Rome", "Bonn"]
+trip.insert(0, "Nice")
+trip  # ["Nice", "Rome", "Bonn"]
+trip.insert(50, "Cork")
+trip  # ["Nice", "Rome", "Bonn", "Cork"]
+```
+
+### ! += changes the list, + builds a new one
+Every other name for the list sees a change made in place, but not a new list.
+```
+colors = ["red"]
+other = colors
+colors += ["blue"]
+other  # ["red", "blue"], same list was changed
+```
+~~~ After colors += ["blue"]
+colors, other -> "red" | "blue"
+~~~
+```
+colors = colors + ["green"]
+colors  # ["red", "blue", "green"]
+other  # ["red", "blue"], colors is now a new list
+```
+~~~ After colors = colors + ["green"]
+colors -> "red" | "blue" | "green"
+other -> "red" | "blue"
+~~~
+A string has no in place version, so += always leaves other names alone.
+```
+first = "sun"
+second = first
+first += "set"
+first  # "sunset"
+second  # "sun"
+```
+~~~ After first += "set"
+first => "sunset"
+second => "sun"
+~~~
+
+### ! Second name or copy: draft = plan and plan.copy()
+= never copies. It adds a second name for the same list, so a change through one name shows through the other.
+```
+plan = ["run", "swim"]
+draft = plan
+draft[0] = "walk"
+plan  # ["walk", "swim"], changed too
+draft is plan  # True, one list
+```
+~~~ draft = plan, then draft[0] = "walk"
+plan, draft -> "walk" | "swim"
+~~~
+copy() builds a separate list.
+```
+plan = ["run", "swim"]
+draft = plan.copy()
+draft[0] = "walk"
+plan  # ["run", "swim"], unchanged
+draft is plan  # False, two lists
+```
+~~~ draft = plan.copy(), then draft[0] = "walk"
+plan -> "run" | "swim"
+draft -> "walk" | "swim"
+~~~
+Changing the list is not the same as reusing the name. Assigning a new list to one name leaves the other alone.
+```
+plan = ["run", "swim"]
+draft = plan
+draft = ["rest"]
+plan  # ["run", "swim"], draft just points somewhere else
+```
+~~~ draft = plan, then draft = ["rest"]
+plan -> "run" | "swim"
+draft -> "rest"
+~~~
+plan[:] and list(plan) do the same as plan.copy().
+```
+plan[:] == plan  # True, same items
+plan[:] is plan  # False, separate list
+list(plan) is plan  # False, separate list
+```
+A function that changes a list changes the caller's list too.
+```
+def add_total(items):
+    items.append(sum(items))
+costs = [3, 4]
+add_total(costs)
+costs  # [3, 4, 7]
+```
+~~~ While the function runs, items and costs are the same list
+costs, items -> 3 | 4 | 7
+~~~
+copy() copies only the outer list. Inner lists are still shared, so use deepcopy for nested data.
+```
+from copy import deepcopy
+grid = [[1, 2], [3, 4]]
+shallow = grid.copy()
+deep = deepcopy(grid)
+grid[0][0] = 99
+shallow  # [[99, 2], [3, 4]], inner list is shared
+deep  # [[1, 2], [3, 4]], fully separate
+```
+~~~ copy() shares the inner lists, deepcopy() does not
+grid -> @a | @b
+shallow -> @a | @b
+deep -> @c | @d
+@a : 99 | 2
+@b : 3 | 4
+@c : 1 | 2
+@d : 3 | 4
+~~~
+
+### ! The [[0] * n] * n trap
+RULE: Every time [ ] runs, Python makes a new list and gives back a reference to it. * copies the reference, not the list.
+Here the inner [ ] runs once, so there is one row, and the outer list points to it three times.
+```
+board = [["."] * 2] * 3
+board[0][0] = "X"
+board  # [["X", "."], ["X", "."], ["X", "."]]
+board[0] is board[2]  # True, the same row
+```
+~~~ The inner [ ] ran once: one shared row
+board -> @a | @a | @a
+@a : "X" | "."
+~~~
+The fix is to run the inner [ ] once per row. A loop does that.
+```
+rows, cols = 3, 2
+board = []
+for _ in range(rows):
+    board.append(["."] * cols)
+board[0][0] = "X"
+board  # [["X", "."], [".", "."], [".", "."]]
+```
+A comprehension is the usual one line version. The part before for runs again on every pass.
+```
+board = [["."] * cols for _ in range(rows)]
+board[0][0] = "X"
+board  # [["X", "."], [".", "."], [".", "."]]
+board[0] is board[2]  # False, separate rows
+```
+~~~ The inner [ ] ran three times: three separate rows
+board -> @a | @b | @c
+@a : "X" | "."
+@b : "." | "."
+@c : "." | "."
+~~~
+["."] * cols is safe, because text and numbers cannot change in place. The trap is only for items that can: lists, dicts and sets.
+```
+slots = [{}] * 2
+slots[0]["x"] = 1
+slots  # [{"x": 1}, {"x": 1}], one dict used twice
+```
+
+### ! What does this print? Count the lists first
+Say how many list objects exist, then which name points to which, then read off the output. A literal such as [1], a + between lists, a copy or a slice makes a new list. A plain = does not.
+```
+one = [1]
+two = one
+one = one + [2]
+two.append(3)
+one  # [1, 2]
+two  # [1, 3]
+```
+~~~ + made a second list, so append reached only the first
+one -> 1 | 2
+two -> 1 | 3
+~~~
+
+### ! Do not remove items while looping over the list
+Each removal moves the later items left, but the loop still steps to the next position, so it skips one.
+```
+nums = [2, 4, 5, 6]
+for n in nums:
+    if n % 2 == 0:
+        nums.remove(n)
+nums  # [4, 5], the 4 was skipped
+```
+~~~ strip: The items slide left, but the position moves right
+. position : 0 | 1 | 2 | 3
+pass 1 : *2* | 4 | 5 | 6 // sees 2, removes it
+pass 2 : 4 | *5* | 6 // sees 5, keeps it
+pass 3 : 4 | 5 | *6* // sees 6, removes it
+left over : *4* | 5 // 4 was never looked at
+~~~
+Build a new list of the items to keep.
+```
+nums = [2, 4, 5, 6]
+[n for n in nums if n % 2 != 0]  # [5]
+```
+To change the original list, loop over a copy.
+```
+for n in nums.copy():
+    if n % 2 == 0:
+        nums.remove(n)
+nums  # [5]
+```
+
+### ! Matching brackets: a list as a stack
+A stack gives back the last item you put in first. append puts on, pop takes off.
+```
+def balanced(text):
+    pairs = {")": "(", "]": "["}
+    stack = []
+    for ch in text:
+        if ch in "([":
+            stack.append(ch)
+        elif ch in pairs:
+            if not stack or stack.pop() != pairs[ch]:
+                return False
+    return not stack
+balanced("[a(b)]")  # True
+balanced("(]")  # False, wrong kind
+balanced("((")  # False, something was left open
+balanced(")")  # False, nothing to close
+```
+~~~ strip: balanced("[()]")
+reads : [ | ( | ) | ]
+=
+stack after : [ | [ ( | [ | empty
+~~~
+
+### ! Best run of k items: a sliding window
+Adding up every run again is slow. Move the window by adding the new item and taking away the old one.
+```
+def best_run(nums, k):
+    if k <= 0 or len(nums) < k:
+        return None
+    total = sum(nums[:k])
+    best = total
+    for i in range(k, len(nums)):
+        total = total + nums[i] - nums[i - k]
+        best = max(best, total)
+    return best
+best_run([2, 7, 1, 8, 3], 2)  # 11, from 8 and 3
+best_run([2], 3)  # None
+```
+~~~ strip: Windows of 2 items
+sum 9 : *2* | *7* | 1 | 8 | 3
+sum 8 : 2 | *7* | *1* | 8 | 3
+sum 9 : 2 | 7 | *1* | *8* | 3
+sum 11 : 2 | 7 | 1 | *8* | *3* // best
+~~~
+
+### A queue: add at one end, take from the other
+Taking from the front of a list is O(n). deque does it in O(1).
+```
+from collections import deque
+line = deque(["Ana", "Ben"])
+line.append("Cat")
+line.popleft()  # "Ana"
+list(line)  # ["Ben", "Cat"]
+```
+
+## Tuples
+
+### A tuple is a fixed group of values
+Read it like a list. You cannot add, remove or replace items after it is made.
+```
+orange = (255, 128, 0)
+orange[0]  # 255
+orange[-1]  # 0
+orange[:2]  # (255, 128), a slice of a tuple is a tuple
+len(orange)  # 3
+128 in orange  # True
+orange[0] = 200  # TypeError
+orange.append(9)  # AttributeError
+```
+To get a different tuple, build a new one and point the name at it. Other names keep the old one.
+```
+backup = orange
+orange = (200,) + orange[1:]
+orange  # (200, 128, 0)
+backup  # (255, 128, 0)
+```
+~~~ A new tuple was made, the old one never changed
+orange -> 200 | 128 | 0
+backup -> 255 | 128 | 0
+~~~
+A tuple has only two everyday methods, count and index. To sort one, use sorted(), which gives a list.
+```
+marks = (8, 3, 8)
+marks.count(8)  # 2
+marks.index(3)  # 1
+marks.sort()  # AttributeError
+sorted(marks)  # [3, 8, 8], a list
+tuple(sorted(marks))  # (3, 8, 8)
+```
+For several changes, convert to a list and back.
+```
+edit = list(marks)
+edit[1] = 5
+edit.append(9)
+tuple(edit)  # (8, 5, 8, 9)
+```
+
+### ! The comma makes the tuple, not the parentheses
+```
+type((7)).__name__  # "int", just a number in parentheses
+type((7,)).__name__  # "tuple"
+(7)[0]  # TypeError, a number has no positions
+(7,)[0]  # 7
+size = 1920, 1080
+size  # (1920, 1080), no parentheses needed
+len(())  # 0, the empty tuple is the exception
+(,)  # SyntaxError, a comma needs an item before it
+print(("tea",))  # prints ('tea',)
+print(("tea"))  # prints tea
+```
+The comma changes what * does. It multiplies a number, but repeats the items of a tuple, a list or text.
+```
+(3) * 4  # 12, a number
+(3,) * 4  # (3, 3, 3, 3), a tuple
+[3] * 4  # [3, 3, 3, 3], a list
+"3" * 4  # "3333", text
+(3, 8) * 2  # (3, 8, 3, 8), the whole group repeats
+tuple(n * 2 for n in (3, 8))  # (6, 16), multiplies each item
+```
+~~~ strip: The whole group repeats
+(3, 8) : 3 | 8
+(3, 8) * 2 : 3 | 8 | *3* | *8*
+each item * 2 : *6* | *16*
+~~~
+Keep the parentheses inside a function call or a comparison, where a comma already means something else.
+```
+len((3, 6))  # 2
+len(3, 6)  # TypeError, read as two arguments
+(3, 6) == (3, 6)  # True
+3, 6 == (3, 6)  # (3, False), only the 6 was compared
+```
+A stray comma at the end of a line makes a tuple by accident.
+```
+fee = 20,
+fee  # (20,)
+fee + 5  # TypeError
+```
+
+### ! Unpack a tuple into names
+The number of names must match the number of values.
+```
+width, height = (1920, 1080)
+height  # 1080
+width, height = (1920, 1080, 60)  # ValueError, too many values
+```
+RULE: Clean unpacking is preferred, unless you need only one value and the rest is not used. Then use an index.
+Pulling out several fields one index at a time works, but it is not recommended. It hides what each field means and does not notice a record with extra fields.
+```
+parcel = ("B12", "shipped", 3)
+label, state, weight = parcel
+weight  # 3, preferred
+label = parcel[0]
+state = parcel[1]
+weight = parcel[2]
+weight  # 3, works, not recommended
+```
+~~~ strip: Names are matched by position, not by meaning
+names : label | state | weight
+=
+parcel : "B12" | "shipped" | 3
+. same as : parcel[0] | parcel[1] | parcel[2]
+~~~
+When only one value is needed, an index is the clean choice. A sort key is the same case.
+```
+parcel[1]  # "shipped", only the state is needed
+sorted([("B12", 3), ("C40", 1)], key=lambda p: p[1])  # [("C40", 1), ("B12", 3)]
+```
+A star collects everything the other names do not take.
+RULE: The starred name is always a list, never a tuple, even when you unpack a tuple. Use tuple(rest) if you need a tuple.
+```
+first, *rest = (4, 8, 15)
+first  # 4
+rest  # [8, 15]
+```
+~~~ first, *rest = (4, 8, 15)
+first => 4
+rest -> 8 | 15
+~~~
+The type on the right side makes no difference.
+```
+a, *b = [4, 8, 15]
+b  # [8, 15]
+a, *b = "sun"
+b  # ["u", "n"]
+tuple(b)  # ("u", "n")
+```
+In a function definition the star is different. There it collects a tuple.
+```
+def show(*args):
+    return args
+show(8, 15)  # (8, 15)
+```
+The star can go anywhere, but only once. It can also come back empty.
+```
+*body, tail = "a.b.csv".split(".")
+body  # ["a", "b"]
+tail  # "csv"
+top, *middle, low = [9, 7, 5, 2]
+middle  # [7, 5]
+solo, *others = ["Ana"]
+others  # [], nothing was left
+*x, *y = [1, 2]  # SyntaxError, only one star
+solo, *others = []  # ValueError, solo needs an item
+```
+~~~ strip: Plain names take one item from each end, the star takes the rest
+names : top | *middle | low
+=
+items : 9 | *7, 5* | 2
+~~~
+Unpacking works on anything you can loop over, not only lists and tuples.
+```
+p, q = "hi"
+q  # "i"
+k1, k2 = {"tea": 3, "milk": 2}
+k1  # "tea", a dictionary gives its keys
+label, (w, h) = ("screen", (16, 9))
+w  # 16, match the inner parentheses
+```
+Swap two names without a third one.
+```
+left, right = "tea", "milk"
+left, right = right, left
+left  # "milk"
+```
+~~~ strip: Both values are read first, then the names are set
+before : left | right
+=
+values : "tea" | "milk"
+after : right | left
+=
+values : "tea" | "milk"
+~~~
+A function returns one object. To give back several values, it returns one tuple, and you unpack it. divmod does this with the quotient and remainder.
+```
+divmod(135, 60)  # (2, 15)
+hours, minutes = divmod(135, 60)
+minutes  # 15
+```
+~~~ strip: 135 minutes is 2 hours and 15 minutes
+names : hours | minutes
+=
+tuple : 2 | 15
+. meaning : quotient | remainder
+~~~
+In your own function, the comma after return makes the tuple.
+```
+def ends(word):
+    return word[0], word[-1]
+ends("kite")  # ("k", "e")
+start, end = ends("kite")
+end  # "e"
+```
+
+### ! A list inside a tuple can still change
+A tuple always holds the same objects in the same order. Whether those objects can change depends on their own type.
+```
+shelf = ("A7", ["pen"])
+stock = shelf[1]
+stock.append("ink")
+shelf  # ("A7", ["pen", "ink"]), changed through stock
+stock is shelf[1]  # True, one list
+shelf[1] = ["cap"]  # TypeError, the tuple cannot point elsewhere
+```
+~~~ stock and shelf[1] point to the same list
+shelf -> "A7" | @items
+stock => @items
+@items : "pen" | "ink"
+~~~
+Taking the text out works differently, because text never changes in place.
+```
+code = shelf[0]
+code += "x"
+code  # "A7x"
+shelf  # ("A7", ["pen", "ink"]), unchanged
+```
+A famous puzzle: += on the list inside gives an error and still changes the list.
+```
+shelf[1] += ["cap"]  # TypeError
+shelf  # ("A7", ["pen", "ink", "cap"]), changed anyway
+```
+
+### ! Which types can change in place
+Mutable: list, dict and set. Immutable: int, float, bool, str, tuple and None. In a tuple, each item follows the rule for its own type.
+```
+kit = (["saw"], {"nails": 40}, {"red"}, "box")
+kit[0].append("file")
+kit[1]["nails"] = 35
+kit[2].add("blue")
+kit  # (["saw", "file"], {"nails": 35}, {"red", "blue"}, "box")
+kit[3][0] = "f"  # TypeError, text cannot change
+```
+A tuple is fully fixed only when everything inside it is immutable. hash() tells you.
+```
+hash((1, "a", (2, 3))) == hash((1, "a", (2, 3)))  # True, it can be hashed
+hash((1, ["a"]))  # TypeError, there is a list inside
+```
+
+### ! Tuple or list?
+Use a tuple for a fixed group where each position has a meaning. Use a list for a collection of the same kind of thing that can grow. Quick test: if you would describe position 0 and position 1 differently, such as airport and gate, it is a tuple.
+~~~ strip: Tuple and list side by side
+. question : tuple | list
+example : ("SFO", 14, "on time") | ["SFO", "JFK", "LAX"]
+items : a different meaning each | many of the same kind
+size : fixed | *grows and shrinks*
+changes in place : no | *yes*
+dict key or in a set : *if all inside is immutable* | no
+~~~
+They often work together: a list of flights, where each flight is a tuple.
+```
+flights = [("SFO", 14, "on time"), ("JFK", 3, "late")]
+flights.append(("LAX", 9, "on time"))
+len(flights)  # 3, the list grew
+len(flights[0])  # 3, every row keeps 3 fields
+```
+Only the tuple works as a dictionary key or in a set.
+```
+seats = {("B", 4): "Mia"}
+seats[("B", 4)]  # "Mia"
+{["B", 4]: "Mia"}  # TypeError, a list cannot be a key
+{("B", [4]): "Mia"}  # TypeError, neither can a tuple holding a list
+```
+A set keeps one of each value, so it removes repeated tuples.
+```
+used = {("B", 4), ("C", 1), ("B", 4)}
+len(used)  # 2, the repeat was dropped
+("C", 1) in used  # True
+{["B", 4]}  # TypeError, a list cannot go in a set
+```
+~~~ strip: The repeated seat is kept once
+added : ("B", 4) | ("C", 1) | !("B", 4)!
+set : *("B", 4)* | *("C", 1)*
+~~~
+Why: a dictionary finds a key by its hash, a number worked out from the value. If the key could change, its hash would too, and the entry would be lost. So Python refuses to hash a list. Values it can hash are called hashable.
+~~~ strip: Filing a key by its hash (numbers made up)
+. step : key | hash | place
+stored as : ("B", 4) | 52 | *slot 2*
+looked up as : ("B", 4) | 52 | *slot 2* // same key, same slot, found
+~~~
+~~~ strip: What would go wrong if a list were allowed
+. step : key | hash | place
+stored as : ["B", 4] | 52 | *slot 2*
+after a change : ["B", 9] | 87 | !slot 7! // wrong slot, entry lost
+~~~
+```
+hash(("B", 4)) == hash(("B", 4))  # True, equal keys get equal hashes
+hash(["B", 4])  # TypeError, unhashable type: 'list'
+row = ["B", 4]
+seats[tuple(row)]  # "Mia", convert the list to look it up
+```
+For built in types, hashable goes with immutable. Objects of your own class are an exception: they can be changed, but by default they hash by identity, so they work as keys.
+```
+class Tag:
+    pass
+tag = Tag()
+tag.color = "red"
+{tag: 1}[tag]  # 1
+```
+A tuple key lets you count or total by two things at once.
+```
+sales = {}
+for city, month, amount in [("Oslo", "Jan", 5), ("Oslo", "Feb", 2), ("Oslo", "Jan", 4)]:
+    sales[(city, month)] = sales.get((city, month), 0) + amount
+sales  # {("Oslo", "Jan"): 9, ("Oslo", "Feb"): 2}
+```
+Tuples compare one position at a time, so they sort by the first value, then the second.
+```
+sorted([(2, "b"), (1, "z"), (2, "a")])  # [(1, "z"), (2, "a"), (2, "b")]
+(1, 2) == [1, 2]  # False, different types
+```
+
+### ! A list of tuples holds rows of data
+Each tuple is one row, with the same fields in the same order. The list can grow, and each row stays fixed. A for loop can unpack each row as it goes.
+```
+tickets = [("T1", "open", 3), ("T2", "closed", 8), ("T3", "open", 5)]
+hours = 0
+for code, status, spent in tickets:
+    if status == "open":
+        hours = hours + spent
+hours  # 8
+```
+Unpacking reads better than positions, because the names say what each field means.
+```
+[row[0] for row in tickets if row[2] > 4]  # ["T2", "T3"], what is row[2]?
+[code for code, status, spent in tickets if spent > 4]  # ["T2", "T3"], clear
+```
+The names keep their values from the last row after the loop ends.
+```
+code  # "T3"
+spent  # 5
+```
+~~~ After the loop: the names hold the last row
+tickets -> @r1 | @r2 | @r3
+code => "T3"
+status => "open"
+spent => 5
+@r1 : "T1" | "open" | 3
+@r2 : "T2" | "closed" | 8
+@r3 : "T3" | "open" | 5
+~~~
+If the list is empty, the loop never runs and the names are never made.
+```
+for planet, moons in []:
+    pass
+planet  # NameError
+```
+More things to do with rows:
+```
+tickets.append(("T4", "open", 1))
+len(tickets)  # 4
+```
+Sort by any field with key. The key function gets one row and returns the value to compare.
+```
+by_time = sorted(tickets, key=lambda row: row[2], reverse=True)
+by_time[0]  # ("T2", "closed", 8)
+min(tickets, key=lambda row: row[2])  # ("T4", "open", 1)
+```
+With enumerate, put parentheses around the row names.
+```
+for i, (code, status, spent) in enumerate(tickets, start=1):
+    line = f"{i}. {code}"
+line  # "4. T4", from the last pass
+```
+zip(*rows) turns rows into columns.
+```
+codes, states, times = zip(*tickets)
+times  # (3, 8, 5, 1)
+```
+~~~ strip: Read down a column to get one tuple
+T1 : "T1" | "open" | *3*
+T2 : "T2" | "closed" | *8*
+T3 : "T3" | "open" | *5*
+T4 : "T4" | "open" | *1*
+. codes | states | times
+~~~
+One row with a missing field stops the loop.
+```
+[code for code, status in [("T5", "open"), ("T6",)]]  # ValueError
+```
+To use field names instead of positions, use namedtuple.
+```
+from collections import namedtuple
+Ticket = namedtuple("Ticket", ["code", "status", "spent"])
+t = Ticket("T7", "open", 6)
+t.spent  # 6
+t[2]  # 6, positions still work
+```
+
+## Dictionaries
+
+### A dictionary looks up a value by its key
+Each entry is a key and a value. Assigning to a key adds it if it is new and replaces the value if it exists.
+```
+tools = {"saw": 5, "drill": 0}
+tools["saw"]  # 5
+tools["clamp"] = 8
+tools["saw"] = 4
+tools  # {"saw": 4, "drill": 0, "clamp": 8}
+len(tools)  # 3, entries not values
+```
+~~~ strip: The key leads you to the value
+key : "saw" | "drill" | "clamp"
+=
+value : 4 | 0 | 8
+~~~
+
+### Ways to make a dictionary
+Curly braces are the usual way. dict() builds one from other data.
+```
+{"low": 1, "high": 9}  # {"low": 1, "high": 9}
+dict(low=1, high=9)  # {"low": 1, "high": 9}, names become text keys
+dict([("low", 1), ("high", 9)])  # {"low": 1, "high": 9}, from pairs
+dict(zip(["low", "high"], [1, 9]))  # {"low": 1, "high": 9}, from two lists
+{n: n * n for n in [2, 3]}  # {2: 4, 3: 9}, from a rule
+```
+~~~ strip: Pick by what you start with
+you know the values : *{"low": 1}*
+a list of pairs : *dict(pairs)*
+two lists : *dict(zip(a, b))*
+a rule : *{k: v for ...}*
+~~~
+For an empty one, {} and dict() are the same.
+```
+{} == dict()  # True
+```
+The name=value form works only for keys that could be variable names.
+```
+dict(first name="Kim")  # SyntaxError, the key has a space
+dict(2=4)  # SyntaxError, the key is a number
+{"first name": "Kim", 2: 4}  # {"first name": "Kim", 2: 4}, braces take any key
+```
+dict.fromkeys gives every key the same starting value. It is None unless you pass one. Starting at 0 is useful for counting, because keys that never appear still show up.
+```
+dict.fromkeys(["x", "y"])  # {"x": None, "y": None}
+shifts = dict.fromkeys(["Mon", "Tue", "Wed"], 0)
+for day in ["Mon", "Wed", "Mon"]:
+    shifts[day] = shifts[day] + 1
+shifts  # {"Mon": 2, "Tue": 0, "Wed": 1}, Tue is not missing
+```
+~~~ strip: Every key starts with the same value
+. key : "Mon" | "Tue" | "Wed"
+fromkeys(days) : None | None | None
+fromkeys(days, 0) : 0 | 0 | 0
+after counting : *2* | 0 | *1*
+~~~
+Do not use it with a list, because all keys share that one list.
+```
+shared = dict.fromkeys(["x", "y"], [])
+shared["x"].append(1)
+shared  # {"x": [1], "y": [1]}, both changed
+```
+
+### ! Missing keys: square brackets or get
+Square brackets stop with a KeyError. get never does. It gives None, or the default you pass.
+```
+tools["wrench"]  # KeyError
+tools.get("wrench")  # None
+tools.get("wrench", 0)  # 0
+tools.get("saw", 0)  # 4, the default is ignored when the key exists
+```
+~~~ strip: Looking up "wrench", which is not there
+tools["wrench"] : !KeyError! // the program stops
+tools.get("wrench") : None // carries on
+tools.get("wrench", 0) : *0* // carries on with your default
+~~~
+RULE: Use square brackets when the key must be there, so a mistake is loud. Use get when a missing key is normal.
+get does not add the key.
+```
+"wrench" in tools  # False, still not there
+len(tools)  # 3
+```
+None from get can mean two things: no key, or a key whose value is None. Use in to tell them apart.
+```
+phones = {"Raj": None}
+phones.get("Raj")  # None, the key exists
+phones.get("Lee")  # None, no such key
+"Raj" in phones  # True
+"Lee" in phones  # False
+```
+get replaces only a missing key, not a None that is stored.
+```
+phones.get("Raj", "unknown")  # None
+phones.get("Lee", "unknown")  # "unknown"
+```
+
+### ! Quick reference: key there or missing
+~~~ strip: What each one does. Filled means the dictionary changes
+. code : key is there | key is missing
+d[k] : value | !KeyError!
+d.get(k) : value | None
+d.get(k, x) : value | x
+k in d : True | False
+d[k] = v : *replaces the value* | *adds the pair*
+d.setdefault(k, x) : value | *adds x, returns x*
+d.update({k: v}) : *replaces the value* | *adds the pair*
+d.pop(k) : *removes, returns value* | !KeyError!
+d.pop(k, x) : *removes, returns value* | x
+del d[k] : *removes* | !KeyError!
+~~~
+Only square brackets, pop without a default and del can raise a KeyError.
+
+### ! in checks the keys, not the values
+```
+"drill" in tools  # True
+"wrench" not in tools  # True
+8 in tools  # False, 8 is a value, not a key
+8 in tools.values()  # True
+("clamp", 8) in tools.items()  # True, the key and value together
+```
+~~~ strip: in looks only at the top row
+keys : *"saw"* | *"drill"* | *"clamp"*
+=
+values : ~4~ | ~0~ | ~8~
+~~~
+Do not test for a key with get alone. A stored 0, empty text or None looks the same as missing.
+```
+"found" if tools.get("drill") else "missing"  # "missing", wrong, drill is there with 0
+"found" if "drill" in tools else "missing"  # "found", right
+```
+
+### Add, replace and remove entries
+```
+menu = {"soup": 6, "salad": 8}
+menu["cake"] = 5
+menu["soup"] = 7
+menu  # {"soup": 7, "salad": 8, "cake": 5}
+menu.update({"cake": 4, "tea": 2})  # None, but menu has changed
+menu  # {"soup": 7, "salad": 8, "cake": 4, "tea": 2}
+```
+A dictionary has no append. Every value needs a key, so you assign to one. append works only on a list stored inside.
+```
+menu.append("pie")  # AttributeError
+diets = {"vegan": ["soup"]}
+diets["vegan"].append("salad")
+diets  # {"vegan": ["soup", "salad"]}
+```
+~~~ strip: Adding one item
+list : xs.append(v) // goes at the end
+dictionary : d[key] = value // goes under its key
+set : s.add(v) // no position, no key
+~~~
+update changes the dictionary. | builds a new one and leaves both originals alone. In both, the right side wins when a key repeats.
+```
+usual = {"tip": 10, "tax": 8}
+today = {"tip": 15}
+usual | today  # {"tip": 15, "tax": 8}
+usual  # {"tip": 10, "tax": 8}, unchanged
+```
+del removes an entry. pop removes it and hands back the value. Both raise a KeyError for a missing key, unless you give pop a default.
+```
+del menu["tea"]
+menu.pop("cake")  # 4
+menu  # {"soup": 7, "salad": 8}
+menu.pop("pizza")  # KeyError
+menu.pop("pizza", None)  # None, no error
+```
+
+### ! get or setdefault
+Both give a default for a missing key. get leaves the dictionary alone. setdefault also stores the default.
+```
+prefs = {"theme": "dark"}
+prefs.get("size", 12)  # 12
+prefs  # {"theme": "dark"}, nothing added
+prefs.setdefault("size", 12)  # 12
+prefs  # {"theme": "dark", "size": 12}, added
+prefs.setdefault("theme", "light")  # "dark", an existing key is never replaced
+```
+~~~ strip: The dictionary after asking for "size"
+get : "theme" | !"size"! // not added
+setdefault : "theme" | *"size"* // added with the value 12
+~~~
+
+### ! Loop over keys, values or both
+Looping over a dictionary gives the keys. Use items() when you need the values too, and unpack each pair.
+```
+rooms = {"den": 20, "attic": 35, "hall": 9}
+list(rooms)  # ["den", "attic", "hall"], keys
+list(rooms.values())  # [20, 35, 9]
+list(rooms.items())  # [("den", 20), ("attic", 35), ("hall", 9)]
+big = []
+for room, size in rooms.items():
+    if size > 15:
+        big.append(room)
+big  # ["den", "attic"]
+```
+~~~ strip: Three ways to loop
+. each pass : first | second | third
+rooms : "den" | "attic" | "hall"
+rooms.values() : 20 | 35 | 9
+rooms.items() : ("den", 20) | ("attic", 35) | ("hall", 9)
+~~~
+values() works directly with sum, min, max and len.
+```
+sum(rooms.values())  # 64
+max(rooms.values())  # 35, the value only
+sum(rooms.values()) / len(rooms)  # 21.333333333333332, the average
+sum(rooms)  # TypeError, this adds the keys
+```
+Sort by key, or by value with key=.
+```
+sorted(rooms)  # ["attic", "den", "hall"]
+sorted(rooms, key=rooms.get, reverse=True)  # ["attic", "den", "hall"], largest first
+max(rooms, key=rooms.get)  # "attic", the key with the largest value
+```
+sorted gives a list and never changes the dictionary. Sort items() to keep the values, and wrap it in dict() to get a dictionary back.
+```
+sorted(rooms.items())  # [("attic", 35), ("den", 20), ("hall", 9)], by key
+by_size = sorted(rooms.items(), key=lambda pair: pair[1])
+by_size  # [("hall", 9), ("den", 20), ("attic", 35)], by value
+list(dict(by_size))  # ["hall", "den", "attic"], a dictionary in the new order
+list(rooms)  # ["den", "attic", "hall"], the original order
+rooms.sort()  # AttributeError
+```
+~~~ strip: What you sort decides what you get
+sorted(rooms) : "attic" | "den" | "hall"
+sorted(rooms.values()) : 9 | 20 | 35
+sorted(rooms.items()) : ("attic", 35) | ("den", 20) | ("hall", 9)
+~~~
+RULE: Do not add or remove keys while looping over a dictionary. Changing the value of a key that is already there is fine.
+```
+rooms = {"den": 20, "attic": 35, "hall": 9}
+for name in rooms: rooms.pop(name)  # RuntimeError, dictionary changed size during iteration
+rooms  # {"attic": 35, "hall": 9}, the first removal already happened
+```
+To remove keys, loop over a copy of them. list(rooms) is built before the loop starts, so it does not change.
+```
+rooms = {"den": 20, "attic": 35, "hall": 9}
+for name in list(rooms):
+    if rooms[name] < 15:
+        del rooms[name]
+rooms  # {"den": 20, "attic": 35}
+```
+Or build a new dictionary with what you want to keep.
+```
+rooms = {"den": 20, "attic": 35, "hall": 9}
+{room: size for room, size in rooms.items() if size > 15}  # {"den": 20, "attic": 35}
+```
+Changing values is safe, because the keys stay the same.
+```
+for name in rooms:
+    rooms[name] = rooms[name] * 2
+rooms  # {"den": 40, "attic": 70, "hall": 18}
+```
+~~~ strip: While looping over a dictionary
+change a value : *safe*
+add a key : !RuntimeError!
+remove a key : !RuntimeError!
+~~~
+
+### Each key appears once, in the order added
+A repeated key keeps its first place and takes the last value. Removing a key and adding it back moves it to the end.
+```
+{"a": 1, "b": 2, "a": 3}  # {"a": 3, "b": 2}
+line = {"Kim": 1, "Lou": 2}
+line["Kim"] = 9
+list(line)  # ["Kim", "Lou"], same place
+line["Kim"] = line.pop("Kim")
+list(line)  # ["Lou", "Kim"], moved to the end
+```
+The last value wins however you build the dictionary, and Python gives no error or warning.
+```
+{"k": 1, "k": 2}  # {"k": 2}
+dict([("k", 1), ("k", 2)])  # {"k": 2}
+{"k": 1} | {"k": 2}  # {"k": 2}
+{**{"k": 1}, **{"k": 2}}  # {"k": 2}
+dict(k=1, k=2)  # SyntaxError
+```
+~~~ strip: The same key twice
+{"k": 1, "k": 2} : *2 wins*
+d["k"] = 2 : *2 wins*
+d.update({"k": 2}) : *2 wins*
+dict(k=1, k=2) : !SyntaxError!
+d.setdefault("k", 2) : 1 stays // it never replaces
+~~~
+It has an order, but no positions. Square brackets always look for a key, so 0 means a key called 0.
+```
+queue = {"Ben": 4, "Ivy": 7}
+queue[0]  # KeyError, there is no key 0
+queue[0:1]  # KeyError, no slices (TypeError before Python 3.12)
+list(queue)[0]  # "Ben", the first key
+list(queue.items())[-1]  # ("Ivy", 7), the last pair
+next(iter(queue))  # "Ben", the first key without building a list
+{0: "zero"}[0]  # "zero", works only because 0 is a key here
+```
+~~~ strip: What square brackets look for
+list : ["Ben", "Ivy"][0] | *position 0* // "Ben"
+dictionary : queue[0] | !key 0! // KeyError
+~~~
+Order does not matter for ==.
+```
+{"x": 1, "y": 2} == {"y": 2, "x": 1}  # True
+```
+Keys can be any hashable value, so numbers, None and tuples work and lists do not. See Tuple or list? for the reason.
+```
+{7: "a", None: "b", (1, 2): "c"}[None]  # "b"
+{[1, 2]: "c"}  # TypeError
+{{"x": 1}: "d"}  # TypeError, a dictionary cannot be a key either
+{frozenset([1, 2]): "e"}[frozenset([2, 1])]  # "e", a set that cannot change works
+```
+~~~ strip: What can be a key
+yes : *"text"* | *7* | *2.5* | *True* | *None* | *(1, 2)*
+no : ![1, 2]! | !{"x": 1}! | !{1, 2}! | !(1, [2])!
+~~~
+
+### ! Second name or copy, for dictionaries
+It works as it does for lists. = adds a second name, and copy() makes a separate dictionary.
+```
+base = {"port": 80, "tags": ["web"]}
+alias = base
+clone = base.copy()
+alias["port"] = 81
+base["port"]  # 81, same dictionary
+clone["port"]  # 80, separate dictionary
+```
+copy() is shallow, so a list or dictionary stored inside is still shared.
+```
+clone["tags"].append("test")
+base["tags"]  # ["web", "test"], changed through clone
+```
+~~~ strip: After the changes
+. key : "port" | "tags"
+base and alias : 81 | *shared list*
+clone : 80 | *shared list*
+~~~
+
+Assigning a new value to a key in the copy is safe. Only changing a shared object in place reaches the original. deepcopy shares nothing.
+```
+from copy import deepcopy
+plan = {"day": 1, "stops": ["Rome"]}
+near = plan.copy()
+far = deepcopy(plan)
+near["day"] = 2
+near["stops"].append("Pisa")
+far["stops"].append("Nice")
+plan  # {"day": 1, "stops": ["Rome", "Pisa"]}, only the shared list changed
+near["stops"] = ["Bari"]
+plan["stops"]  # ["Rome", "Pisa"], near now has its own list
+```
+~~~ strip: Does a change reach the original?
+. change : = | copy() | deepcopy()
+d["day"] = 2 : *yes* | no | no
+d["stops"].append(x) : *yes* | *yes* | no
+~~~
+
+### ! Count with a dictionary
+Start each new key at 0, then add 1.
+```
+counts = {}
+for ch in "kayak":
+    counts[ch] = counts.get(ch, 0) + 1
+counts  # {"k": 2, "a": 2, "y": 1}
+```
+~~~ strip: The count stored after each letter
+letter : k | a | y | a | k
+=
+count : 1 | 1 | 1 | *2* | *2*
+~~~
+The right side runs first: get the old count, add 1, then store it.
+~~~ strip: counts[ch] = counts.get(ch, 0) + 1
+. step : get the old count | add 1 | store
+first k : 0, the default | 1 | *counts["k"] = 1*
+second k : 1 | 2 | *counts["k"] = 2*
+~~~
+This is the long form that get replaces.
+```
+votes = {}
+for pick in ["blue", "red", "blue"]:
+    if pick in votes:
+        votes[pick] = votes[pick] + 1
+    else:
+        votes[pick] = 1
+votes  # {"blue": 2, "red": 1}
+```
+~~~ strip: What the if version does with each item
+pick : "blue" | "red" | "blue"
+=
+already there? : no | no | *yes*
+=
+action : set to 1 | set to 1 | *add 1*
+~~~
+Without the default, the first time a key appears is an error.
+```
+fresh = {}
+fresh["k"] = fresh["k"] + 1  # KeyError
+```
+Clean the items first, or the same thing is counted under different keys. Sort by value to see the most common.
+```
+seen = {}
+for code in ["E1", "e1 ", "E2", "E1"]:
+    code = code.strip().upper()
+    seen[code] = seen.get(code, 0) + 1
+seen  # {"E1": 3, "E2": 1}
+sorted(seen.items(), key=lambda pair: pair[1], reverse=True)[0]  # ("E1", 3)
+```
+Counter does the same in one step. In an interview, show the loop first.
+```
+from collections import Counter
+Counter("kayak") == counts  # True
+Counter("kayak").most_common(1)  # [("k", 2)]
+Counter("kayak")["z"]  # 0, no KeyError
+```
+
+### ! Counting questions in interviews
+RULE: Count in one pass with a dictionary. Do not call list.count inside a loop, because it reads the whole list again for every item.
+~~~ strip: Items read for a list of 1,000
+one pass : *1,000* // O(n)
+list.count in a loop : !1,000,000! // O(n²)
+~~~
+The rest of these questions start from the same small function.
+```
+def tally(items):
+    counts = {}
+    for item in items:
+        counts[item] = counts.get(item, 0) + 1
+    return counts
+tally("dusty")  # {"d": 1, "u": 1, "s": 1, "t": 1, "y": 1}
+```
+Find the most common item. On a tie, max gives the one that was added first.
+```
+sizes = tally(["M", "S", "M", "L", "S", "M"])
+max(sizes, key=sizes.get)  # "M"
+max(sizes.values())  # 3, how many times
+max({}, key={}.get)  # ValueError, check for an empty input first
+```
+Check whether two strings use the same letters. Compare the counts, because dictionaries are equal whatever the order.
+```
+tally("dusty") == tally("study")  # True
+tally("aab") == tally("abb")  # False
+set("aab") == set("abb")  # True, wrong, a set forgets how many
+sorted("dusty") == sorted("study")  # True, also works but sorting is O(n log n)
+```
+~~~ strip: Same letters, different counts
+. letter : a | b
+"aab" : *2* | 1
+"abb" : 1 | *2*
+~~~
+Find the first item that appears once. Count first, then go through the original order again.
+```
+def first_once(text):
+    counts = tally(text)
+    for ch in text:
+        if counts[ch] == 1:
+            return ch
+    return None
+first_once("teeter")  # "r"
+first_once("noon")  # None
+```
+
+### ! Group into a dictionary of lists
+Give each new key an empty list, then append to it.
+```
+staff = [("Oslo", "Mia"), ("Lima", "Raj"), ("Oslo", "Zoe")]
+by_city = {}
+for city, person in staff:
+    by_city.setdefault(city, []).append(person)
+by_city  # {"Oslo": ["Mia", "Zoe"], "Lima": ["Raj"]}
+```
+~~~ strip: Rows go to the list for their key
+"Oslo" : "Mia" | "Zoe"
+"Lima" : "Raj"
+~~~
+get does not work here. It hands you a new list that is never stored, so the item is lost.
+```
+lost = {}
+lost.get("Oslo", []).append("Mia")
+lost  # {}, nothing was saved
+```
+defaultdict makes the empty list for you.
+```
+from collections import defaultdict
+auto = defaultdict(list)
+for city, person in staff:
+    auto[city].append(person)
+auto["Oslo"]  # ["Mia", "Zoe"]
+auto["Rome"]  # [], careful, reading a missing key adds it
+"Rome" in auto  # True
+```
+
+### ! Invert a dictionary: swap keys and values
+```
+codes = {"Peru": "PE", "Chad": "TD"}
+{code: name for name, code in codes.items()}  # {"PE": "Peru", "TD": "Chad"}
+```
+If values repeat, later keys overwrite earlier ones with no error, because a key can appear only once.
+```
+team_of = {"Kim": "red", "Lou": "blue", "Max": "red"}
+{team: name for name, team in team_of.items()}  # {"red": "Max", "blue": "Lou"}, Kim is lost
+```
+~~~ strip: Two people want the key "red"
+person : !"Kim"! | "Lou" | "Max"
+=
+new key : "red" | "blue" | "red"
+~~~
+Check that the values are unique first, or group the names into lists.
+```
+len(set(team_of.values())) == len(team_of)  # False, some values repeat
+members = {}
+for name, team in team_of.items():
+    members.setdefault(team, []).append(name)
+members  # {"red": ["Kim", "Max"], "blue": ["Lou"]}
+```
+The values must also be hashable, because they become keys.
+```
+{v: k for k, v in {"a": [1, 2]}.items()}  # TypeError
+```
+
+### ! Two numbers that add up to a target
+The simple way checks every pair, O(n²). Remember what you have seen in a dictionary and one pass is enough, O(n).
+```
+def find_pair(nums, target):
+    seen = {}
+    for i, n in enumerate(nums):
+        need = target - n
+        if need in seen:
+            return seen[need], i
+        seen[n] = i
+    return None
+find_pair([8, 3, 11, 6], 9)  # (1, 3), because 3 + 6 is 9
+find_pair([5, 5], 10)  # (0, 1), works with repeats
+find_pair([5], 10)  # None, one item cannot be used twice
+```
+~~~ strip: Target 9, one pass
+number : 8 | 3 | 11 | 6
+=
+need : 1 | 6 | -2 | *3*
+=
+seen before? : no | no | no | *yes, at 1*
+~~~
+Check for need before storing n. The other way round, 5 would pair with itself.
+
+## Sets
+
+### A set keeps each value once
+Write values in curly braces, with no colons. Repeats are dropped without any error.
+```
+visited = {"Rome", "Bonn", "Rome", "Cork"}
+len(visited)  # 3
+"Bonn" in visited  # True
+"Oslo" in visited  # False
+visited == {"Cork", "Rome", "Bonn"}  # True, order does not matter
+```
+~~~ strip: The second "Rome" is dropped
+written : "Rome" | "Bonn" | !"Rome"! | "Cork"
+kept : *"Rome"* | *"Bonn"* | _ | *"Cork"*
+~~~
+A set has no order, so there is no first or last item and no positions. Python can print it in any order.
+```
+visited[0]  # TypeError, a set has no positions
+visited[:2]  # TypeError, no slices
+sorted(visited)[0]  # "Bonn", sort it to get a list with positions
+for city in sorted(visited): print(city, end=" ")  # prints Bonn Cork Rome
+```
+RULE: {} is an empty dictionary, never an empty set. Write set() for an empty set.
+```
+type({"a", "b"}).__name__  # "set"
+type({"a": 1}).__name__  # "dict", colons make a dictionary
+type({}).__name__  # "dict"
+type(set()).__name__  # "set"
+```
+~~~ strip: Which braces make what
+{"a", "b"} : *set*
+{"a": 1} : dictionary
+{} : !dictionary! // not a set
+set() : *set* // the empty one
+~~~
+The mistake shows up later, when you try to add to it.
+```
+found = {}
+found.add("x")  # AttributeError, a dictionary has no add
+found = set()
+found.add("x")
+found  # {"x"}
+```
+Values that are equal count as one, even if their types differ. Items must be hashable, like dictionary keys.
+```
+len({1, 1.0, True})  # 1, all three are equal
+len({"a", "A"})  # 2, case counts
+{[1, 2], [3]}  # TypeError
+```
+
+### ! Container or contents: what can change, what can go inside
+Ask three separate questions about each type. Filled means yes.
+~~~ strip: The five containers side by side
+. type : can it change? | what can go inside | can it go in a set?
+list : *yes* | anything | no
+dict : *yes* | hashable keys, any values | no
+set : *yes* | hashable items only | no
+tuple : no | anything | *if all inside is hashable*
+frozenset : no | hashable items only | *yes*
+~~~
+A tuple is the fixed container that accepts anything. A set is the changeable container that is strict about what goes in.
+```
+t = ("Ivy", [90])
+t[1].append(75)
+t  # ("Ivy", [90, 75]), the inner list changed
+t[1] = [60]  # TypeError, the tuple did not
+s = {"Ivy", 90}
+s.add(("Ivy", 90))
+len(s)  # 3, the set changed
+s.add(["Ivy"])  # TypeError, but it refuses a list
+```
+RULE: Set items must be hashable, which is not quite the same as immutable. The two differ in the cases below.
+~~~ strip: Immutable and hashable compared
+. value : immutable? | hashable?
+"Ivy", 90, None : *yes* | *yes*
+("Ivy", 90) : *yes* | *yes*
+("Ivy", [90]) : *yes* | !no! // a list is inside
+["Ivy", 90] : no | no
+object of your own class : no | *yes* // hashed by identity
+~~~
+Defining __eq__ in your own class without __hash__ makes its objects unhashable.
+```
+class Pin:
+    pass
+len({Pin(), Pin()})  # 2, two separate objects
+class Spot:
+    def __eq__(self, other):
+        return True
+{Spot()}  # TypeError
+```
+
+### ! Add and remove: add, discard and remove
+add puts in one value and does nothing if it is already there.
+```
+access = {"read", "write"}
+access.add("share")
+access.add("read")
+access  # {"read", "write", "share"}, read is still there once
+```
+discard and remove both take a value out. They differ only when the value is missing.
+```
+access.discard("share")
+access.discard("delete")  # None, not there, no error
+access.remove("write")
+access  # {"read"}
+access.remove("delete")  # KeyError
+```
+~~~ strip: The value is there, or it is missing
+. code : value is there | value is missing
+add(x) : nothing changes | *adds it*
+discard(x) : *removes it* | nothing changes
+remove(x) : *removes it* | !KeyError!
+~~~
+RULE: Use remove when the value must be there, so a mistake is loud. Use discard when a missing value is normal.
+update adds several values. Give it a list, not one piece of text, or you get single letters.
+```
+access.update(["print", "scan"])
+access  # {"read", "print", "scan"}
+letters = set()
+letters.update("hey")
+letters  # {"h", "e", "y"}
+```
+pop removes any one value, and you cannot choose which. On an empty set it is an error.
+```
+{"only"}.pop()  # "only"
+set().pop()  # KeyError
+```
+All of these except pop return None, so do not assign the result.
+Do not add or remove items while looping over the set. Build a new one, or loop over a copy.
+```
+ports = {22, 80, 443}
+for p in ports: ports.discard(p)  # RuntimeError, Set changed size during iteration
+{p for p in {22, 80, 443} if p > 50}  # {80, 443}
+```
+
+### ! Checking in on a set is fast
+in reads the same for a set and a list. A set goes almost straight to the value by its hash, O(1) on average. A list is read item by item, O(n).
+```
+blocked = {"spam.io", "ads.net"}
+"ads.net" in blocked  # True
+[site for site in ["ads.net", "news.org"] if site not in blocked]  # ["news.org"]
+```
+~~~ strip: Looking for "d"
+list : ~"a"~ | ~"b"~ | ~"c"~ | *"d"* // checks 4 items
+set : _ | _ | _ | *"d"* // goes almost straight there
+~~~
+RULE: Before a loop that checks in many times, turn the list into a set once. Do it before the loop, never inside it.
+```
+members = ["Ana", "Raj", "Lee"]
+guests = ["Raj", "Tom", "Ana"]
+member_set = set(members)
+[g for g in guests if g in member_set]  # ["Raj", "Ana"], fast and keeps the order
+[g for g in guests if g in set(members)]  # ["Raj", "Ana"], same answer, slow
+```
+~~~ strip: 1,000 guests checked against 1,000 members
+g in members : !up to 1,000,000 steps!
+g in set(members), in the loop : !1,000 sets built!
+g in member_set, built once : *about 2,000 steps*
+~~~
+Each value sits where its hash sends it, not where you wrote it. That is why a set has no useful order. A whole number is its own hash, so the places are easy to see.
+```
+[n % 8 for n in [12, 9, 2]]  # [4, 1, 2], the place for each one
+```
+~~~ strip: {12, 9, 2} inside a small set with 8 places
+. place : 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7
+value : ~ ~ | *9* | *2* | ~ ~ | *12* | ~ ~ | ~ ~ | ~ ~
+~~~
+Two values can be sent to the same place. Python then compares them with == and tries another place, so nothing is lost.
+```
+len({1, 9, 17})  # 3, all three want place 1
+```
+The place depends on the hash, so the hash must never change. Items follow the same rule as dictionary keys.
+```
+{("a", 1), None, 3.5, "b"} == {"b", 3.5, None, ("a", 1)}  # True, all hashable
+{{"a": 1}}  # TypeError, a dictionary can change
+{{1, 2}}  # TypeError, so can a set
+len({frozenset({1, 2})})  # 1, a frozenset cannot change
+```
+
+### ! Remove duplicates from a list
+set() drops repeats but forgets the order. Use sorted() for sorted order, or dict.fromkeys to keep the original order.
+```
+queue = ["Zed", "Amy", "Zed", "Kai", "Amy"]
+len(set(queue))  # 3, how many different names
+sorted(set(queue))  # ["Amy", "Kai", "Zed"]
+list(dict.fromkeys(queue))  # ["Zed", "Amy", "Kai"], first seen order
+len(queue) != len(set(queue))  # True, so there are repeats
+```
+Missing numbers can spoil a distinct count, because nan is not equal to another nan. None does not have this problem.
+```
+len({float("nan"), float("nan")})  # 2, counted as two different values
+len({None, None})  # 1
+```
+~~~ strip: Three ways, three orders
+queue : "Zed" | "Amy" | !"Zed"! | "Kai" | !"Amy"!
+set(queue) : ~3 names~ // no fixed order
+sorted(set(queue)) : "Amy" | "Kai" | "Zed"
+list(dict.fromkeys(queue)) : *"Zed"* | *"Amy"* | *"Kai"*
+~~~
+RULE: If the order matters, do not use list(set(x)). It scrambles the order. Use list(dict.fromkeys(x)).
+How the short way works, one step at a time. fromkeys makes each item a key with the value None. It does not count.
+```
+step = dict.fromkeys(queue)
+step  # {"Zed": None, "Amy": None, "Kai": None}
+list(step)  # ["Zed", "Amy", "Kai"], a list of the keys
+step.keys() == ["Zed", "Amy", "Kai"]  # False, keys() is a view, not a list
+```
+~~~ strip: list, then dictionary, then list
+queue : "Zed" | "Amy" | !"Zed"! | "Kai" | !"Amy"!
+fromkeys : "Zed": None | "Amy": None | _ | "Kai": None
+list() : *"Zed"* | *"Amy"* | _ | *"Kai"*
+~~~
+The long way uses a set to remember what was seen and a list to keep the order. Interviewers often ask for this one.
+```
+def unique(items):
+    seen = set()
+    result = []
+    for item in items:
+        if item not in seen:
+            seen.add(item)
+            result.append(item)
+    return result
+unique(["Zed", "Amy", "Zed", "Kai", "Amy"])  # ["Zed", "Amy", "Kai"]
+```
+RULE: Check the set, not the result list. item not in result gives the same answer but reads the list every time, O(n²) instead of O(n).
+~~~ strip: The 5th new item arrives. How much is read?
+not in result : ~1~ | ~2~ | ~3~ | ~4~ // reads all 4, and more each time
+not in seen : *1 lookup* // about the same however many there are
+~~~
+The set needs hashable items. For a list of lists, store a tuple of each one.
+```
+unique([[1, 2], [1, 2]])  # TypeError
+[list(t) for t in unique([tuple(r) for r in [[1, 2], [3, 4], [1, 2]]])]  # [[1, 2], [3, 4]]
+```
+
+### ! Combine two sets: union, intersection, difference
+Each operator builds a new set and leaves both originals alone.
+```
+kim = {"figs", "tea"}
+lou = {"tea", "rice"}
+kim | lou  # {"figs", "tea", "rice"}
+kim & lou  # {"tea"}
+kim - lou  # {"figs"}
+kim ^ lou  # {"figs", "rice"}
+kim  # {"figs", "tea"}, unchanged
+```
+~~~ venn: The filled part is what you keep
+kim , lou
+figs , tea , rice
+kim | lou : LBR : union, in either
+kim & lou : B : intersection, in both
+kim - lou : L : difference, only in kim
+kim ^ lou : LR : in exactly one
+~~~
+Only the difference depends on which set comes first. The set you keep items from goes on the left.
+```
+lou - kim  # {"rice"}
+kim & lou == lou & kim  # True
+kim + lou  # TypeError, use | to combine sets
+```
+The operators need a set on both sides. The methods also accept a list or anything else you can loop over.
+```
+kim | ["milk"]  # TypeError
+kim.union(["milk"])  # {"figs", "tea", "milk"}
+kim.intersection(["tea", "milk"])  # {"tea"}
+kim.difference(["tea"], ["figs"])  # set(), several lists at once
+["milk"].union(kim)  # AttributeError, the left side must be a set
+```
+Add = to change the first set in place.
+```
+basket = {"pen"}
+basket |= {"ink", "pen"}
+basket  # {"pen", "ink"}
+basket -= {"pen"}
+basket  # {"ink"}
+```
+
+### ! Compare two sets: subset, superset and no overlap
+```
+needed = {"SQL", "Python"}
+has = {"SQL", "Python", "Excel"}
+needed <= has  # True, every needed skill is there
+has >= needed  # True, the same question from the other side
+needed - has  # set(), nothing is missing
+needed <= ["SQL", "Python"]  # TypeError, <= needs a set
+needed.issubset(["SQL", "Python"])  # True, the method takes a list
+needed.isdisjoint({"Java"})  # True, nothing in common
+needed == {"Python", "SQL"}  # True
+```
+
+### ! Set questions in interviews
+Find the first item that repeats. Stop as soon as you meet something already seen.
+```
+def first_repeat(items):
+    seen = set()
+    for item in items:
+        if item in seen:
+            return item
+        seen.add(item)
+    return None
+first_repeat(["K2", "J7", "M1", "J7", "K2"])  # "J7"
+first_repeat(["K2", "J7"])  # None
+```
+~~~ strip: Stop at the first one already seen
+item : "K2" | "J7" | "M1" | "J7" | "K2"
+=
+seen before? : no | no | no | *yes* | ~not reached~
+~~~
+Find what is missing, or what several lists share.
+```
+set(range(1, 6)) - {1, 2, 4, 5}  # {3}, the missing number
+teams = [["Ana", "Raj"], ["Raj", "Lee"], ["Raj", "Ana"]]
+set.intersection(*[set(t) for t in teams])  # {"Raj"}, in every list
+```
+Measure how alike two groups are: shared items divided by all items. This is Jaccard similarity, common in data roles.
+```
+def alike(a, b):
+    a, b = set(a), set(b)
+    if not a and not b:
+        return 1.0
+    return len(a & b) / len(a | b)
+alike(["jazz", "rock"], ["rock", "folk", "jazz", "soul"])  # 0.5
+alike([], ["rock"])  # 0.0
+```
+Returning 1.0 for two empty groups is a choice, so say it out loud.
+
+### ! Longest run of consecutive numbers
+Sorting works in O(n log n). A set does it in O(n): start counting only at a number with nothing just before it.
+```
+def longest_run(nums):
+    have = set(nums)
+    best = 0
+    for n in have:
+        if n - 1 not in have:
+            size = 1
+            while n + size in have:
+                size = size + 1
+            best = max(best, size)
+    return best
+longest_run([40, 7, 9, 41, 8, 10])  # 4, from 7 to 10
+longest_run([])  # 0
+```
+~~~ strip: Only a number that starts a run is counted from
+number : *7* | 8 | 9 | 10 | *40* | 41
+=
+one less is there? : no, start | yes, skip | yes, skip | yes, skip | no, start | yes, skip
+~~~
+
+### ! What each operation costs
+n is the number of items. Dictionary and set costs are averages.
+~~~ strip: Common costs
+. operation : cost | why
+len(x) : *O(1)* | the size is stored
+xs[i] : *O(1)* | goes straight to the position
+xs.append(v), xs.pop() : *O(1)* | works at the end
+d[k], k in d, v in s : *O(1)* | goes by the hash
+v in xs, xs.index(v) : O(n) | reads one by one
+xs.insert(0, v), xs.pop(0) : O(n) | every item moves
+xs[a:b], xs.copy() : O(n) | copies the items
+sorted(xs), xs.sort() : O(n log n) | sorting
+a loop inside a loop : !O(n²)! | n passes of n steps
+~~~
+A slow operation inside a loop multiplies. in on a list inside a loop is O(n²), even though you see only one loop.
+
+## Nested data
+
+### ! Three shapes: list of dicts, dict of lists, dict of dicts
+Lists and dictionaries can hold each other. Pick the shape by how you will look things up.
+~~~ strip: Which shape for which job
+. shape : looks like | good for
+list of dicts : [{"name": "fern", "cm": 30}, ...] | rows, in order
+dict of lists : {"mon": [18, 21], "tue": [19]} | many values under one key
+dict of dicts : {"d1": {"room": "lab"}, ...} | one record, found by its id
+~~~
+A list of dicts is a table. Each dict is a row, and its keys are the column names.
+```
+plants = [{"name": "fern", "cm": 30}, {"name": "cactus", "cm": 12}]
+plants[0]["name"]  # "fern", a position and then a key
+[p["name"] for p in plants if p["cm"] > 20]  # ["fern"]
+sum(p["cm"] for p in plants)  # 42
+min(plants, key=lambda p: p["cm"])["name"]  # "cactus"
+```
+~~~ strip: plants as a table
+. row : name | cm
+plants[0] : "fern" | 30
+plants[1] : "cactus" | 12
+~~~
+A dict of lists keeps a group of values under each key.
+```
+temps = {"mon": [18, 21], "tue": [19]}
+temps["mon"][1]  # 21, a key and then a position
+temps["tue"].append(23)
+{day: max(vals) for day, vals in temps.items()}  # {"mon": 21, "tue": 23}
+```
+A dict of dicts gives each record its own id.
+```
+devices = {"d1": {"room": "lab", "on": True}, "d2": {"room": "hall", "on": False}}
+devices["d2"]["room"]  # "hall", a key and then a key
+[code for code, info in devices.items() if info["on"]]  # ["d1"]
+```
+
+### ! Read a nested value from the outside in
+Take one step at a time. Each pair of brackets works on what the step before gave you.
+```
+crew = {
+    "Kim": {"role": "lead", "skills": ["SQL", "Excel"]},
+    "Lou": {"role": "analyst", "skills": []},
+}
+crew["Kim"]  # {"role": "lead", "skills": ["SQL", "Excel"]}
+crew["Kim"]["role"]  # "lead"
+crew["Kim"]["skills"][0]  # "SQL"
+crew["Lou"]["skills"].append("Python")
+crew["Lou"]["skills"]  # ["Python"]
+```
+~~~ strip: crew["Kim"]["skills"][0], step by step
+crew["Kim"] : *the inner dictionary* // a key
+["skills"] : *["SQL", "Excel"]* // a key
+[0] : *"SQL"* // a position
+~~~
+If an outer key may be missing, give get an empty dictionary so the next step still works.
+```
+crew["Max"]["role"]  # KeyError
+crew.get("Max").get("role")  # AttributeError, None has no get
+crew.get("Max", {}).get("role", "unknown")  # "unknown"
+```
+The {} covers a missing key, but not a key whose value is None. JSON null gives you exactly that. Use or {} to cover both.
+```
+jobs = [{"site": {"zip": "78701"}}, {}, {"site": None}]
+jobs[0].get("site", {}).get("zip", "none")  # "78701"
+jobs[1].get("site", {}).get("zip", "none")  # "none", the key is missing
+jobs[2].get("site", {}).get("zip", "none")  # AttributeError, None has no get
+[(j.get("site") or {}).get("zip", "none") for j in jobs]  # ["78701", "none", "none"]
+```
+~~~ strip: What each version does
+. the data : site is there | site is missing | site is None
+["site"]["zip"] : value | !KeyError! | !TypeError!
+.get("site", {}).get("zip") : value | None | !AttributeError!
+(.get("site") or {}).get("zip") : *value* | *None* | *None*
+~~~
+get works only on dicts. For a list inside, check that it has items before you use a position.
+```
+rec = {"phones": []}
+rec["phones"][0]  # IndexError
+rec["phones"][0] if rec.get("phones") else "none"  # "none"
+```
+
+### ! The list points to its dicts, it does not copy them
+Every name that reaches the same dict sees the same change.
+```
+pets = [{"name": "Rex", "kg": 12}, {"name": "Mia", "kg": 4}]
+cat = pets[1]
+cat["kg"] = 5
+pets[1]["kg"]  # 5, changed through cat
+cat is pets[1]  # True, one dict
+```
+~~~ cat and pets[1] reach the same dict
+pets -> @p1 | @p2
+cat => @p2
+@p1 : "name": "Rex" | "kg": 12
+@p2 : "name": "Mia" | "kg": 5
+~~~
+So a loop can update the rows. Changing p works, but giving the name p a new dict does not.
+```
+for p in pets:
+    p["kg"] = p["kg"] + 1
+[p["kg"] for p in pets]  # [13, 6], changed
+for p in pets:
+    p = {"name": "none", "kg": 0}
+[p["kg"] for p in pets]  # [13, 6], not changed
+```
+Copying the list still shares the dicts. Copy each row too, or use deepcopy if the rows hold lists or dicts.
+```
+loose = pets.copy()
+loose[0]["kg"] = 99
+pets[0]["kg"]  # 99, the row was shared
+safe = [p.copy() for p in pets]
+safe[0]["kg"] = 1
+pets[0]["kg"]  # 99, the row was not shared
+```
+If a row holds a list, copying each row is not enough. deepcopy goes all the way down.
+```
+from copy import deepcopy
+trips = [{"to": "Bonn", "stops": ["Ulm"]}]
+rowwise = [t.copy() for t in trips]
+full = deepcopy(trips)
+rowwise[0]["to"] = "Kiel"
+rowwise[0]["stops"].append("Jena")
+trips  # [{"to": "Bonn", "stops": ["Ulm", "Jena"]}], the inner list was shared
+full  # [{"to": "Bonn", "stops": ["Ulm"]}], fully separate
+```
+~~~ strip: How deep each copy goes. Filled means a separate copy
+. level : outer list | each row | lists in a row
+backup = rows : shared | shared | shared
+rows.copy() : *separate* | shared | shared
+[r.copy() for r in rows] : *separate* | *separate* | shared
+deepcopy(rows) : *separate* | *separate* | *separate*
+~~~
+RULE: Make the backup before you change anything, and pick a copy that reaches the level you will change.
+deepcopy costs more time and memory, because it rebuilds every list and dict inside. Numbers and text are reused, since they cannot change.
+```
+src = [["x"]]
+deepcopy(src)[0] is src[0]  # False, the inner list is new
+deepcopy(src)[0][0] is src[0][0]  # True, the text is reused
+```
+~~~ strip: Copying 100,000 small rows, one test run
+rows.copy() : *about 1 ms*
+[r.copy() for r in rows] : about 15 ms
+deepcopy(rows) : !about 260 ms!
+~~~
+Use deepcopy when you will change nested values and must keep the original.
+When is .copy() enough? It depends on what is inside, not on the type. The items are always shared, but sharing does no harm when they cannot change.
+```
+sizes = [4, 7]
+twin = sizes.copy()
+twin[0] is sizes[0]  # True, the number is shared
+twin[0] = 9
+sizes  # [4, 7], safe, because 9 replaced the 4 only in twin
+```
+~~~ strip: Is .copy() enough?
+a set : *yes* // its items must be hashable, so built in ones cannot change
+list of numbers or text : *yes*
+dict with number or text values : *yes*
+list or dict holding lists or dicts : !no! // use deepcopy
+tuple or text : no .copy() // it cannot change, so you do not need one
+~~~
+```
+(4, 7).copy()  # AttributeError
+```
+
+### ! What does this print? copy, append, then change a value
+This tests two levels at once: the outer list, which copy made separate, and the dict inside, which is still shared.
+```
+team = [{"pts": 3}]
+twin = team.copy()
+twin.append({"pts": 7})
+twin[0]["pts"] = 8
+team  # [{"pts": 8}]
+twin  # [{"pts": 8}, {"pts": 7}]
+```
+~~~ Two lists, one shared dict
+team -> @t1
+twin -> @t1 | @t2
+@t1 : "pts": 8
+@t2 : "pts": 7
+~~~
+~~~ strip: Does each line reach team?
+twin.append(...) : no // changes the outer list, which is separate
+twin[0]["pts"] = 8 : *yes* // goes into the shared dict
+twin[0] = {"pts": 8} : no // replaces the item in twin only
+~~~
+Replacing the item looks almost the same but leaves the original alone.
+```
+team = [{"pts": 3}]
+twin = team.copy()
+twin[0] = {"pts": 8}
+team  # [{"pts": 3}]
+```
+With deepcopy, none of these lines would reach team. Say it like this: copy is shallow, so there are two lists that share the first dict.
+
+### Split a long chain into steps
+Both versions read the same value. When a chain confuses you, give each step a name and print it.
+```
+order = {"items": [{"sku": "A1", "sizes": ["S", "M"]}]}
+order["items"][0]["sizes"][1]  # "M"
+items = order["items"]
+first = items[0]
+sizes = first["sizes"]
+sizes[1]  # "M"
+```
+~~~ strip: What each step gives you
+items : list // next use a position
+first : dict // next use a key
+sizes : list // next use a position
+sizes[1] : *"M"* // the value
+~~~
+type() tells you which kind of bracket comes next.
+```
+type(order["items"]).__name__  # "list"
+order["items"]["sku"]  # TypeError, a list needs a position
+[item["sku"] for item in order["items"]]  # ["A1"], or loop over the rows
+```
+
+### ! Change one shape into another
+If you search a list of dicts by id again and again, each search reads the list, O(n). Build a dict of dicts once and each lookup is O(1) on average.
+```
+rows = [{"id": 7, "city": "Oslo"}, {"id": 9, "city": "Lima"}, {"id": 4, "city": "Oslo"}]
+by_id = {r["id"]: r for r in rows}
+by_id[9]["city"]  # "Lima"
+```
+Group the rows by a column to get a dict of lists.
+```
+ids_in = {}
+for r in rows:
+    ids_in.setdefault(r["city"], []).append(r["id"])
+ids_in  # {"Oslo": [7, 4], "Lima": [9]}
+```
+~~~ strip: The same three rows, three shapes
+list of dicts : row 7 | row 9 | row 4 // read in order
+by_id : *7* | *9* | *4* // jump to one id
+ids_in : "Oslo": [7, 4] | "Lima": [9] // jump to one group
+~~~
+Two traps. A repeated id keeps only the last row, and by_id holds the same row objects, not copies.
+```
+len({r["city"]: r for r in rows})  # 2, one Oslo row was lost
+by_id[9]["city"] = "Rome"
+rows[1]["city"]  # "Rome", changed too
+```
+
+### ! Count, total and group a list of dicts
+All three use the same loop. Take the field you group by as the key. Only the last line changes.
+```
+calls = [{"team": "north", "mins": 12}, {"team": "south", "mins": 5}, {"team": "north", "mins": 8}]
+count, total, group = {}, {}, {}
+for c in calls:
+    k = c["team"]
+    count[k] = count.get(k, 0) + 1
+    total[k] = total.get(k, 0) + c["mins"]
+    if k not in group:
+        group[k] = []
+    group[k].append(c["mins"])
+count  # {"north": 2, "south": 1}
+total  # {"north": 20, "south": 5}
+group  # {"north": [12, 8], "south": [5]}
+```
+~~~ strip: The same rows, three results
+. key : count, a number | total, a number | group, a list
+"north" : 2 | 20 | [12, 8]
+"south" : 1 | 5 | [5]
+~~~
+~~~ strip: What each one starts from and does
+. result : first value for a new key | then
+count : 0 | + 1
+total : 0 | + the amount
+group : [] | append the item
+~~~
+The if version and setdefault do the same job. Leaving out the first value is a KeyError.
+```
+again = {}
+for c in calls:
+    again.setdefault(c["team"], []).append(c["mins"])
+again == group  # True
+{}["north"].append(12)  # KeyError
+```
+RULE: Make the empty list only when the key is new. If you write group[k] = [] on every pass, each group keeps only its last item, with no error.
+```
+wrong = {}
+for c in calls:
+    wrong[c["team"]] = []
+    wrong[c["team"]].append(c["mins"])
+wrong  # {"north": [8], "south": [5]}, the 12 is gone
+```
+~~~ strip: The "north" list after each north row
+new key only : [12] | *[12, 8]*
+every pass : [12] | ![8]! // emptied, then 8 added
+~~~
+A quick check catches it: the groups together must hold as many items as there are rows.
+```
+sum(len(v) for v in group.values()) == len(calls)  # True
+sum(len(v) for v in wrong.values()) == len(calls)  # False
+```
+With the total and the count you have the average for each group.
+```
+{k: total[k] / count[k] for k in total}  # {"north": 10.0, "south": 5.0}
+```
+
+### ! A full interview answer with a list of dicts
+Read the shape out loud first: a list of dicts, each with a shop and a rating. Then name the edge cases before you write.
+~~~ strip: The order to work in
+1 say the shape : list of dicts, with shop and rating
+2 say the result : one entry per shop, so a dict
+3 ask : empty list? missing field? ties?
+4 write : loop, then filter or pick the top
+~~~
+Which shops have more than one low rating? Filter the rows, count, then filter the groups. In SQL this is WHERE, GROUP BY and HAVING.
+```
+reviews = [{"shop": "Elm", "rating": 2}, {"shop": "Oak", "rating": 5}, {"shop": "Elm", "rating": 1}, {"shop": "Oak", "rating": 2}, {"shop": "Ash"}]
+low = {}
+for r in reviews:
+    rating = r.get("rating")
+    if rating is not None and rating < 3:
+        low[r["shop"]] = low.get(r["shop"], 0) + 1
+low  # {"Elm": 2, "Oak": 1}, Ash has no rating and is skipped
+[shop for shop, n in low.items() if n > 1]  # ["Elm"]
+```
+~~~ strip: Three steps
+rows : Elm 2 | !Oak 5! | Elm 1 | Oak 2 | !Ash none!
+counted : Elm: 2 | Oak: 1
+kept : *Elm: 2* | !Oak: 1!
+~~~
+Which shop appears most? Return every winner, so a tie is not hidden, and handle an empty list.
+```
+def most_common(rows, field):
+    counts = {}
+    for r in rows:
+        counts[r[field]] = counts.get(r[field], 0) + 1
+    if not counts:
+        return []
+    top = max(counts.values())
+    return [k for k, n in counts.items() if n == top]
+most_common(reviews, "shop")  # ["Elm", "Oak"], a tie
+most_common([], "shop")  # []
+```
+
+### ! The best row in each group
+Keep one row per key and replace it when a better one comes along.
+```
+runs = [{"who": "Ivy", "km": 5}, {"who": "Sam", "km": 8}, {"who": "Ivy", "km": 9}]
+best = {}
+for r in runs:
+    k = r["who"]
+    if k not in best or r["km"] > best[k]["km"]:
+        best[k] = r
+best["Ivy"]["km"]  # 9
+len(best)  # 2, one row per person
+```
+~~~ strip: What best holds after each row
+row : Ivy 5 | Sam 8 | Ivy 9
+=
+best : Ivy 5 | Ivy 5, Sam 8 | *Ivy 9, Sam 8*
+~~~
+
+### ! Join two lists of dicts
+Turn one list into a lookup by id, then loop over the other. This is O(n + m). A loop inside a loop would be O(n × m).
+```
+users = [{"id": 1, "name": "Ana"}, {"id": 2, "name": "Raj"}]
+orders = [{"user": 2, "amt": 30}, {"user": 9, "amt": 12}, {"user": 2, "amt": 5}]
+name_of = {u["id"]: u["name"] for u in users}
+[(name_of.get(o["user"]), o["amt"]) for o in orders]  # [("Raj", 30), (None, 12), ("Raj", 5)], a left join
+[(name_of[o["user"]], o["amt"]) for o in orders if o["user"] in name_of]  # [("Raj", 30), ("Raj", 5)], an inner join
+```
+~~~ strip: Look up each order's user
+order : user 2 | user 9 | user 2
+=
+name_of : "Raj" | !no match! | "Raj"
+~~~
+
+### ! Rows that hold a list: loop inside a loop
+The outer loop takes each row and the inner loop takes each item in its list. To make a flat table, repeat the row's fields for every item.
+```
+baskets = [{"who": "Ivy", "items": ["pen", "ink"]}, {"who": "Sam", "items": []}, {"who": "Lee", "items": ["pen"]}]
+flat = []
+for b in baskets:
+    for item in b["items"]:
+        flat.append({"who": b["who"], "item": item})
+len(flat)  # 3
+flat[1]  # {"who": "Ivy", "item": "ink"}
+[item for b in baskets for item in b["items"]]  # ["pen", "ink", "pen"], the same loops in one line
+```
+~~~ strip: Three rows with lists become three flat rows
+. row : Ivy | Sam | Lee
+items : pen, ink | !empty! | pen
+flat rows : 2 | !0! | 1
+~~~
+A row with an empty list disappears, so Sam is not in flat. If you must keep such rows, loop over b["items"] or [None].
+```
+[(b["who"], i) for b in baskets for i in b["items"] or [None]]  # [("Ivy", "pen"), ("Ivy", "ink"), ("Sam", None), ("Lee", "pen")]
+```
+
+### A row with a missing field
+Real records do not always have every key. Square brackets stop at the first gap. get carries on.
+```
+people = [{"name": "Kim", "age": 41}, {"name": "Lou"}]
+[p["age"] for p in people]  # KeyError
+[p.get("age") for p in people]  # [41, None]
+known = [p["age"] for p in people if p.get("age") is not None]
+sum(known) / len(known)  # 41.0, the average of known ages only
+```
+Using get("age", 0) here would count Lou as 0 and pull the average down to 20.5.
+
+### ! JSON: nested data as text
+JSON is how web APIs and .json files carry lists and dicts. It is text, so you convert it before you use it.
+```
+import json
+raw = '{"city": "Oslo", "open": true, "fax": null, "hours": [9, 17]}'
+raw["city"]  # TypeError, raw is still text
+shop = json.loads(raw)
+shop  # {"city": "Oslo", "open": True, "fax": None, "hours": [9, 17]}
+shop["hours"][1]  # 17
+json.dumps({"ok": True, "note": None})  # '{"ok": true, "note": null}'
+```
+~~~ strip: loads reads text, dumps makes text
+json.loads : JSON text | *Python lists and dicts*
+json.dumps : Python lists and dicts | *JSON text*
+~~~
+The s stands for string. json.load(f) and json.dump(obj, f), with no s, read and write an open file.
+~~~ strip: The small differences
+. in : Python | JSON
+yes and no : True, False | true, false
+nothing : None | null
+quotes : 'a' or "a" | "a" only
+keys : anything hashable | text only
+last comma : allowed | !not allowed!
+~~~
+Do not use str() to make JSON. It gives Python spelling, which JSON readers refuse.
+```
+str({"a": None})  # "{'a': None}"
+json.loads(str({"a": None}))  # JSONDecodeError
+json.loads('{"a": 1,}')  # JSONDecodeError, a comma after the last item
+```
+
+### ! What JSON does not give back unchanged
+Turning data into JSON and back can change it without any error.
+```
+json.loads(json.dumps((1, 2)))  # [1, 2], a tuple comes back as a list
+json.loads(json.dumps({1: "a"}))  # {"1": "a"}, a number key comes back as text
+json.dumps({1, 2})  # TypeError, no sets, use a list
+```
+~~~ strip: Out to JSON and back
+before : (1, 2) | {1: "a"} | {1, 2}
+after : *[1, 2]* | *{"1": "a"}* | !TypeError!
+~~~
+Dates are refused too. Turn them into text first.
+```
+from datetime import date
+json.dumps({"due": date(2026, 3, 9)})  # TypeError
+json.dumps({"due": date(2026, 3, 9).isoformat()})  # '{"due": "2026-03-09"}'
+```
+nan is written as NaN, which is not valid JSON, so other programs may refuse the file. Pass allow_nan=False to catch it.
+```
+json.dumps([float("nan")])  # "[NaN]"
+json.dumps([float("nan")], allow_nan=False)  # ValueError
+```
+indent makes it easy to read, which also helps when you explore nested data.
+```
+print(json.dumps({"a": [1]}, indent=2).count(chr(10)))  # prints 4
+```
+
+## Comprehensions
+
+### ! A comprehension is a loop that builds a list
+The same work, written inside brackets. It still visits every item, and it makes a new list.
+```
+weights = [4, 11, 6]
+doubled = []
+for w in weights:
+    if w > 5:
+        doubled.append(w * 2)
+doubled  # [22, 12]
+[w * 2 for w in weights if w > 5]  # [22, 12], the same result
+weights  # [4, 11, 6], unchanged
+```
+~~~ strip: The three parts, and the order Python runs them
+. runs : 3rd | 1st | 2nd
+part : *w * 2* | for w in weights | if w > 5
+. job : what to keep | visit each item | test, optional
+~~~
+The expression runs only for items that pass the test, so the if can protect it.
+```
+[12 / n for n in [3, 0, 4] if n != 0]  # [4.0, 3.0], 12 / 0 never runs
+[12 / n for n in [3, 0, 4]]  # ZeroDivisionError
+```
+~~~ strip: Each item goes all the way through before the next one starts
+. item : 3 | 0 | 4
+if n != 0 : yes | !no! | yes
+=
+12 / n : *4.0* | _ | *3.0*
+~~~
+To read one, map each part back to its line in the loop. Start at for, then if, then the front.
+~~~ strip: Loop and comprehension, line by line
+. line : in the loop | in the comprehension
+for : for w in weights: | for w in weights
+if : if w > 5: | if w > 5
+keep : doubled.append(w * 2) | *w * 2, moved to the front*
+start : doubled = [] | the [ ] brackets
+~~~
+To write one from a loop: copy what is inside append(...) to the front, then the for line, then the if line, without the colons.
+```
+short = []
+for name in ["Kai", "Amelia", "Jo"]:
+    if len(name) < 4:
+        short.append(name.upper())
+short  # ["KAI", "JO"]
+[name.upper() for name in ["Kai", "Amelia", "Jo"] if len(name) < 4]  # ["KAI", "JO"]
+```
+~~~ strip: One item at a time
+w : 4 | 11 | 6
+=
+w > 5? : !no! | yes | yes
+=
+w * 2 : _ | *22* | *12*
+~~~
+
+### ! A comprehension keeps its loop name to itself
+After a normal loop, the loop name stays behind with its last value. A comprehension's name never appears outside the brackets.
+```
+size = "medium"
+[size for size in (38, 39)]  # [38, 39]
+size  # "medium", not touched
+for size in (38, 39):
+    pass
+size  # 39, the loop replaced it
+```
+```
+[dot for dot in "ab"]  # ["a", "b"]
+dot  # NameError, it exists only inside
+```
+~~~ strip: What size holds afterwards
+before : "medium"
+after the comprehension : *"medium"*
+after the for loop : !39!
+~~~
+It can still read names from outside.
+```
+limit = 5
+[w for w in weights if w > limit]  # [11, 6]
+```
+
+### ! Filter with if, choose with if else
+RULE: If there is an else, the whole if else goes at the front, before for. If there is only an if, it goes at the end.
+The filter decides whether an item is in the result. The choice decides what each item becomes.
+The simplest case, with even numbers:
+```
+[n for n in [1, 2, 3, 4] if n % 2 == 0]  # [2, 4], filter
+["even" if n % 2 == 0 else "odd" for n in [1, 2, 3, 4]]  # ["odd", "even", "odd", "even"], choice
+```
+The same test in both places:
+```
+marks = [3, 8, 5]
+[m for m in marks if m >= 5]  # [8, 5]
+["pass" if m >= 5 else "fail" for m in marks]  # ["fail", "pass", "pass"]
+[m for m in marks if m >= 5 else 0]  # SyntaxError, invalid syntax
+[m if m >= 5 for m in marks]  # SyntaxError, expected 'else' after 'if' expression
+```
+~~~ strip: What each message is telling you
+. message : what is wrong | fix
+invalid syntax : else on a filter | move if else to the front
+expected 'else' : if at the front with no else | add else, or move if to the end
+~~~
+~~~ strip: Same test, different place
+marks : 3 | 8 | 5
+if at the end : !dropped! | 8 | 5 // 2 items
+if else at the front : "fail" | "pass" | "pass" // 3 items
+~~~
+You can use both. The filter runs first, then the choice.
+```
+["high" if m > 6 else "ok" for m in marks if m >= 5]  # ["high", "ok"]
+```
+~~~ strip: Both in one line
+marks : 3 | 8 | 5
+=
+filter, m >= 5 : !dropped! | 8 | 5
+=
+choice, m > 6 : _ | *"high"* | *"ok"*
+~~~
+
+### Dict, set and generator versions
+Change the brackets to change what you build.
+```
+words = ["hi", "yo", "hey"]
+[len(w) for w in words]  # [2, 2, 3], a list
+{len(w) for w in words}  # {2, 3}, a set
+{w: len(w) for w in words}  # {"hi": 2, "yo": 2, "hey": 3}, a dict
+sum(len(w) for w in words)  # 7, a generator, no list is built
+type((len(w) for w in words)).__name__  # "generator", not a tuple
+tuple(len(w) for w in words)  # (2, 2, 3)
+```
+The colon decides: with key: value you get a dict, without it a set.
+~~~ strip: The brackets and the colon decide what you build
+. write : you get | repeats
+[x for ...] : list | kept
+{x for ...} : *set* | dropped
+{k: v for ...} : *dict* | last value for a key wins
+(x for ...) : generator | kept, one at a time
+~~~
+Loop over items() to build a new dict from an old one. You can change values, filter, or both.
+```
+speeds = {"bus": 40, "tram": 25, "bike": 15}
+{name: kmh / 5 for name, kmh in speeds.items()}  # {"bus": 8.0, "tram": 5.0, "bike": 3.0}
+{name: kmh for name, kmh in speeds.items() if kmh > 20}  # {"bus": 40, "tram": 25}
+{name: "fast" if kmh > 30 else "slow" for name, kmh in speeds.items()}  # {"bus": "fast", "tram": "slow", "bike": "slow"}
+{name for name in speeds if "b" in name}  # {"bus", "bike"}, a set of keys
+```
+In a dict comprehension, a repeated key keeps only its last value, with no error.
+```
+{len(w): w for w in ["tin", "oak", "iron"]}  # {3: "oak", 4: "iron"}, tin is lost
+{name: kmh for name, kmh in speeds}  # ValueError, .items() is missing
+```
+~~~ strip: Two words want the key 3
+word : !"tin"! | "oak" | "iron"
+=
+key : 3 | 3 | 4
+~~~
+To keep the first one, or all of them, use a loop with setdefault.
+```
+first, every = {}, {}
+for w in ["tin", "oak", "iron"]:
+    first.setdefault(len(w), w)
+    every.setdefault(len(w), []).append(w)
+first  # {3: "tin", 4: "iron"}
+every  # {3: ["tin", "oak"], 4: ["iron"]}
+```
+A generator can be used only once.
+```
+g = (n for n in [1, 2])
+sum(g)  # 3
+sum(g)  # 0, already used up
+```
+
+### ! Two loops in one comprehension
+Write them in the same order as nested loops, outer first.
+```
+grid = [[1, 2], [3]]
+[x for row in grid for x in row]  # [1, 2, 3]
+[[x * 10 for x in row] for row in grid]  # [[10, 20], [30]], inner brackets keep the rows
+[x for x in line for line in grid]  # NameError, wrong order, line is not made yet
+```
+~~~ strip: Flat list or list of lists
+two fors : 1 | 2 | 3 // one flat list
+[ ] inside [ ] : [10, 20] | [30] // a list of lists
+~~~
+
+### When a normal loop is better
+RULE: Use a comprehension to build something. Do not use one just to run an action.
+```
+[print(n) for n in [1, 2]]  # [None, None], a useless list
+```
+The action does run, but Python also builds a list of what each call returned, usually None. Anyone reading it has to work out that the list is never used. A plain loop says it straight away.
+```
+guests = {"Ana"}
+[guests.add(n) for n in ["Raj", "Mei"]]  # [None, None], the names went in, the list is waste
+for n in ["Lee", "Zoe"]:
+    guests.add(n)
+guests  # {"Ana", "Raj", "Mei", "Lee", "Zoe"}
+```
+~~~ strip: Ask what you want at the end
+. you want : use
+a new list, set or dict : *comprehension*
+an action on each item, such as print, save or send : *plain loop*
+~~~
+Use a loop when you need break, several steps for each item, or more than two for and if parts. If you cannot read it in one go, split it.
+
+## Solving and debugging
+
+### ! How to work through a coding question
+~~~ strip: Say each step out loud
+1 ask : input types, size, empty input, ties, repeats
+2 example : work one small case by hand
+3 simple : describe the obvious way and its cost
+4 better : can a set or dictionary remove a loop?
+5 write : clear names, one step at a time
+6 test : normal, empty, one item, repeats, negatives
+~~~
+RULE: Get a correct simple answer first, then improve it. A working O(n²) answer beats an unfinished O(n) one.
+
+### Which error means what
+~~~ strip: Read the last line of the error first
+NameError : the name does not exist, check spelling and quotes
+TypeError : wrong type, such as text + number
+ValueError : right type, bad value, such as int("abc")
+IndexError : the position is past the end
+KeyError : the key is not in the dictionary
+AttributeError : this type has no such method
+IndentationError : spaces at the start of a line are wrong
+~~~
+</script>
+
+<script>
+(function(){
+  var main=document.querySelector('main'),nav=document.querySelector('nav'),q=document.getElementById('q'),
+      imp=document.getElementById('imp'),theme=document.getElementById('theme'),none=document.getElementById('none');
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+  var used={};
+  function id(s){var b=slug(s)||'entry',k=b,n=2;while(used[k])k=b+'-'+n++;used[k]=1;return k}
+  function code(lines){
+    var b=el('div','block');
+    lines.forEach(function(l){
+      var i=l.indexOf('  # '),r;
+      if(i>0&&l.slice(0,i).trim()){
+        var out=l.slice(i+4);r=el('div','row');r.append(el('span','',l.slice(0,i)),el('span','out'+(/^\w*Error\b/.test(out)?' err':''),out));
+      }else{r=el('div','row solo'+(l[0]==='#'?' note':''));r.append(el('span','',l))}
+      b.append(r)});
+    var c=el('button','copy','Copy');
+    c.onclick=function(){
+      var done=function(t){c.textContent=t;setTimeout(function(){c.textContent='Copy'},1200)};
+      if(!navigator.clipboard)return done('Not available');
+      navigator.clipboard.writeText(lines.join('\n')).then(function(){done('Copied')},function(){done('Not available')})};
+    b.append(c);return b}
+  function strip(cap,lines){
+    var CW=8.45,H=30,NS='http://www.w3.org/2000/svg',fig=el('figure'),svg=document.createElementNS(NS,'svg'),rows=[],w=[],lab=0,note=0;
+    function s(t,a,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;svg.append(e);return e}
+    lines.forEach(function(l){
+      if(l==='='){rows.push({link:1});return}
+      var small=l.slice(0,2)==='. ';if(small)l=l.slice(2);
+      var nt=l.split(' // '),i=nt[0].indexOf(' : '),r={small:small,label:i<0?'':nt[0].slice(0,i),note:nt[1]||''};
+      r.cells=(i<0?nt[0]:nt[0].slice(i+3)).split(' | ').map(function(c){
+        c=c.trim();var m=c.match(/^([*!~])(.+)\1$/);
+        return c==='_'?{t:'',k:'gap'}:m?{t:m[2],k:{'*':'on','!':'bad','~':'off'}[m[1]]}:{t:c,k:'ob'}});
+      r.cells.forEach(function(c,j){w[j]=Math.max(w[j]||34,c.t.length*(small?7.2:CW)+20)});
+      lab=Math.max(lab,r.label.length*7.9);note=Math.max(note,r.note.length*7);rows.push(r)});
+    var x0=lab?lab+14:1,y=2,xs=[x0];w.forEach(function(v,j){xs[j+1]=xs[j]+v});
+    rows.forEach(function(r,i){
+      if(r.link){
+        var a=rows[i-1].cells,b=rows[i+1].cells;y-=10;
+        a.forEach(function(c,j){if(c.k!=='gap'&&b[j]&&b[j].k!=='gap')s('line',{x1:xs[j]+w[j]/2,y1:y,x2:xs[j]+w[j]/2,y2:y+22,'class':'ln'})});
+        y+=22;return}
+      var rh=r.small?18:H;
+      if(r.label)s('text',{x:0,y:y+(r.small?13:20),'class':'lb'},r.label);
+      r.cells.forEach(function(c,j){
+        if(c.k==='gap')return;
+        if(!r.small)s('rect',{x:xs[j]+(c.k==='bad'?2:0),y:y+(c.k==='bad'?2:0),width:w[j]-(c.k==='bad'?4:0),height:H-(c.k==='bad'?4:0),'class':c.k});
+        s('text',{x:xs[j]+w[j]/2,y:y+(r.small?13:20),'text-anchor':'middle','class':r.small?'ix':'t'+c.k},c.t)});
+      if(r.note)s('text',{x:xs[r.cells.length]+12,y:y+20,'class':'nt'},r.note);
+      y+=rh+(r.small?2:10)});
+    var W=Math.ceil(xs[xs.length-1]+(note?note+16:2)),T=Math.ceil(rows[rows.length-1].small?y+3:y-6);
+    svg.setAttribute('width',W);svg.setAttribute('height',T);svg.setAttribute('viewBox','0 0 '+W+' '+T);
+    svg.setAttribute('role','img');
+    svg.setAttribute('aria-label',cap+'. '+rows.filter(function(r){return !r.link}).map(function(r){return (r.label?r.label+': ':'')+r.cells.map(function(c){return c.t+(c.k==='bad'?' (left out)':c.k==='off'?' (skipped)':'')}).filter(Boolean).join(', ')+(r.note?'. '+r.note:'')}).join('; '));
+    fig.append(el('figcaption','',cap),svg);return fig}
+  function venn(cap,lines){
+    var NS='http://www.w3.org/2000/svg',fig=el('figure'),svg=document.createElementNS(NS,'svg'),R=50,D=29,V=40.7,CW=230,CH=168;
+    function s(t,a,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;svg.append(e);return e}
+    var nm=lines[0].split(' , '),it=lines[1].split(' , ').map(function(t){return t.split(' ')}),ops=lines.slice(2);
+    ops.forEach(function(l,i){
+      var p=l.split(' : '),on=p[1],x=(i%2)*CW+115,y=Math.floor(i/2)*CH+90,A='A'+R+' '+R+' 0 ',t=x+' '+(y-V),b=x+' '+(y+V),
+          reg={L:'M'+t+A+'1 0 '+b+A+'0 1 '+t+'z',B:'M'+t+A+'0 1 '+b+A+'0 1 '+t+'z',R:'M'+t+A+'1 1 '+b+A+'0 0 '+t+'z'};
+      s('text',{x:x,y:18,'text-anchor':'middle'},p[0]).setAttribute('y',y-72);
+      s('text',{x:x,y:y-57,'text-anchor':'middle','class':'ix'},p[2]);
+      'LBR'.split('').forEach(function(k,j){
+        var f=on.indexOf(k)>=0;s('path',{d:reg[k],'class':f?'on':'ob'});
+        var cx=x+[-54,0,54][j];it[j].forEach(function(w,n){s('text',{x:cx,y:y+5+(n-(it[j].length-1)/2)*17,'text-anchor':'middle','class':f?'ton':'toff'},w)})});
+      s('text',{x:x-D-R+4,y:y+R+13,'class':'lb'},nm[0]);s('text',{x:x+D+R-4,y:y+R+13,'text-anchor':'end','class':'lb'},nm[1])});
+    var W=CW*Math.min(2,ops.length),T=Math.ceil(ops.length/2)*CH;
+    svg.setAttribute('width',W);svg.setAttribute('height',T);svg.setAttribute('viewBox','0 0 '+W+' '+T);svg.setAttribute('role','img');
+    svg.setAttribute('aria-label',cap+'. '+ops.map(function(l){var p=l.split(' : ');return p[0]+' keeps '+(p[1].split('').map(function(k){return it['LBR'.indexOf(k)].join(', ')}).join(', '))}).join('; '));
+    fig.append(el('figcaption','',cap),svg);return fig}
+  function diagram(cap,lines){
+    if(cap.slice(0,6)==='venn: ')return venn(cap.slice(6),lines);
+    if(cap.slice(0,7)==='strip: ')return strip(cap.slice(7),lines);
+    var CW=8.45,H=32,NS='http://www.w3.org/2000/svg',fig=el('figure'),svg=document.createElementNS(NS,'svg');
+    function s(t,a,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;svg.append(e);return e}
+    function cells(t){return t.split(' | ').map(function(c){return c.trim()})}
+    var outer=[],inner={},order=[];
+    lines.forEach(function(l){
+      var m;
+      if(m=l.match(/^@(\w+) : (.+)/)){inner[m[1]]={cells:cells(m[2])};order.push(m[1])}
+      else if(m=l.match(/^(.+?) (->|=>) (.+)/))outer.push({names:m[1].split(', '),one:m[2]==='=>',cells:m[2]==='=>'?[m[3]]:cells(m[3])})});
+    var nw=Math.max.apply(null,outer.map(function(o){return Math.max.apply(null,o.names.map(function(n){return n.length}))}))*CW+22,
+        ox=nw+76,y=2,maxr=0;
+    function box(o,x,top){
+      o.x=x;o.y=top;var cx=x;
+      o.cells.forEach(function(c,i){
+        var w=c.length*CW+24;
+        s('rect',{x:cx,y:top,width:w,height:H,'class':'ob'});
+        s('text',{x:cx+w/2,y:top+21,'text-anchor':'middle'},c);
+        if(!o.one&&!/^"[^"]*": /.test(c))s('text',{x:cx+w/2,y:top+H+13,'text-anchor':'middle','class':'ix'},i);
+        cx+=w});
+      maxr=Math.max(maxr,cx)}
+    function arrow(x1,y1,x2,y2){
+      var d=(x2-x1)*.5;
+      s('path',{d:'M'+x1+' '+y1+' C'+(x1+d)+' '+y1+' '+(x2-d)+' '+y2+' '+(x2-8)+' '+y2,'class':'ar'});
+      s('path',{d:'M'+x2+' '+y2+' l-9 -5 v10 z','class':'hd'})}
+    var links=[];
+    outer.forEach(function(o){
+      if(o.one&&o.cells[0][0]==='@'){
+        o.names.forEach(function(n){
+          s('rect',{x:1,y:y,width:nw,height:H,rx:16,'class':'nm'});
+          s('text',{x:1+nw/2,y:y+21,'text-anchor':'middle'},n);
+          links.push([nw+1,y+H/2,o.cells[0].slice(1)]);y+=H+8});
+        y+=10;return}
+      var refs=o.cells.some(function(c){return c[0]==='@'}),nh=o.names.length*(H+8)-8,oh=refs?o.cells.length*H:H+(o.one?0:16),
+          h=Math.max(nh,oh),mid=y+h/2;
+      if(!refs&&nh<=H)mid=y+H/2;
+      var top=refs?mid-oh/2:mid-H/2;
+      o.names.forEach(function(n,i){
+        var ny=mid-nh/2+i*(H+8);
+        s('rect',{x:1,y:ny,width:nw,height:H,rx:16,'class':'nm'});
+        s('text',{x:1+nw/2,y:ny+21,'text-anchor':'middle'},n);
+        arrow(nw+1,ny+H/2,ox-2,refs?mid:top+H/2)});
+      if(refs){
+        o.cells.forEach(function(c,i){
+          var cy=top+i*H,ref=c[0]==='@';
+          s('rect',{x:ox,y:cy,width:58,height:H,'class':'ob'});
+          s('text',{x:ox+8,y:cy+20,'class':'ix'},i);
+          if(ref){s('circle',{cx:ox+38,cy:cy+H/2,r:4,'class':'dt'});links.push([ox+38,cy+H/2,c.slice(1)])}
+          else s('text',{x:ox+38,y:cy+21,'text-anchor':'middle'},c)});
+        maxr=Math.max(maxr,ox+58)
+      }else box(o,ox,top);
+      y+=h+18});
+    var iy=2,ih=order.length*(H+24)-8,ix=ox+150;
+    if(order.length){iy=Math.max(2,(y-18-ih)/2);
+      order.forEach(function(k){box(inner[k],ix,iy);iy+=H+24});
+      links.forEach(function(l){var t=inner[l[2]];arrow(l[0],l[1],ix-2,t.y+H/2)})}
+    var W=Math.ceil(maxr+2),T=Math.ceil(Math.max(y-16,iy-6));
+    svg.setAttribute('width',W);svg.setAttribute('height',T);svg.setAttribute('viewBox','0 0 '+W+' '+T);
+    svg.setAttribute('role','img');
+    svg.setAttribute('aria-label',outer.map(function(o){return o.names.join(' and ')+(o.names.length>1?' point':' points')+' to '+o.cells.map(function(c){return c[0]==='@'?'['+inner[c.slice(1)].cells.join(', ')+']':c}).join(', ')}).join('. '));
+    fig.append(el('figcaption','',cap),svg);return fig}
+  var sec,entry,buf=null,dia=null,all=[];
+  document.getElementById('content').textContent.split('\n').forEach(function(l){
+    if(buf){if(l==='```'){(entry||sec).append(code(buf));buf=null}else buf.push(l);return}
+    if(dia){if(l==='~~~'){(entry||sec).append(diagram(dia.cap,dia.lines));dia=null}else dia.lines.push(l);return}
+    if(l.slice(0,4)==='~~~ '){dia={cap:l.slice(4),lines:[]};return}
+    if(l==='```'){buf=[];return}
+    if(!l.trim())return;
+    var m;
+    if(m=l.match(/^## (.+)/)){
+      sec=el('section');entry=null;var h=el('h2','',m[1]);h.id=id(m[1]);sec.append(h);main.append(sec);
+      var a=el('a','top',m[1]);a.href='#'+h.id;nav.append(a);sec._nav=a;
+    }else if(m=l.match(/^### (! )?(.+)/)){
+      var isCode=/^`.*`$/.test(m[2]),t=m[2].replace(/^`|`$/g,'');
+      entry=el('div','entry');entry.id=id(t);entry._imp=!!m[1];
+      var h3=el('h3',isCode?'code':''),l3=el('a','',t);l3.href='#'+entry.id;h3.append(l3);
+      if(m[1])h3.append(el('span','imp','Interview'));
+      entry.append(h3);sec.append(entry);all.push(entry);
+      var n=el('a','',t);n.href='#'+entry.id;nav.append(n);entry._nav=n;
+    }else if(l.slice(0,6)==='RULE: '){var rp=el('p','rule');rp.append(el('strong','','Rule: '),l.slice(6));(entry||sec).append(rp)
+    }else (entry||sec).append(el('p',entry?'':'lead',l));
+  });
+  all.forEach(function(e){e._text=(e.textContent+' '+e.parentNode.firstChild.textContent).toLowerCase()});
+  function apply(){
+    var w=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean),only=imp.getAttribute('aria-pressed')==='true',hits=0;
+    all.forEach(function(e){
+      var ok=(!only||e._imp)&&w.every(function(x){return e._text.indexOf(x)>=0});
+      e.hidden=e._nav.hidden=!ok;if(ok)hits++});
+    document.querySelectorAll('section').forEach(function(s){
+      var show=[].some.call(s.querySelectorAll('.entry'),function(e){return !e.hidden});s.hidden=s._nav.hidden=!show});
+    none.style.display=hits?'none':'block'}
+  q.oninput=apply;
+  imp.onclick=function(){imp.setAttribute('aria-pressed',imp.getAttribute('aria-pressed')!=='true');apply();scrollTo(0,0)};
+  addEventListener('keydown',function(e){
+    if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}
+    if(e.key==='Escape'&&document.activeElement===q){q.value='';apply();q.blur()}});
+  function set(t){document.documentElement.dataset.theme=t;theme.textContent=t==='dark'?'Light':'Dark'}
+  var saved;try{saved=localStorage.getItem('theme')}catch(e){}
+  set(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+  theme.onclick=function(){var t=document.documentElement.dataset.theme==='dark'?'light':'dark';set(t);try{localStorage.setItem('theme',t)}catch(e){}};
+  if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
+})();
+</script>
+</body>
+</html>
