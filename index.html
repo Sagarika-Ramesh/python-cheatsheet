@@ -3771,6 +3771,26 @@ for t in ["21", "n/a", "19"]:
 temps  # [21, 19], the bad one is skipped
 ```
 
+### ! Comprehension questions in interviews
+RULE: If the job is to change each item, and maybe filter, write a comprehension. A four line append loop there looks like you do not know Python well.
+A common question shows two similar lines and asks for the lengths.
+```
+temps = [-4, 7, 0, 12]
+len([t if t > 0 else 0 for t in temps])  # 4, always the same length as temps
+len([t for t in temps if t > 0])  # 2, only this one can drop items
+```
+~~~ strip: Same test, different lengths
+temps : -4 | 7 | 0 | 12
+if else at the front : *0* | 7 | *0* | 12 // 4 items
+if at the end : !dropped! | 7 | !dropped! | 12 // 2 items
+~~~
+Is a comprehension faster than the loop? Usually a little, because it does not have to look up and call append on every pass. Say that you choose it because it is easier to read.
+~~~ strip: Other questions to expect
+make a grid : [[0] * n for _ in range(n)] // a new row on each pass
+what is wrong here : ![[0] * n] * n! // one row, repeated n times
+flatten a grid : [x for row in grid for x in row] // outer loop first
+~~~
+
 ## Solving and debugging
 
 ### ! How to work through a coding question
