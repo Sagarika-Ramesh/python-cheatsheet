@@ -3668,6 +3668,25 @@ for w in ["tin", "oak", "iron"]:
 first  # {3: "tin", 4: "iron"}
 every  # {3: ["tin", "oak"], 4: ["iron"]}
 ```
+If the list is only there to be added up or searched, skip it. Leave out the square brackets inside the call, and the values are handed over one at a time.
+```
+temps = [18, 31, 27]
+max([t for t in temps if t < 30])  # 27, builds a list first
+max(t for t in temps if t < 30)  # 27, same answer, no list
+any(t > 30 for t in temps)  # True, stops at 31
+```
+~~~ strip: any with t > 30 stops at the first match
+temps : 18 | 31 | 27
+=
+t > 30 : !no! | *yes* | ~not read~
+~~~
+Keep the list if you need len, an index, or to use the values twice.
+With a second argument, the generator needs its own parentheses.
+```
+max((t for t in temps if t > 40), default=0)  # 0, nothing passed the test
+max(t for t in temps if t > 40)  # ValueError, nothing to compare
+max(t for t in temps, default=0)  # SyntaxError, parentheses are missing
+```
 A generator can be used only once.
 ```
 g = (n for n in [1, 2])
