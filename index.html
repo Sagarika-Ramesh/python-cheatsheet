@@ -3688,7 +3688,7 @@ two fors : 1 | 2 | 3 // one flat list
 [ ] inside [ ] : [10, 20] | [30] // a list of lists
 ~~~
 
-### When a normal loop is better
+### ! When a normal loop is better
 RULE: Use a comprehension to build something. Do not use one just to run an action.
 ```
 [print(n) for n in [1, 2]]  # [None, None], a useless list
@@ -3705,6 +3705,20 @@ guests  # {"Ana", "Raj", "Mei", "Lee", "Zoe"}
 . you want : use
 a new list, set or dict : *comprehension*
 an action on each item, such as print, save or send : *plain loop*
+~~~
+Interview question: what does result hold here?
+```
+rows = [[2, 1], [4, 3]]
+result = [row.sort() for row in rows]
+result  # [None, None], sort returns None each time
+rows  # [[1, 2], [3, 4]], the sorting still happened
+[sorted(row) for row in rows]  # [[1, 2], [3, 4]], sorted returns a new list
+```
+RULE: A comprehension keeps what the expression returns, not what it does.
+~~~ strip: What each call returns, so what the list collects
+print(n) : !None! // the text goes to the screen
+row.sort() : !None! // the row itself is changed
+sorted(row) : *a new list* // safe to collect
 ~~~
 The other reason is readability. If you cannot read it in one go, write a loop and name each step.
 ```
