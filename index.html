@@ -3706,6 +3706,22 @@ grid = [[1, 2], [3]]
 two fors : 1 | 2 | 3 // one flat list
 [ ] inside [ ] : [10, 20] | [30] // a list of lists
 ~~~
+The wrong order does not always give an error. If the name is left over from an earlier loop, you get wrong values instead.
+```
+for line in grid:
+    pass
+line  # [3], left over from the loop
+[x for x in line for line in grid]  # [3, 3], wrong, and no error
+```
+When the two loops do not depend on each other, swapping them only changes the order of the items.
+```
+[a + b for a in "xy" for b in "12"]  # ["x1", "x2", "y1", "y2"]
+[a + b for b in "12" for a in "xy"]  # ["x1", "y1", "x2", "y2"]
+```
+~~~ strip: The last for changes fastest
+b is last : x1 | x2 | y1 | y2
+a is last : x1 | y1 | x2 | y2
+~~~
 
 ### ! When a normal loop is better
 RULE: Use a comprehension to build something. Do not use one just to run an action.

@@ -20,7 +20,7 @@ Strip diagrams are not checked, so check those by hand.
 
 ## Where we are
 Done: strings, f-strings, numbers, booleans, functions and methods, loops, loop patterns, lists, tuples,
-dictionaries, sets, nested data. In progress: comprehensions. Next: functions.
+dictionaries, sets, nested data, comprehensions. Next: functions.
 When functions start, add this held entry to that section:
 
     
