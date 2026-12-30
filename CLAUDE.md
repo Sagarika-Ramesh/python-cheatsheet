@@ -20,30 +20,5 @@ Strip diagrams are not checked, so check those by hand.
 
 ## Where we are
 Done: strings, f-strings, numbers, booleans, functions and methods, loops, loop patterns, lists, tuples,
-dictionaries, sets, nested data, comprehensions. Next: functions.
-When functions start, add this held entry to that section:
-
-    
-    ### ! Never use a list as a default argument
-    The default is made once, when the function is defined, so every call shares it.
-    ```
-    def add_tag(tag, tags=[]):
-        tags.append(tag)
-        return tags
-    add_tag("new")  # ["new"]
-    add_tag("sale")  # ["new", "sale"], the first tag is still there
-    ```
-    Use None and make the list inside.
-    ```
-    def add_tag(tag, tags=None):
-        if tags is None:
-            tags = []
-        tags.append(tag)
-        return tags
-    add_tag("new")  # ["new"]
-    add_tag("sale")  # ["sale"]
-    ```
-    ~~~ strip: The second call
-    tags=[] : !"new"! | "sale" // shares the old list
-    tags=None : _ | *"sale"* // starts fresh
-    ~~~
+dictionaries, sets, nested data, comprehensions. In progress: functions, under
+"Writing functions".

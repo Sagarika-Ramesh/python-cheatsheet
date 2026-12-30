@@ -3807,6 +3807,60 @@ what is wrong here : ![[0] * n] * n! // one row, repeated n times
 flatten a grid : [x for row in grid for x in row] // outer loop first
 ~~~
 
+## Writing functions
+
+### ! Calling a function: parameters and arguments
+Parameters are the names in the definition. Arguments are the values in the call. When the call runs, each parameter points to its argument.
+```
+def to_minutes(hours, extra):
+    return hours * 60 + extra
+to_minutes(2, 15)  # 135
+```
+~~~ strip: The first argument goes to the first parameter
+argument, in the call : 2 | 15
+=
+parameter, in the def : *hours* | *extra*
+~~~
+A call is an expression, so you can use it anywhere a value can go.
+```
+film = to_minutes(1, 50)
+film  # 110, saved under a name
+print(to_minutes(0, 45))  # prints 45
+to_minutes(1, 0) + to_minutes(0, 20)  # 80, part of a bigger expression
+to_minutes(1 + 1, 5)  # 125, 1 + 1 is worked out before the call
+```
+The parentheses make the call. Without them you have the function itself, and nothing runs.
+```
+type(to_minutes).__name__  # "function"
+type(to_minutes(1, 0)).__name__  # "int"
+to_minutes(2)  # TypeError, no argument for extra
+to_minutes(2, 15, 30)  # TypeError, one argument too many
+```
+
+### ! Never use a list as a default argument
+The default is made once, when the function is defined, so every call shares it.
+```
+def add_tag(tag, tags=[]):
+    tags.append(tag)
+    return tags
+add_tag("new")  # ["new"]
+add_tag("sale")  # ["new", "sale"], the first tag is still there
+```
+Use None and make the list inside.
+```
+def add_tag(tag, tags=None):
+    if tags is None:
+        tags = []
+    tags.append(tag)
+    return tags
+add_tag("new")  # ["new"]
+add_tag("sale")  # ["sale"]
+```
+~~~ strip: The second call
+tags=[] : !"new"! | "sale" // shares the old list
+tags=None : _ | *"sale"* // starts fresh
+~~~
+
 ## Solving and debugging
 
 ### ! How to work through a coding question
