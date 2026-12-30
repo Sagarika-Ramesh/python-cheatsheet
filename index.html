@@ -4794,6 +4794,59 @@ print(*["red", "blue"])  # prints red blue
 print(*"sun")  # prints s u n
 ```
 
+### ! Pass every argument on to another function
+Pack with stars in the def line, then spread with stars in the call. The outer function does not need to know what the inner one takes. Decorators are built this way.
+~~~ syntax
+def outer(*args, **kwargs):  # pack whatever comes in
+    return inner(*args, **kwargs)  # spread it out again
+~~~
+```
+def ship(city, kilos, fast=False):
+    return f"{kilos} kg to {city}, fast={fast}"
+def ship_and_log(*args, **kwargs):
+    print("shipping")
+    return ship(*args, **kwargs)
+label = ship_and_log("Oslo", 3, fast=True)  # prints shipping
+label  # "3 kg to Oslo, fast=True"
+```
+~~~ frames: The values are packed on the way in and spread on the way out
+[ship_and_log]
+args : @a
+kwargs : @b
+returns : "3 kg to Oslo, fast=True"
+[ship]
+city : "Oslo"
+kilos : 3
+fast : True
+returns : "3 kg to Oslo, fast=True"
+@a = tuple "Oslo" | 3
+@b = dict "fast": True
+~~~
+RULE: Do not forget the stars in the inner call. Without them, ship gets one tuple and one dict.
+```
+def ship_wrong(*args, **kwargs):
+    return ship(args, kwargs)
+ship_wrong("Oslo", 3)  # "{} kg to ('Oslo', 3), fast=False"
+```
+
+### ! Read an argument error
+All of these are a TypeError, and the body has not started. Most of the messages name the parameter to look at.
+```
+def park(plate, hours, *, covered=False):
+    return plate, hours, covered
+park("KA05")  # TypeError, missing 1 required positional argument: 'hours'
+park("KA05", 2, plate="MH12")  # TypeError, got multiple values for argument 'plate'
+park("KA05", 2, True)  # TypeError, takes 2 positional arguments but 3 were given
+park("KA05", 2, roof=True)  # TypeError, got an unexpected keyword argument 'roof'
+```
+~~~ strip: What each message means and what to do
+. message : meaning | fix
+missing : a parameter got nothing | *pass it*
+multiple values : filled by place, then again by name | *drop one of the two*
+takes 2 but 3 : too many unlabeled values | *remove or name one*
+unexpected keyword : no parameter has that name | *check the spelling*
+~~~
+
 ### ! def must run before the call
 Python reads a file from top to bottom. Until it gets to the def, the function's name is unknown.
 ~~~ syntax
@@ -5279,6 +5332,29 @@ pages : @a
 page : "cart"
 returns : None
 @a = list "home" | "cart"
+~~~
+Two more that come up a lot. First: what do these two calls give?
+```
+def add_guest(name, guests=[]):
+    guests.append(name)
+    return guests
+add_guest("Tia")  # ["Tia"]
+add_guest("Sam")  # ["Tia", "Sam"], not ["Sam"]
+```
+Answer in four short steps.
+~~~ strip: Say it in this order
+1 output : ["Tia"], then ["Tia", "Sam"]
+2 reason : Python makes the list once, at def, and both calls use it
+3 fix : guests=None, then if guests is None: guests = []
+4 extra : defaults that cannot change, such as 0, "" and None, are fine
+~~~
+Second: explain *args and **kwargs.
+~~~ strip: Say it in this order
+1 one star : spare unlabeled values, packed in a tuple
+2 two stars : spare labeled values, packed in a dict
+3 names : you may pick others, only the stars count
+4 in a call : the stars spread a list or dict out again
+5 used for : passing every argument on to another function
 ~~~
 
 ## Solving and debugging
