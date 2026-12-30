@@ -4655,6 +4655,61 @@ tags=[] : !"new"! | "sale" // shares the old list
 tags=None : _ | *"sale"* // starts fresh
 ~~~
 
+### ! Function questions in interviews
+RULE: Return the answer, handle edge cases first, and do not change the caller's data unless asked.
+~~~ syntax
+def function_name(items):
+    if not items:  # edge case at the top
+        return None  # early return, the rest is skipped
+    return answer  # return it, do not print it
+~~~
+Say the edge case out loud: "if the list is empty, I return None". The interviewer's code needs the returned value, so a printed answer fails the test.
+```
+def longest_name(names):
+    if not names:
+        return None
+    return max(names, key=len)
+longest_name(["Raj", "Amelia", "Lou"])  # "Amelia"
+longest_name([])  # None, without the check max gives a ValueError
+```
+Watch for methods that change the caller's list, such as sort.
+```
+def top_two(marks):
+    marks.sort(reverse=True)
+    return marks[:2]
+mine = [60, 90, 75]
+top_two(mine)  # [90, 75]
+mine  # [90, 75, 60], the caller's order is lost
+```
+sorted makes a new list, so the caller's list is safe.
+```
+def top_two(marks):
+    return sorted(marks, reverse=True)[:2]
+mine = [60, 90, 75]
+top_two(mine)  # [90, 75]
+mine  # [60, 90, 75], unchanged
+```
+A favorite question: what do seen and result hold after this?
+```
+def log_visit(pages, page):
+    pages.append(page)
+    print(len(pages))
+seen = ["home"]
+result = log_visit(seen, "cart")
+seen  # ["home", "cart"], append changed the shared list
+result  # None, 2 was printed but not returned
+```
+~~~ frames: Draw this to find the answer
+[Global]
+seen : @a
+result : None
+[log_visit]
+pages : @a
+page : "cart"
+returns : None
+@a = list "home" | "cart"
+~~~
+
 ## Solving and debugging
 
 ### ! How to work through a coding question
