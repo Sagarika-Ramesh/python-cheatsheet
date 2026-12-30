@@ -5418,13 +5418,20 @@ def count_letters(word):
     return len(word)  # len is not in L, E or G, so B
 count_letters("plum")  # 4
 ```
-RULE: Do not name your own things list, sum, max, str or id. G comes before B, so your name hides the tool.
+RULE: Do not name your own things list, sum, max, str or id. G comes before B, so your name hides the tool. This is called shadowing.
 ```
 sum = 4 + 6
-sum([1, 2])  # TypeError, sum is now the number 10
+sum([1, 2])  # TypeError, 'int' object is not callable
 del sum
 sum([1, 2])  # 3, del removed your name, so B is found again
 ```
+The line sum = 4 + 6 gives no error. The error comes later, where you call sum. So when you read "not callable", look for an earlier line that used the name for something else.
+~~~ strip: What sum finds at each step
+at the start : *B: the tool*
+after sum = 4 + 6 : !G: the number 10! // B is still there, but hidden
+after del sum : *B: the tool*
+~~~
+In a notebook, the hidden name stays after you fix the cell. Run del sum or restart the kernel. Then pick a clearer name, such as bill_total, or add an underscore, as in sum_.
 
 ### Docstrings: say what a function is for
 A docstring is a note for whoever uses the function. Put it in quotes right under the def line. The result of a call stays the same, and help() can display the note.
