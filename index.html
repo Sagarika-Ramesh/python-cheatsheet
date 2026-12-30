@@ -4436,6 +4436,38 @@ values that are easy to swap : *keyword* // book_room(guests=2, nights=5)
 True, False or a setting : *keyword* // sorted(marks, reverse=True)
 ~~~
 
+### ! How Python matches arguments to parameters
+Every call goes through the same steps: positional from the left, then keywords by name, then defaults for what is left.
+~~~ syntax
+def function_name(required, optional=default):  # optional has a default
+    return value
+function_name(value1)  # optional gets its default
+function_name(value1, optional=value2)  # your value replaces the default
+~~~
+```
+def send_parcel(city, kilos, express=False, gift=False):
+    return city, kilos, express, gift
+send_parcel("Pune", 3, gift=True)  # ("Pune", 3, False, True)
+```
+~~~ strip: send_parcel("Pune", 3, gift=True), step by step
+. parameter : city | kilos | express | gift
+1 positional : *"Pune"* | *3* | _ | _ // from the left
+2 keyword : _ | _ | _ | *True* // by name
+3 default : _ | _ | *False* | _ // only what is still empty
+result : "Pune" | 3 | False | True
+~~~
+If a step cannot finish, the call is a TypeError and the body never runs.
+```
+send_parcel("Pune")  # TypeError, kilos is required and has no value
+send_parcel("Pune", 3, city="Goa")  # TypeError, step 1 already filled city
+send_parcel("Pune", 3, True, True, 9)  # TypeError, more values than parameters
+```
+In the definition, required parameters go before the ones with defaults.
+```
+def bad(gift=False, city):  # SyntaxError, city has no default
+    return city
+```
+
 ### ! def must run before the call
 def is a statement that runs like any other line. The function's name exists only after Python reaches it.
 ~~~ syntax
