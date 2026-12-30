@@ -3877,7 +3877,7 @@ def taxi_fare(km):
 taxi_fare(5)  # 13
 taxi_fare.__doc__  # "Return the fare in dollars for a trip of km kilometres."
 ```
-Write help(taxi_fare) to read it, with no parentheses after taxi_fare. Triple quotes let it run over several lines. Say what the function does, what it takes and what it returns.
+taxi_fare is the name from the def line. Use it without parentheses, because you want the function itself, not a call. help(taxi_fare) shows the same text. Triple quotes let it run over several lines. Say what the function does, what it takes and what it returns.
 ```
 def split_bill(total, people):
     """Split a bill equally.
