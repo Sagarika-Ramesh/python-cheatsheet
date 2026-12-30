@@ -4400,6 +4400,42 @@ saved : @f
 @f = function to_minutes(hours, extra)
 ~~~
 
+### ! Positional and keyword arguments
+A positional argument is matched by its place in the call. A keyword argument, written name=value, is matched by the parameter's name, so its place does not matter.
+~~~ syntax
+function_name(value1, value2)  # positional, matched by place
+function_name(parameter2=value2, parameter1=value1)  # keyword, matched by name
+function_name(value1, parameter2=value2)  # both, positional first
+~~~
+```
+def book_room(guests, nights):
+    return f"{guests} guests, {nights} nights"
+book_room(2, 5)  # "2 guests, 5 nights"
+book_room(5, 2)  # "5 guests, 2 nights", swapped, and no error
+book_room(nights=5, guests=2)  # "2 guests, 5 nights", any order works
+```
+~~~ frames: book_room(nights=5, guests=2) fills each parameter by name
+[Global]
+book_room : @f
+[book_room]
+guests : 2
+nights : 5
+returns : "2 guests, 5 nights"
+@f = function book_room(guests, nights)
+~~~
+RULE: Positional arguments come first, then keyword arguments. Each parameter gets exactly one value.
+```
+book_room(2, nights=5)  # "2 guests, 5 nights"
+book_room(guests=2, 5)  # SyntaxError, positional after keyword
+book_room(2, guests=5)  # TypeError, guests got two values
+book_room(2, days=5)  # TypeError, no parameter is called days
+```
+~~~ strip: Which one to use
+one or two obvious values : *positional* // len(name)
+values that are easy to swap : *keyword* // book_room(guests=2, nights=5)
+True, False or a setting : *keyword* // sorted(marks, reverse=True)
+~~~
+
 ### ! def must run before the call
 def is a statement that runs like any other line. The function's name exists only after Python reaches it.
 ~~~ syntax
