@@ -5033,6 +5033,58 @@ sale_price(50)  # 45
 cut  # NameError, cut lived only inside the call
 ```
 
+### ! Scope: local and global names
+Scope is the part of the code that can see a name. A name made inside a function is local: only that call can see it, and it is gone when the call ends. A name made outside every function is global: the whole file can see it.
+~~~ syntax
+global_name = value  # outside every function
+
+def function_name(parameter):  # parameters are local too
+    local_name = value  # made inside, seen only inside
+~~~
+```
+shop = "Bloom"
+def make_sign(offer):
+    sign = f"{shop}: {offer}"
+    return sign
+make_sign("roses")  # "Bloom: roses", the function can read shop
+shop  # "Bloom"
+sign  # NameError, sign was local
+offer  # NameError, parameters are local as well
+```
+~~~ frames: While make_sign runs, its names sit in their own box
+[Global]
+shop : "Bloom"
+[make_sign]
+offer : "roses"
+sign : "Bloom: roses"
+returns : "Bloom: roses"
+~~~
+~~~ strip: Who can see each name
+. name : shop | offer | sign
+inside make_sign : *yes* | *yes* | *yes*
+outside : *yes* | !no! | !no!
+~~~
+To use a local value outside, return it and save it under a name.
+```
+poster = make_sign("tulips")
+poster  # "Bloom: tulips"
+```
+Each call gets a new box, so nothing is remembered from the last one.
+```
+def add_step():
+    steps = 0
+    steps += 1
+    return steps
+add_step()  # 1
+add_step()  # 1, steps started again at 0
+```
+if, for and while do not make a new scope, so names made in them stay.
+```
+for day in ["Mon", "Tue"]:
+    note = day
+note  # "Tue", still here after the loop
+```
+
 ### Docstrings: say what a function is for
 A docstring is a note for whoever uses the function. Put it in quotes right under the def line. The result of a call stays the same, and help() can display the note.
 ~~~ syntax
