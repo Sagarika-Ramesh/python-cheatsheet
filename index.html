@@ -4953,21 +4953,21 @@ def function_name(parameter):
 result = function_name(argument)  # result points to None
 ~~~
 ```
-def shout(word):
-    print(word.upper())
-loud = shout("hey")
-loud  # None, HEY was printed but not returned
-loud + "!"  # TypeError, None is not text
+def add_unit(size):
+    print(f"{size} cm")
+label = add_unit(30)
+label  # None, 30 cm was printed but not returned
+label + "."  # TypeError, None is not text
 ```
 The call still gives back a value, so the name that receives it points to None.
-~~~ frames: After loud = shout("hey")
+~~~ frames: After label = add_unit(30)
 [Global]
-shout : @f
-loud : None
-[shout]
-word : "hey"
+add_unit : @f
+label : None
+[add_unit]
+size : 30
 returns : None
-@f = function shout(word)
+@f = function add_unit(size)
 ~~~
 RULE: print shows a value on the screen. return hands it back to the caller, so it can be used again.
 It also happens when only some paths have a return.
@@ -5290,8 +5290,8 @@ wrap_wrong("book")  # NameError, text belongs to add_card
 The inner def does not run its body. If you never call the helper, nothing in it happens.
 ```
 def quiet():
-    def shout():
-        print("HEY")
+    def ring_bell():
+        print("DING")
     return "done"
 quiet()  # "done", nothing is printed
 ```
@@ -5484,50 +5484,54 @@ function_name(argument)  # runs it, gives the result
 second_name = function_name  # two names, one function
 other_function(function_name)  # hand it over, no parentheses
 ~~~
-Give it a second name.
+Give it a second name. No parentheses, so tag does not run on that line.
 ```
-def shout(text):
-    return text.upper() + "!"
-loud = shout
-loud("go")  # "GO!"
-loud is shout  # True, one function
+def tag(place):
+    return "#" + place.lower()
+make_tag = tag
+make_tag("Goa")  # "#goa"
+make_tag is tag  # True, one function
 ```
-~~~ frames: Two names, one function
+~~~ frames: Both names lead to one function, so the call opens a frame for tag
 [Global]
-shout : @f
-loud : @f
-@f = function shout(text)
+tag : @f
+make_tag : @f
+[tag]
+place : "Goa"
+returns : "#goa"
+@f = function tag(place)
 ~~~
-Now let a second function do the calling. say_twice does not care which style it gets.
+Now let a second function do the calling. join_two does not care which style it gets.
 ```
-def whisper(text):
-    return text.lower() + "..."
-def say_twice(text, style):
-    return style(text) + " " + style(text)
-say_twice("Hey", shout)  # "HEY! HEY!"
-say_twice("Hey", whisper)  # "hey... hey..."
+def mention(place):
+    return "@" + place.lower()
+def join_two(first, second, style):
+    return style(first) + " " + style(second)
+join_two("Goa", "Pune", tag)  # "#goa #pune"
+join_two("Goa", "Pune", mention)  # "@goa @pune"
 ```
-~~~ frames: In the last call, style is one more name for whisper
+~~~ frames: In the last call, style is one more name for mention
 [Global]
-whisper : @f
-[say_twice]
-text : "Hey"
+mention : @f
+[join_two]
+first : "Goa"
+second : "Pune"
 style : @f
-returns : "hey... hey..."
-@f = function whisper(text)
+returns : "@goa @pune"
+@f = function mention(place)
 ~~~
 RULE: Pass the name without parentheses. With them, you pass the result, not the function.
 ```
-say_twice("Hey", shout("Hey"))  # TypeError, 'str' object is not callable
+join_two("Goa", "Pune", tag("Goa"))  # TypeError, 'str' object is not callable
 ```
 ~~~ strip: What the other function receives
-shout : *the function* // it can call it
-shout("Hey") : !"HEY!"! // only text, already finished
+tag : *the function* // it can call it
+tag("Goa") : !"#goa"! // only text, already finished
 ~~~
 You can store functions in a list or dict and choose one later.
 ```
-styles = {"loud": shout, "soft": whisper}
-styles["soft"]("Bye")  # "bye..."
+styles = {"hash": tag, "at": mention}
+styles["at"]("Delhi")  # "@delhi"
 ```
 You have used this already: sorted and max take a function as key.
 ```
