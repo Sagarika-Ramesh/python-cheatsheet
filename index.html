@@ -4549,8 +4549,17 @@ returns : None
 @a = list "Halo" | "Vogue"
 @b = list "Jolene"
 ~~~
+So songs = [] does not empty the caller's list. Use clear(), which changes the list itself.
+```
+def empty(songs):
+    songs.clear()
+queue = ["Halo", "Vogue"]
+empty(queue)  # None
+queue  # [], the same list, now empty
+```
 ~~~ strip: Does the caller see it?
 songs.append(x) : *yes* // changes the list
+songs.clear() : *yes* // changes the list
 songs[0] = x : *yes* // changes the list
 songs += [x] : *yes* // changes the list
 songs = [x] : !no! // points the name at a new list
