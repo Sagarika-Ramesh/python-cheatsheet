@@ -5126,13 +5126,27 @@ spend()  # UnboundLocalError, on the line before = coins
 2 line 1 : before = coins // reads the local coins
 3 result : !no value yet! // the global 5 is ignored
 ~~~
-+= has the same problem, because it reads the name and then assigns it.
+One line can be enough. Python works out the right side of = before it gives the name a value. += is the short form of the same thing.
 ```
+def earn():
+    coins = coins + 1
+    return coins
+earn()  # UnboundLocalError, cannot access local variable 'coins' where it is not associated with a value
 def earn():
     coins += 1
     return coins
-earn()  # UnboundLocalError
+earn()  # UnboundLocalError, same message
 ```
+~~~ strip: The order inside coins = coins + 1
+1 right side : coins + 1 // needs the local coins
+2 look it up : !empty! // stops here with the error
+3 left side : ~coins = ...~ // never reached
+~~~
+~~~ strip: What the message tells you
+local variable 'coins' : there is an = for coins in this function
+not associated with a value : that line has not run yet
+~~~
+Up to Python 3.10 the same error reads: local variable 'coins' referenced before assignment.
 RULE: Pass the value in and return the new one. Then the function does not depend on a global at all.
 ```
 def earn(coins):
