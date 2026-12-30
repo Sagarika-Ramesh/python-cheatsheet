@@ -5690,6 +5690,49 @@ votes = {"tea": 4, "cola": 7, "chai": 4}
 sorted(votes.items(), key=lambda pair: (-pair[1], pair[0]))  # [("cola", 7), ("chai", 4), ("tea", 4)]
 ```
 
+### ! map and filter
+map changes every item. filter picks some items and leaves them as they are. You give each one a function and a list.
+~~~ syntax
+list(map(change, items))  # one result for each item
+list(filter(test, items))  # only items that pass, not changed
+[change(x) for x in items if test(x)]  # a comprehension can do both
+~~~
+```
+def to_inches(cm):
+    return round(cm / 2.54)
+def is_long(cm):
+    return cm > 50
+boards = [30, 61, 91]
+list(map(to_inches, boards))  # [12, 24, 36]
+list(filter(is_long, boards))  # [61, 91]
+```
+~~~ strip: map keeps the count, filter keeps the items
+boards : 30 | 61 | 91
+map : *12* | *24* | *36* // each one changed
+is_long : False | True | True
+filter : !30! | *61* | *91* // the originals, not True
+~~~
+Neither gives you a list. The work waits until you ask for the values, and you can take them only once.
+```
+sizes = map(to_inches, boards)
+type(sizes) is list  # False, it is a map object
+list(sizes)  # [12, 24, 36]
+list(sizes)  # [], already used up
+len(map(to_inches, boards))  # TypeError, there is no length yet
+```
+RULE: Need the values twice? Save list(map(...)) under a name.
+filter follows truthiness, so the function does not have to return True or False. With None in place of a function, it drops every falsy item.
+```
+list(filter(None, ["oak", "", "elm", None]))  # ["oak", "elm"]
+```
+If you would need a lambda, a comprehension is easier to read. map is neat when the function already has a name.
+```
+list(map(int, ["4", "15"]))  # [4, 15]
+list(map(lambda b: b * 2, boards))  # [60, 122, 182]
+[b * 2 for b in boards]  # [60, 122, 182], the same and clearer
+[to_inches(b) for b in boards if is_long(b)]  # [24, 36], both jobs in one line
+```
+
 ### Docstrings: say what a function is for
 A docstring is a note for whoever uses the function. Put it in quotes right under the def line. The result of a call stays the same, and help() can display the note.
 ~~~ syntax
