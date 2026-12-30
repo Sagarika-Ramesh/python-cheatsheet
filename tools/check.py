@@ -14,6 +14,40 @@ def literal(s):
             pass
     return False, None
 
+last = {}  # function name -> (its names at the end of the last call, what it returned)
+
+def trace(frame, event, arg):
+    if frame.f_code.co_filename != "x": return None
+    if event == "return": last[frame.f_code.co_name] = (dict(frame.f_locals), arg)
+    return trace
+
+def check_frames(lines):
+    global checked, bad
+    objs = {m[1]: (m[2], m[3]) for m in (re.match(r"@(\w+) = (\w+) (.+)", l) for l in lines) if m}
+    refs, names = {}, None
+    def same(v, kind, text):
+        if type(v).__name__ != kind: return False
+        if kind == "function":
+            args = v.__code__.co_varnames[:v.__code__.co_argcount]
+            return f"{v.__name__}({', '.join(args)})" == re.sub(r"=[^,)]+", "", text)
+        cells = text.split(" | ")
+        if kind in ("dict", "set"): return v == ast.literal_eval("{" + ", ".join(cells) + "}")
+        return list(v) == [ast.literal_eval(x) for x in cells]
+    for l in lines:
+        if l.startswith("@"): continue
+        checked += 1
+        if l.startswith("["):
+            f = l[1:-1].split(",")[0]
+            names = ns if f == "Global" else {**last[f][0], "returns": last[f][1]} if f in last else {}
+            ok = bool(names)
+        else:
+            n, t = l.split(" : ", 1)
+            ok = n in names
+            if ok and t[0] == "@": ok = refs.setdefault(t[1:], names[n]) is names[n] and same(names[n], *objs[t[1:]])
+            elif ok: ok = type(names[n]) is type(ast.literal_eval(t)) and names[n] == ast.literal_eval(t)
+        if not ok: bad += 1; print("FRAMES MISMATCH", l)
+    if set(refs) != set(objs) or len({id(v) for v in refs.values()}) != len(refs): bad += 1; print("FRAMES refs wrong", lines)
+
 def run(lines):
     global checked, bad
     groups = []
@@ -28,6 +62,7 @@ def run(lines):
         out = io.StringIO()
         try:
             with contextlib.redirect_stdout(out):
+                sys.settrace(trace)
                 try:
                     got = eval(compile(src, "x", "eval"), ns)
                 except SyntaxError:
@@ -36,6 +71,8 @@ def run(lines):
                     got = ns.get(m[1]) if m else None
         except Exception as e:
             err = type(e).__name__
+        finally:
+            sys.settrace(None)
         if not want:
             ok = err is None
         elif re.match(r"\w+Error", want):
@@ -84,12 +121,12 @@ def check_diagram(lines):
 dia = None
 for l in text.split("\n"):
     if dia is not None:
-        if l == "~~~": check_diagram(dia); dia = None
+        if l == "~~~": (check_frames if fr else check_diagram)(dia); dia = None
         else: dia.append(l)
-    elif l.startswith("~~~ "): dia = []
+    elif l.startswith("~~~ "): dia = []; fr = l.startswith("~~~ frames: ")
     elif l == "```":
         if code is None: code = []
         else: run(code); code = None
     elif code is not None: code.append(l)
-    elif l.startswith("## "): ns = {}
+    elif l.startswith("## "): ns = {}; last.clear()
 print(f"checked {checked}, mismatches {bad}, not checkable {unread}")

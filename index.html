@@ -80,6 +80,8 @@ figure .lb{fill:var(--soft);font-size:13px}
 figure .nt{fill:var(--good);font:13px var(--sans)}
 figure .ln{stroke:var(--accent);stroke-width:1.5}
 figure .hd,figure .dt{fill:var(--accent)}
+figure .fr{fill:var(--card);stroke:var(--soft);stroke-width:1}
+figure .rt{fill:var(--accent);opacity:.18}
 #none{display:none;color:var(--soft)}
 [hidden]{display:none!important}
 @media (max-width:820px){
@@ -122,6 +124,10 @@ HOW TO ADD AN ENTRY: edit the text below. No build step.
     only left , both , only right     then per picture   code : LBR letters to fill : title
   Syntax pattern:     ~~~ syntax   starts it, ~~~ ends it. Placeholder names, not run by the checker.
                       Two spaces then # explains a line. Goes before the first example.
+  Frames diagram:     ~~~ frames: caption   names on the left, objects on the right, at the end of a call
+    [Global]          starts a frame. [add_song] is the last call of that function
+    name : 5          a simple value          name : @a   points to an object      returns : None
+    @a = list 1 | 2   the object: list, tuple, set, dict, or  @f = function add_song(songs, title)
   Strip diagram:      ~~~ strip: caption   starts it. One row per line:
     label : 1 | *2* | !3! | ~4~ | _   // note     *lit*  !left out!  ~skipped~  _ gap
     . label : 0 | 1   small plain text            =   lines joining the rows above and below
@@ -2260,6 +2266,15 @@ ends("kite")  # ("k", "e")
 start, end = ends("kite")
 end  # "e"
 ```
+~~~ frames: One tuple comes back, then it is unpacked
+[Global]
+start : "k"
+end : "e"
+[ends]
+word : "kite"
+returns : @t
+@t = tuple "k" | "e"
+~~~
 
 ### ! A list inside a tuple can still change
 A tuple always holds the same objects in the same order. Whether those objects can change depends on their own type.
@@ -4309,6 +4324,16 @@ def to_minutes(hours, extra):
     return hours * 60 + extra
 to_minutes(2, 15)  # 135
 ```
+~~~ frames: At the end of to_minutes(2, 15)
+[Global]
+to_minutes : @f
+[to_minutes]
+hours : 2
+extra : 15
+returns : 135
+@f = function to_minutes(hours, extra)
+~~~
+Each call gets its own box of names, called a frame. It is gone when the call ends.
 ~~~ strip: The first argument goes to the first parameter
 argument, in the call : 2 | 15
 =
@@ -4351,6 +4376,19 @@ def delivery(price):
     return 0 if price > 50 else 5
 order_total(20)  # 25, both names exist by the time of this call
 ```
+~~~ frames: delivery runs inside order_total, and each has its own price
+[Global]
+order_total : @f
+delivery : @g
+[order_total]
+price : 20
+returns : 25
+[delivery]
+price : 20
+returns : 5
+@f = function order_total(price)
+@g = function delivery(price)
+~~~
 ~~~ strip: What happens, in order
 1 def order_total : name created // the body waits
 2 def delivery : name created // the body waits
@@ -4403,8 +4441,14 @@ loud  # None, HEY was printed but not returned
 loud + "!"  # TypeError, None is not text
 ```
 The call still gives back a value, so the name that receives it points to None.
-~~~ After loud = shout("hey")
-loud => None
+~~~ frames: After loud = shout("hey")
+[Global]
+shout : @f
+loud : None
+[shout]
+word : "hey"
+returns : None
+@f = function shout(word)
 ~~~
 RULE: print shows a value on the screen. return hands it back to the caller, so it can be used again.
 It also happens when only some paths have a return.
@@ -4478,8 +4522,16 @@ playlist = ["Halo"]
 add_song(playlist, "Vogue")  # None, nothing was returned
 playlist  # ["Halo", "Vogue"], changed by the function
 ```
-~~~ During the call: two names, one list
-playlist, songs -> "Halo" | "Vogue"
+~~~ frames: At the end of add_song: two names, one list
+[Global]
+add_song : @f
+playlist : @a
+[add_song]
+songs : @a
+title : "Vogue"
+returns : None
+@f = function add_song(songs, title)
+@a = list "Halo" | "Vogue"
 ~~~
 Giving the parameter a new list is different. The name inside moves to the new list, and the caller's list stays as it was.
 ```
@@ -4488,6 +4540,15 @@ def replace_all(songs):
 replace_all(playlist)  # None
 playlist  # ["Halo", "Vogue"], not affected
 ```
+~~~ frames: At the end of replace_all: songs has moved to its own list
+[Global]
+playlist : @a
+[replace_all]
+songs : @b
+returns : None
+@a = list "Halo" | "Vogue"
+@b = list "Jolene"
+~~~
 ~~~ strip: Does the caller see it?
 songs.append(x) : *yes* // changes the list
 songs[0] = x : *yes* // changes the list
@@ -4501,6 +4562,16 @@ def with_song(songs, title):
 with_song(playlist, "Jolene")  # ["Halo", "Vogue", "Jolene"]
 playlist  # ["Halo", "Vogue"], unchanged
 ```
+~~~ frames: with_song returns a new list
+[Global]
+playlist : @a
+[with_song]
+songs : @a
+title : "Jolene"
+returns : @b
+@a = list "Halo" | "Vogue"
+@b = list "Halo" | "Vogue" | "Jolene"
+~~~
 The same is true for dictionaries and sets. Text, numbers and tuples cannot change in place, so this cannot happen to them.
 
 ### ! Never use a list as a default argument
@@ -4517,6 +4588,16 @@ def add_tag(tag, tags=[]):
 add_tag("new")  # ["new"]
 add_tag("sale")  # ["new", "sale"], the first tag is still there
 ```
+~~~ frames: The second call gets the list left over from the first
+[Global]
+add_tag : @f
+[add_tag, second call]
+tag : "sale"
+tags : @a
+returns : @a
+@f = function add_tag(tag, tags=[])
+@a = list "new" | "sale"
+~~~
 Use None and make the list inside.
 ```
 def add_tag(tag, tags=None):
@@ -4627,7 +4708,49 @@ IndentationError : spaces at the start of a line are wrong
     svg.setAttribute('width',W);svg.setAttribute('height',T);svg.setAttribute('viewBox','0 0 '+W+' '+T);svg.setAttribute('role','img');
     svg.setAttribute('aria-label',cap+'. '+ops.map(function(l){var p=l.split(' : ');return p[0]+' keeps '+(p[1].split('').map(function(k){return it['LBR'.indexOf(k)].join(', ')}).join(', '))}).join('; '));
     fig.append(el('figcaption','',cap),svg);return fig}
+  function frames(cap,lines){
+    var CW=8.45,H=32,NS='http://www.w3.org/2000/svg',fig=el('figure'),svg=document.createElementNS(NS,'svg'),fr=[],ob={},order=[],links=[];
+    function s(t,a,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;svg.append(e);return e}
+    lines.forEach(function(l){
+      var m,i;
+      if(m=l.match(/^@(\w+) = (\w+) (.+)/)){ob[m[1]]={kind:m[2],cells:m[2]==='function'?[m[3]]:m[3].split(' | ')};order.push(m[1])}
+      else if(m=l.match(/^\[(.+)\]$/))fr.push({t:m[1],rows:[]});
+      else{i=l.indexOf(' : ');fr[fr.length-1].rows.push({n:l.slice(0,i),v:l.slice(i+3)})}});
+    var FW=150,y=1,W=0;
+    fr.forEach(function(f){FW=Math.max(FW,f.t.length*7.9+24);f.rows.forEach(function(r){FW=Math.max(FW,(r.n.length+(r.v[0]==='@'?2:r.v.length))*CW+46)})});
+    fr.forEach(function(f){
+      var h=27+f.rows.length*28;
+      s('rect',{x:1,y:y,width:FW,height:h,rx:5,'class':'fr'});
+      s('text',{x:12,y:y+18,'class':'lb'},f.t);
+      s('line',{x1:1,y1:y+26,x2:1+FW,y2:y+26,'class':'off'});
+      f.rows.forEach(function(r,j){
+        var ry=y+27+j*28;
+        if(r.n==='returns')s('rect',{x:2,y:ry,width:FW-2,height:27,'class':'rt'});
+        s('text',{x:12,y:ry+19},r.n);
+        if(r.v[0]==='@'){s('circle',{cx:FW-14,cy:ry+14,r:4,'class':'dt'});links.push([FW-14,ry+14,r.v.slice(1)])}
+        else s('text',{x:FW-10,y:ry+19,'text-anchor':'end'},r.v)});
+      y+=h+12});
+    var ox=FW+84,oy=1;
+    order.forEach(function(k){
+      var o=ob[k],x=ox,ix=o.kind==='list'||o.kind==='tuple';
+      s('text',{x:ox,y:oy+12,'class':'ix'},o.kind);o.y=oy+18+H/2;
+      o.cells.forEach(function(c,i){
+        var w=c.length*CW+24;
+        s('rect',{x:x,y:oy+18,width:w,height:H,'class':'ob'});
+        s('text',{x:x+w/2,y:oy+39,'text-anchor':'middle'},c);
+        if(ix)s('text',{x:x+w/2,y:oy+63,'text-anchor':'middle','class':'ix'},i);
+        x+=w});
+      W=Math.max(W,x);oy+=ix?80:64});
+    links.forEach(function(l){
+      var y2=ob[l[2]].y,x2=ox-2,d=(x2-l[0])*.5;
+      s('path',{d:'M'+l[0]+' '+l[1]+' C'+(l[0]+d)+' '+l[1]+' '+(x2-d)+' '+y2+' '+(x2-8)+' '+y2,'class':'ar'});
+      s('path',{d:'M'+x2+' '+y2+' l-9 -5 v10 z','class':'hd'})});
+    W=Math.ceil(Math.max(W,FW)+3);var T=Math.ceil(Math.max(y-10,oy-12));
+    svg.setAttribute('width',W);svg.setAttribute('height',T);svg.setAttribute('viewBox','0 0 '+W+' '+T);svg.setAttribute('role','img');
+    svg.setAttribute('aria-label',cap+'. '+fr.map(function(f){return f.t+': '+f.rows.map(function(r){var o=r.v[0]==='@'&&ob[r.v.slice(1)];return r.n+(r.n==='returns'?' ':' is ')+(o?o.kind+' '+o.cells.join(', '):r.v)}).join(', ')}).join('; '));
+    fig.append(el('figcaption','',cap),svg);return fig}
   function diagram(cap,lines){
+    if(cap.slice(0,8)==='frames: ')return frames(cap.slice(8),lines);
     if(cap==='syntax'){var f=el('figure');f.append(el('figcaption','','Syntax'),code(lines));return f}
     if(cap.slice(0,6)==='venn: ')return venn(cap.slice(6),lines);
     if(cap.slice(0,7)==='strip: ')return strip(cap.slice(7),lines);

@@ -9,6 +9,7 @@ entries, interview entries (`### !`), `RULE:` lines, code blocks, and pointer, s
 - Never reuse the pasted example. Write a different one for each case.
 - If a point is already on the page, do not add it again. Extend the existing entry or leave it.
 - Before the first example, show the syntax with placeholder names in a `~~~ syntax` block.
+- Sagarika likes the `~~~ frames:` diagram (names on the left, objects on the right). Use it wherever a call, a shared object or a return is easier to see than to read.
 - Keep it simple and to the point: the core idea, one clear example, a diagram when it helps. No side details.
 - Add important interview points the notes miss, under the section they belong to.
 - No emojis and no dashes in the writing.
@@ -16,7 +17,7 @@ entries, interview entries (`### !`), `RULE:` lines, code blocks, and pointer, s
 
 ## Checking
 Run `python3 -W ignore tools/check.py index.html` after every change. It runs every example and
-compares it with the result shown, and checks pointer and circle diagrams. It must report 0 mismatches.
+compares it with the result shown, and checks pointer, circle and frames diagrams. It must report 0 mismatches.
 Strip diagrams are not checked, so check those by hand.
 
 ## Where we are
