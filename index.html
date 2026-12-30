@@ -4800,9 +4800,12 @@ def count_votes(*votes):
 ballots = ["yes", "no", "yes"]
 count_votes(ballots)  # 1, wrong, and no error
 count_votes(*ballots)  # 3
+count_votes(*[ballots])  # 1, the extra brackets put the list inside another list
+count_votes(*["yes", "no"])  # 2, brackets are right when you type the items yourself
 ```
 ~~~ strip: What votes holds in each call
 count_votes(ballots) : !["yes", "no", "yes"]! // one item, which is a list
+count_votes(*[ballots]) : !["yes", "no", "yes"]! // the star only removed the outer brackets
 count_votes(*ballots) : "yes" | "no" | "yes" // three items
 ~~~
 
