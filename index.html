@@ -3846,6 +3846,10 @@ loud = shout("hey")
 loud  # None, HEY was printed but not returned
 loud + "!"  # TypeError, None is not text
 ```
+The call still gives back a value, so the name that receives it points to None.
+~~~ After loud = shout("hey")
+loud => None
+~~~
 RULE: print shows a value on the screen. return hands it back to the caller, so it can be used again.
 It also happens when only some paths have a return.
 ```
