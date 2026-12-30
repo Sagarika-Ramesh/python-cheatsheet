@@ -3837,6 +3837,33 @@ to_minutes(2)  # TypeError, no argument for extra
 to_minutes(2, 15, 30)  # TypeError, one argument too many
 ```
 
+### ! No return means None
+A function that ends without running a return gives back None. A return with nothing after it does the same.
+```
+def shout(word):
+    print(word.upper())
+loud = shout("hey")
+loud  # None, HEY was printed but not returned
+loud + "!"  # TypeError, None is not text
+```
+RULE: print shows a value on the screen. return hands it back to the caller, so it can be used again.
+It also happens when only some paths have a return.
+```
+def grade(mark):
+    if mark >= 80:
+        return "A"
+    if mark >= 60:
+        return "B"
+grade(85)  # "A"
+grade(40)  # None, no return ran
+```
+~~~ strip: Which return runs
+mark : 85 | 65 | 40
+=
+result : *"A"* | *"B"* | !None!
+~~~
+Finish with a return that covers everything else, such as return "C".
+
 ### ! Never use a list as a default argument
 The default is made once, when the function is defined, so every call shares it.
 ```
