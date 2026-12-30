@@ -4790,16 +4790,46 @@ tags : @a
 returns : @a
 @a = list "new" | "sale"
 ~~~
-Use None and make the list inside.
+RULE: Write tags=None in the def line, then if tags is None: tags = [] as the first step inside.
+Why it works: None stands for "nothing was passed", and the line with [] runs again each time, so nothing is left over.
 ```
 def add_tag(tag, tags=None):
     if tags is None:
         tags = []
     tags.append(tag)
     return tags
-add_tag("new")  # ["new"]
-add_tag("sale")  # ["sale"]
+one = add_tag("new")
+one  # ["new"]
 ```
+~~~ frames: 1. First call: the default is None, so tags gets a brand new list
+[Global]
+one : @a
+[defaults of add_tag]
+tags : None
+[add_tag, first call]
+tag : "new"
+tags : @a
+returns : @a
+@a = list "new"
+~~~
+```
+two = add_tag("sale")
+two  # ["sale"]
+one  # ["new"], not touched
+```
+~~~ frames: 2. Second call: the default is still None, so tags gets another new list
+[Global]
+one : @a
+two : @b
+[defaults of add_tag]
+tags : None
+[add_tag, second call]
+tag : "sale"
+tags : @b
+returns : @b
+@a = list "new"
+@b = list "sale"
+~~~
 ~~~ strip: The second call
 tags=[] : !"new"! | "sale" // shares the old list
 tags=None : _ | *"sale"* // starts fresh
