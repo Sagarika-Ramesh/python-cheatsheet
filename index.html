@@ -131,6 +131,10 @@ HOW TO ADD AN ENTRY: edit the text below. No build step.
 
 ### Join with + and repeat with *
 + joins two strings into a new one, which is called concatenation. * repeats a string a whole number of times.
+~~~ syntax
+text1 + text2  # one new string
+text * count  # count is a whole number
+~~~
 ```
 "rain" + "bow"  # "rainbow"
 "ha" * 3  # "hahaha"
@@ -146,6 +150,10 @@ Neither operator adds a space for you.
 
 ### Strings only join to strings
 To put a number into text, convert it with str() or use an f-string.
+~~~ syntax
+"text" + str(number)  # convert first
+f"text {number}"  # or use an f-string
+~~~
 ```
 floor = 12
 "Floor: " + floor  # TypeError
@@ -182,6 +190,11 @@ Capitalizes each word and lowercases the rest. It also capitalizes after an apos
 
 ### `s.strip()   s.lstrip()   s.rstrip()`
 Removes whitespace (spaces, tabs, newlines) from both ends, the left end only, or the right end only.
+~~~ syntax
+text.strip()  # both ends
+text.lstrip()  # left end only
+text.rstrip()  # right end only
+~~~
 ```
 "  mango ".strip()  # "mango"
 "  mango ".lstrip()  # "mango "
@@ -196,6 +209,10 @@ rstrip() : · | · | mango
 
 ### `s.replace(old, new)`
 A copy with every old swapped for new. Pass a count to limit how many.
+~~~ syntax
+text.replace(old, new)  # every match
+text.replace(old, new, count)  # only the first count matches
+~~~
 ```
 "2026/12/26".replace("/", ".")  # "2026.12.26"
 "2026/12/26".replace("/", ".", 1)  # "2026.12/26"
@@ -203,6 +220,10 @@ A copy with every old swapped for new. Pass a count to limit how many.
 
 ### `s.split(sep)`
 A list of the pieces between separators.
+~~~ syntax
+text.split(separator)  # cut at each separator
+text.split()  # cut at any whitespace
+~~~
 ```
 "red;green;blue".split(";")  # ["red", "green", "blue"]
 ```
@@ -219,6 +240,10 @@ With no argument, it cuts on any run of spaces, tabs or newlines and ignores the
 
 ### ! Letters or words: list(text) and text.split()
 list(text) gives every character, spaces included. text.split() gives the words, and it is already a list.
+~~~ syntax
+list(text)  # list of characters
+text.split()  # list of words
+~~~
 ```
 memo = "so far so good"
 list(memo)[:4]  # ["s", "o", " ", "f"]
@@ -240,6 +265,9 @@ len(set(memo))  # 8, different characters, the space is one of them
 
 ### `sep.join(pieces)`
 Glues strings into one, with sep between them. It is called on the separator, and the list goes inside the parentheses.
+~~~ syntax
+separator.join(list_of_strings)  # one string
+~~~
 ```
 tags = ["sql", "python", "ml"]
 ", ".join(tags)  # "sql, python, ml"
@@ -267,6 +295,9 @@ tags.join(", ")  # AttributeError, lists have no join
 
 ### `s.count(sub)`
 How many times sub appears, without overlaps.
+~~~ syntax
+text.count(part)  # a whole number
+~~~
 ```
 "pepper".count("p")  # 3
 "aaaa".count("aa")  # 2
@@ -274,6 +305,10 @@ How many times sub appears, without overlaps.
 
 ### `s.startswith(p)   s.endswith(p)`
 True or False.
+~~~ syntax
+text.startswith(beginning)  # True or False
+text.endswith(ending)  # True or False
+~~~
 ```
 "invoice_07".startswith("inv")  # True
 "photo.png".endswith(".jpg")  # False
@@ -281,6 +316,12 @@ True or False.
 
 ### Checks that give True or False: isdigit, isalpha and others
 Each one asks whether every character passes. An empty string gives False for all of these.
+~~~ syntax
+text.isdigit()  # all digits
+text.isalpha()  # all letters
+text.isalnum()  # all letters or digits
+text.isspace()  # all whitespace
+~~~
 ```
 "78701".isdigit()  # True, all digits
 "Maya".isalpha()  # True, all letters
@@ -329,6 +370,9 @@ int("²")  # ValueError
 
 ### Strings never change in place
 Each method returns a new value. Assign the result or it is lost.
+~~~ syntax
+text = text.method()  # save the new value under a name
+~~~
 ```
 town = "  Dallas "
 town.strip()  # "Dallas", then thrown away
@@ -356,6 +400,12 @@ label = label + "!"  # "draft!!"
 
 ### Searching: in, not in, find and index
 Use in for a yes or no answer. It is case sensitive.
+~~~ syntax
+part in text  # True or False
+part not in text  # True or False
+text.find(part)  # position, or -1 if missing
+text.index(part)  # position, or ValueError if missing
+~~~
 ```
 path = "reports/summary.csv"
 "summary" in path  # True
@@ -404,6 +454,10 @@ f[:f.find(".")] if "." in f else f  # "notes"
 
 ### == needs exactly the same characters
 Case counts. Convert both sides to lowercase to ignore it.
+~~~ syntax
+text1 == text2  # True or False
+text1.lower() == text2.lower()  # ignores case
+~~~
 ```
 "Texas" == "texas"  # False
 "Texas".lower() == "TEXAS".lower()  # True
@@ -411,6 +465,10 @@ Case counts. Convert both sides to lowercase to ignore it.
 
 ### Order goes by character code
 Every character has a number, which ord() gives you. Python walks both strings from position 0, and the first position that differs decides. If one string runs out first, the shorter one is smaller.
+~~~ syntax
+ord(character)  # its number
+text1 < text2  # True if text1 sorts first
+~~~
 ```
 ord("c")  # 99
 ord("d")  # 100
@@ -428,6 +486,9 @@ ord("d")  # 100
 
 ### Capitals come before lowercase
 Every capital A to Z has a smaller code than every lowercase a to z, so the order is not truly alphabetical. Sort with key=str.lower to fix it.
+~~~ syntax
+sorted(list_of_strings, key=str.lower)  # ignores case
+~~~
 ```
 ord("Z")  # 90
 ord("a")  # 97
@@ -438,6 +499,10 @@ sorted(["pear", "Kiwi", "fig"], key=str.lower)  # ["fig", "Kiwi", "pear"]
 
 ### Numbers stored as text compare as text
 Only the first differing character matters, so the size of the number is ignored. Convert to int first.
+~~~ syntax
+int(text1) < int(text2)  # compare as numbers
+sorted(list_of_strings, key=int)  # sort as numbers
+~~~
 ```
 "25" < "3"  # True, 2 is before 3
 int("25") < int("3")  # False
@@ -462,6 +527,10 @@ Text dates sort correctly only as year, month, day with leading zeros.
 
 ### Put values into text
 Put an f before the quotes. Python works out anything inside { } and writes the result into the text.
+~~~ syntax
+f"text {name} text"  # the value of name
+f"text {expression} text"  # worked out first
+~~~
 ```
 dish, cost, bowls = "ramen", 4.5, 3
 f"{bowls} bowls of {dish}"  # "3 bowls of ramen"
@@ -489,6 +558,14 @@ f"{{room}} is {room}"  # "{room} is 204"
 
 ### Format specs
 Add a colon and a format spec to control how the value looks. Padding sets a minimum width, so longer values are never cut.
+~~~ syntax
+f"{value:.2f}"  # 2 decimals
+f"{value:,}"  # commas
+f"{value:.1%}"  # percent, 1 decimal
+f"{value:>width}"  # align right, width is a number
+f"{value:<width}"  # align left
+f"{value:^width}"  # center
+~~~
 ```
 f"{13.5:.2f}"  # "13.50", exactly 2 decimals
 f"{48250:,}"  # "48,250", commas between thousands
@@ -507,6 +584,9 @@ f"{4.5:>9.2f}"  # "     4.50", right in 9 with 2 decimals
 
 ### Expression first, then the format
 The order inside the braces is {expression:format}. A symbol such as $ is plain text, so it goes outside.
+~~~ syntax
+f"{expression:format}"  # value first, then a colon, then the format
+~~~
 ```
 hours, rate = 12, 85.5
 f"${hours * rate:,.2f}"  # "$1,026.00"
@@ -531,6 +611,9 @@ f"{cost=}"  # "cost=4.5", handy for debugging
 
 ### ! Reverse a string
 The step of -1 walks backwards. A blank start and stop mean the whole string, so it runs from the last character to the first.
+~~~ syntax
+text[::-1]  # start and stop left blank, step is -1
+~~~
 ```
 "stressed"[::-1]  # "desserts"
 ```
@@ -543,6 +626,9 @@ The step of -1 walks backwards. A blank start and stop mean the whole string, so
 
 ### ! Check a palindrome
 A palindrome reads the same backwards, so compare the string with its reverse.
+~~~ syntax
+text == text[::-1]  # True for a palindrome
+~~~
 ```
 word = "rotator"
 word == word[::-1]  # True
@@ -575,6 +661,9 @@ result : r | o | t | *a* | t | o | r // True, they met
 
 ### ! Reverse the order of words
 Split the sentence, reverse the list, join it with spaces.
+~~~ syntax
+" ".join(text.split()[::-1])  # split, reverse, join
+~~~
 ```
 line = "ship small changes"
 " ".join(line.split()[::-1])  # "changes small ship"
@@ -589,6 +678,9 @@ join : changes | small | ship
 
 ### ! Change one character
 You cannot, because strings are immutable. Build a new string from slices instead.
+~~~ syntax
+text[:i] + new + text[i + 1:]  # i is the position to change
+~~~
 ```
 s = "bold"
 s[1] = "a"  # TypeError
@@ -610,6 +702,10 @@ chars[0], chars[3] = "p", "r"
 
 ### ! Build a long string from many pieces
 Each + can copy everything built so far, so a loop can take O(n²) time in total. Collect the pieces in a list and join once, which is O(n).
+~~~ syntax
+pieces.append(piece)  # inside the loop
+separator.join(pieces)  # once, after the loop
+~~~
 ```
 pieces = []
 for n in range(1, 4):
@@ -621,6 +717,9 @@ for n in range(1, 4):
 
 ### Expecting a slice to include its stop
 The stop is the first position not taken.
+~~~ syntax
+text[start:stop]  # start is included, stop is not
+~~~
 ```
 "monday"[0:2]  # "mo"
 "monday"[:3]  # "mon"
@@ -628,6 +727,10 @@ The stop is the first position not taken.
 
 ### Backslashes in a Windows path
 \t is a tab and \n is a newline. Double the backslash or use a raw string.
+~~~ syntax
+"folder\\file"  # double each backslash
+r"folder\file"  # or put r before the quotes
+~~~
 ```
 len("C:\temp")  # 6, the \t became one tab
 len("C:\\temp")  # 7
@@ -638,6 +741,9 @@ len(r"C:\temp")  # 7
 
 ### Compare floats with math.isclose
 Most decimals cannot be stored exactly in binary, so a result can be off by a tiny amount. Do not compare floats with ==.
+~~~ syntax
+math.isclose(number1, number2)  # True if almost equal
+~~~
 ```
 import math
 1.1 + 2.2  # 3.3000000000000003
@@ -661,6 +767,13 @@ Decimal(1.1) == Decimal("1.1")  # False, the float was already off
 ```
 
 ### ! Division and rounding surprises
+~~~ syntax
+a / b  # normal division, gives a float
+a // b  # division rounded down
+a % b  # what is left over
+int(number)  # cuts off the decimals
+round(number)  # nearest whole number
+~~~
 ```
 8 / 2  # 4.0, / always gives a float
 7 // 2  # 3
@@ -676,6 +789,11 @@ round(2.675, 2)  # 2.67, the float is stored slightly below 2.675
 
 ### Write True, False and None exactly
 Capital first letter, no quotes. SQL and JSON spellings do not work.
+~~~ syntax
+name = True
+name = False
+name = None  # no value
+~~~
 ```
 ready = false  # NameError
 ready = TRUE  # NameError
@@ -685,6 +803,11 @@ ready = null  # NameError, Python uses None
 
 ### Order: comparisons, not, and, or
 Python groups comparisons first, then not, then and, then or.
+~~~ syntax
+not a  # flips it
+a and b  # True if both are
+a or b  # True if at least one is
+~~~
 ```
 not 3 > 5  # True, means not (3 > 5)
 not True or True  # True, means (not True) or True
@@ -703,6 +826,10 @@ with : *member or age >= 18* | and | not banned // False
 
 ### ! Short circuit evaluation
 Grouping is not running order. Python runs and and or from left to right and stops as soon as the answer is known. A false left side settles and. A true left side settles or.
+~~~ syntax
+a and b  # b runs only if a is true
+a or b  # b runs only if a is false
+~~~
 ```
 4 > 3 or int("x")  # True, int("x") never runs
 4 < 3 and int("x")  # False, int("x") never runs
@@ -729,6 +856,11 @@ False and slow_check()  # False, slow_check never runs
 
 ### ! Truthiness: what counts as false
 Every value counts as true or false wherever Python needs a yes or no, such as in if, while, not, and, or. One that counts as true is truthy, and one that counts as false is falsy. Falsy values are False, None, zero of any number type, and anything empty.
+~~~ syntax
+bool(value)  # True or False
+if value:  # runs the block when value is truthy
+if not value:  # runs the block when value is falsy
+~~~
 ```
 bool({"a": 1}.get("b"))  # False, get found nothing and gave None
 bool(5 - 5)  # False, zero
@@ -764,6 +896,10 @@ cart = []
 
 ### ! and and or return a value, not always True or False
 You get back whichever side settled the answer.
+~~~ syntax
+a or b  # a if a is truthy, else b
+a and b  # a if a is falsy, else b
+~~~
 ```
 "Sam" or "guest"  # "Sam"
 "" or "guest"  # "guest", a common way to set a default
@@ -786,6 +922,10 @@ discount or 15  # 15, wrong, 0 was a real value
 
 ### ! True counts as 1 and False as 0
 bool is a kind of int, so you can do arithmetic with it. Summing booleans counts the True values, and dividing by the length gives the share.
+~~~ syntax
+sum(condition for name in items)  # how many are True
+sum(condition for name in items) / len(items)  # the share
+~~~
 ```
 isinstance(True, int)  # True
 True + True  # 2
@@ -807,6 +947,10 @@ The side effect is that True and 1 are the same dictionary key.
 
 ### Checking one name against several values
 or does not share the comparison. The second value stands alone, and any text that is not empty counts as True.
+~~~ syntax
+name in (value1, value2)  # True if it equals any of them
+name == value1 or name == value2  # the long form
+~~~
 ```
 color = "red"
 color == "blue" or "green"  # "green", counts as True
@@ -816,6 +960,11 @@ color in ("blue", "green")  # False, shorter
 
 ### ! == compares values, is compares identity
 == asks whether two objects hold equal values. is asks whether two names point to the very same object.
+~~~ syntax
+a == b  # same value?
+a is b  # same object?
+a is None  # the usual use of is
+~~~
 ```
 mine = ["tea", "milk"]
 yours = ["tea", "milk"]
@@ -852,6 +1001,10 @@ int("1000") == int("1000")  # True
 
 ### len(x), not x.len()
 len is a built in function, because it works on many types. A method, called with a dot, belongs to one type. Rule of thumb: works on many types, wrap it, as in len(x). Specific to one type, use a dot, as in x.upper().
+~~~ syntax
+function(value)  # a function goes around the value
+value.method()  # a method goes after a dot
+~~~
 ```
 "tiger".len()  # AttributeError
 len("tiger")  # 5
@@ -883,6 +1036,11 @@ repr("hi")  # "'hi'", shows the quotes
 
 ### sorted(x) or x.sort()
 The function returns a new list and works on anything you can loop over. The method changes the list in place and returns None. reversed(x) also leaves the original alone, while x.reverse() changes it.
+~~~ syntax
+sorted(items)  # new sorted list
+items.sort()  # sorts this list, returns None
+sorted(items, key=function, reverse=True)  # both take key and reverse
+~~~
 ```
 marks = [70, 95, 82]
 sorted(marks)  # [70, 82, 95]
@@ -907,6 +1065,12 @@ marks is None  # True
 
 ### for loops with range
 range gives whole numbers and always leaves out stop. start is 0 and step is 1 unless you set them.
+~~~ syntax
+for name in range(stop):  # 0 up to, not including, stop
+for name in range(start, stop):  # begins at start
+for name in range(start, stop, step):  # moves by step
+    action
+~~~
 ```
 list(range(4))  # [0, 1, 2, 3], range(stop)
 list(range(7, 10))  # [7, 8, 9], range(start, stop)
@@ -942,6 +1106,10 @@ range(0, 1, 0.5)  # TypeError, whole numbers only
 
 ### range is not a list
 It works out each number when asked, so a huge range takes almost no memory. Wrap it in list() to see the numbers.
+~~~ syntax
+range(start, stop, step)  # numbers made when needed
+list(range(stop))  # a real list
+~~~
 ```
 repr(range(4))  # "range(0, 4)"
 len(range(1_000_000_000))  # 1000000000, instant
@@ -951,6 +1119,11 @@ range(7, 10)[0]  # 7
 
 ### enumerate gives the position and the item
 Each pass gives a pair, a tuple of position and item. Two names after for unpack the pair.
+~~~ syntax
+for position, item in enumerate(items):  # counts from 0
+for position, item in enumerate(items, start=1):  # counts from 1
+    action
+~~~
 ```
 list(enumerate(["gold", "silver"]))  # [(0, "gold"), (1, "silver")]
 lines = []
@@ -986,6 +1159,10 @@ A common use is finding every position of something. find gives only the first.
 
 ### ! zip pairs up items by position
 Each pass gives a tuple with one item from each list. It works with two or more.
+~~~ syntax
+for a, b in zip(items1, items2):  # one item from each
+    action
+~~~
 ```
 drinks = ["tea", "juice", "cola"]
 prices = [2, 4, 3]
@@ -1054,6 +1231,13 @@ list(range(0, 4, 2))  # [0, 2]
 
 ### ! pass, continue and break
 pass does nothing, and the code after it still runs. continue skips the rest of this pass and moves to the next item. break ends the whole loop.
+~~~ syntax
+for name in items:
+    if condition:
+        pass  # do nothing, carry on below
+        continue  # or skip to the next item
+        break  # or end the loop
+~~~
 ```
 out = []
 for fruit in ["fig", "lime", "plum"]:
@@ -1102,6 +1286,11 @@ kept  # [1, 3, 4]
 
 ### ! Accumulate: totals, products and running balances
 Set a name before the loop, update it for each item, use it after. Start at 0 to add and 1 to multiply, because those values change nothing.
+~~~ syntax
+total = start  # 0 to add, 1 to multiply
+for name in items:
+    total = total + name  # update on every pass
+~~~
 ```
 product = 1
 for n in [2, 5, 3]:
@@ -1140,6 +1329,12 @@ Text can start at "", but for many pieces collect them in a list and join.
 
 ### ! Count: add 1 only when the item passes a test
 Decide what the boundary should do. > leaves it out and >= includes it.
+~~~ syntax
+count = 0
+for name in items:
+    if condition:
+        count = count + 1  # only when the test passes
+~~~
 ```
 scores = [55, 70, 70, 90]
 above = 0
@@ -1152,6 +1347,12 @@ sum(1 for s in scores if s >= 70)  # 3, the short form
 
 ### ! Find the largest without max()
 Start from the first item, not 0. If every number is negative, starting at 0 gives an answer that is not in the data. Handle an empty list first.
+~~~ syntax
+best = items[0]  # start from a real item
+for name in items[1:]:
+    if name > best:
+        best = name  # keep the bigger one
+~~~
 ```
 def largest(nums):
     if not nums:
@@ -1190,6 +1391,13 @@ last[0]  # "Lee"
 
 ### ! Search: stop at the first match with break and else
 The else of a loop runs only when the loop was not ended by break. That includes a loop with no items. Line it up with for, not with if.
+~~~ syntax
+for name in items:
+    if condition:
+        break  # found it
+else:  # lines up with for
+    action  # runs only if break never ran
+~~~
 ```
 def first_even(nums):
     for n in nums:
@@ -1229,6 +1437,13 @@ log  # ["none", "none", "found"]
 
 ### ! Flag: remember that something happened
 Set it to False before the loop, flip it to True when the event happens, read it after.
+~~~ syntax
+flag = False
+for name in items:
+    if condition:
+        flag = True
+        break  # one is enough
+~~~
 ```
 has_gap = False
 for reading in [12, None, 15]:
@@ -1241,6 +1456,11 @@ any(r is None for r in [12, None, 15])  # True, the short form
 
 ### ! Compare each item with the one before
 With enumerate, skip position 0. There, i - 1 is -1, which quietly reads the last item.
+~~~ syntax
+for i, name in enumerate(items):
+    if i > 0:  # position 0 has nothing before it
+        items[i - 1]  # the item before
+~~~
 ```
 steps = [10, 12, 11, 15]
 [i for i, s in enumerate(steps) if i > 0 and s > steps[i - 1]]  # [1, 3]
@@ -1262,6 +1482,10 @@ difference : *2* | *-1* | *4*
 
 ### ! Work with digits without using a string
 % 10 gives the last digit. // 10 removes it. Repeat until nothing is left.
+~~~ syntax
+number % 10  # last digit
+number // 10  # everything except the last digit
+~~~
 ```
 638 % 10  # 8
 638 // 10  # 63
@@ -1311,6 +1535,9 @@ reads_same(-55)  # False
 
 ### ! Why negative numbers need abs first
 In Python, // rounds down, not toward 0, and % takes the sign of the number on the right. So // 10 on a negative number gets stuck at -1 and never reaches 0.
+~~~ syntax
+abs(number)  # drops the minus sign
+~~~
 ```
 -63 % 10  # 7, not 3
 -63 // 10  # -7, not -6
@@ -1319,6 +1546,10 @@ In Python, // rounds down, not toward 0, and % takes the sign of the number on t
 
 ### ! Does this loop always end?
 Name the variable the condition depends on, then show that every pass moves it toward making the condition False. Here n is a positive whole number and n // 2 is always smaller, so it reaches 1.
+~~~ syntax
+while condition:
+    action  # must move toward making the condition False
+~~~
 ```
 n = 20
 steps = 0
@@ -1342,6 +1573,12 @@ x  # 0.9999999999999999
 
 ### ! for or while?
 Use for when you know the sequence. Use while when you know only the stopping rule.
+~~~ syntax
+for name in items:  # you know the items
+    action
+while condition:  # you know only when to stop
+    action
+~~~
 ```
 total = 0
 for price in [3, 4, 5]:
@@ -1357,6 +1594,14 @@ years  # 8, the number of passes was not known
 
 ### ! Check the most specific case first
 In a chain of if and elif, only the first match runs. If a wider test comes first, the narrower one is never reached.
+~~~ syntax
+if narrow_condition:  # most specific first
+    action
+elif wider_condition:
+    action
+else:  # nothing matched
+    action
+~~~
 ```
 def label(n):
     if n % 6 == 0:
@@ -1374,6 +1619,10 @@ With the first test moved down, 12 would give "two". This is the trap in FizzBuz
 
 ### Positions start at 0
 The last position is len(x) - 1, or just -1.
+~~~ syntax
+items[position]  # 0 is the first
+items[-1]  # the last
+~~~
 ```
 days = ["Mon", "Tue", "Wed"]
 days[0]  # "Mon", the first
@@ -1394,6 +1643,11 @@ days[50:]  # []
 
 ### Slices build a new list
 x[start:stop] takes items from start up to, not including, stop. Leave a side blank to go all the way.
+~~~ syntax
+items[start:stop]  # stop is not included
+items[start:stop:step]  # every step items
+items[:]  # a copy of the whole list
+~~~
 ```
 laps = [31, 29, 30, 28, 33]
 laps[1:3]  # [29, 30]
@@ -1419,6 +1673,10 @@ laps  # [25, 30, 28, 33], two items replaced by one
 
 ### ! A list changes in place
 Strings and numbers are immutable, so you can only replace them. A list is mutable: these change the list object itself.
+~~~ syntax
+items.append(value)  # add at the end
+items[position] = value  # replace one item
+~~~
 ```
 queue = ["Mia", "Tom"]
 before = id(queue)
@@ -1440,6 +1698,10 @@ Do not assign the result of append, insert, remove or sort. They return None. po
 
 ### ! append adds one item, extend adds each item
 Append a list and you get a list inside a list. Extend with text and you get single letters.
+~~~ syntax
+items.append(value)  # adds value as one item
+items.extend(other_items)  # adds each item of other_items
+~~~
 ```
 bag = ["pen"]
 bag.append(["cap", "ink"])
@@ -1457,6 +1719,12 @@ extend : "pen" | *"cap"* | *"ink"* // 3 items
 
 ### Remove items: pop, remove, del and clear
 pop and del go by position. remove goes by value and takes only the first match.
+~~~ syntax
+items.pop(position)  # removes and returns it, the last if left blank
+items.remove(value)  # removes the first match
+del items[position]  # removes, returns nothing
+items.clear()  # removes everything
+~~~
 ```
 nums = [5, 8, 5, 9]
 nums.pop(1)  # 8, the item at position 1
@@ -1477,6 +1745,11 @@ To remove every match, build a new list.
 
 ### Find items: in, index and count
 Check with in before index, because a missing value raises an error. Lists have no find method.
+~~~ syntax
+value in items  # True or False
+items.index(value)  # position of the first match
+items.count(value)  # how many
+~~~
 ```
 pets = ["cat", "dog", "cat"]
 "dog" in pets  # True
@@ -1490,6 +1763,9 @@ pets.find("dog")  # AttributeError
 
 ### insert never fails on position
 A position past the end adds at the end.
+~~~ syntax
+items.insert(position, value)  # goes before that position
+~~~
 ```
 trip = ["Rome", "Bonn"]
 trip.insert(0, "Nice")
@@ -1500,6 +1776,10 @@ trip  # ["Nice", "Rome", "Bonn", "Cork"]
 
 ### ! += changes the list, + builds a new one
 Every other name for the list sees a change made in place, but not a new list.
+~~~ syntax
+items += other_items  # changes this list
+items = items + other_items  # makes a new list
+~~~
 ```
 colors = ["red"]
 other = colors
@@ -1533,6 +1813,10 @@ second => "sun"
 
 ### ! Second name or copy: draft = plan and plan.copy()
 = never copies. It adds a second name for the same list, so a change through one name shows through the other.
+~~~ syntax
+second = items  # second name, same list
+second = items.copy()  # separate list
+~~~
 ```
 plan = ["run", "swim"]
 draft = plan
@@ -1606,6 +1890,10 @@ deep -> @c | @d
 ### ! The [[0] * n] * n trap
 RULE: Every time [ ] runs, Python makes a new list and gives back a reference to it. * copies the reference, not the list.
 Here the inner [ ] runs once, so there is one row, and the outer list points to it three times.
+~~~ syntax
+[[value] * columns for _ in range(rows)]  # right, a new row each time
+[[value] * columns] * rows  # wrong, one row repeated
+~~~
 ```
 board = [["."] * 2] * 3
 board[0][0] = "X"
@@ -1662,6 +1950,9 @@ two -> 1 | 3
 
 ### ! Do not remove items while looping over the list
 Each removal moves the later items left, but the loop still steps to the next position, so it skips one.
+~~~ syntax
+[name for name in items if condition]  # build a new list of what you keep
+~~~
 ```
 nums = [2, 4, 5, 6]
 for n in nums:
@@ -1691,6 +1982,11 @@ nums  # [5]
 
 ### ! Matching brackets: a list as a stack
 A stack gives back the last item you put in first. append puts on, pop takes off.
+~~~ syntax
+stack.append(value)  # put on top
+stack.pop()  # take off the top
+stack[-1]  # look at the top
+~~~
 ```
 def balanced(text):
     pairs = {")": "(", "]": "["}
@@ -1715,6 +2011,9 @@ stack after : [ | [ ( | [ | empty
 
 ### ! Best run of k items: a sliding window
 Adding up every run again is slow. Move the window by adding the new item and taking away the old one.
+~~~ syntax
+total = total + items[i] - items[i - k]  # add the new item, drop the old one
+~~~
 ```
 def best_run(nums, k):
     if k <= 0 or len(nums) < k:
@@ -1737,6 +2036,12 @@ sum 11 : 2 | 7 | 1 | *8* | *3* // best
 
 ### A queue: add at one end, take from the other
 Taking from the front of a list is O(n). deque does it in O(1).
+~~~ syntax
+from collections import deque
+line = deque(items)
+line.append(value)  # join at the back
+line.popleft()  # leave from the front
+~~~
 ```
 from collections import deque
 line = deque(["Ana", "Ben"])
@@ -1749,6 +2054,10 @@ list(line)  # ["Ben", "Cat"]
 
 ### A tuple is a fixed group of values
 Read it like a list. You cannot add, remove or replace items after it is made.
+~~~ syntax
+name = (value1, value2, value3)
+name[position]  # read one value
+~~~
 ```
 orange = (255, 128, 0)
 orange[0]  # 255
@@ -1788,6 +2097,11 @@ tuple(edit)  # (8, 5, 8, 9)
 ```
 
 ### ! The comma makes the tuple, not the parentheses
+~~~ syntax
+(value,)  # a tuple of one
+(value)  # just the value
+()  # an empty tuple
+~~~
 ```
 type((7)).__name__  # "int", just a number in parentheses
 type((7,)).__name__  # "tuple"
@@ -1830,6 +2144,10 @@ fee + 5  # TypeError
 
 ### ! Unpack a tuple into names
 The number of names must match the number of values.
+~~~ syntax
+name1, name2 = (value1, value2)  # one name for each value
+first, *rest = items  # rest is a list of what is left
+~~~
 ```
 width, height = (1920, 1080)
 height  # 1080
@@ -2062,6 +2380,11 @@ sorted([(2, "b"), (1, "z"), (2, "a")])  # [(1, "z"), (2, "a"), (2, "b")]
 
 ### ! A list of tuples holds rows of data
 Each tuple is one row, with the same fields in the same order. The list can grow, and each row stays fixed. A for loop can unpack each row as it goes.
+~~~ syntax
+rows = [(a1, b1), (a2, b2)]  # each tuple is one row
+for a, b in rows:  # unpack each row
+    action
+~~~
 ```
 tickets = [("T1", "open", 3), ("T2", "closed", 8), ("T3", "open", 5)]
 hours = 0
@@ -2141,6 +2464,11 @@ t[2]  # 6, positions still work
 
 ### A dictionary looks up a value by its key
 Each entry is a key and a value. Assigning to a key adds it if it is new and replaces the value if it exists.
+~~~ syntax
+name = {key1: value1, key2: value2}
+name[key]  # read a value
+name[key] = value  # add or replace
+~~~
 ```
 tools = {"saw": 5, "drill": 0}
 tools["saw"]  # 5
@@ -2157,6 +2485,13 @@ value : 4 | 0 | 8
 
 ### Ways to make a dictionary
 Curly braces are the usual way. dict() builds one from other data.
+~~~ syntax
+{key: value}  # curly braces
+dict(name=value)  # name becomes a text key
+dict(list_of_pairs)
+dict(zip(keys, values))
+{key: value for name in items}  # from a rule
+~~~
 ```
 {"low": 1, "high": 9}  # {"low": 1, "high": 9}
 dict(low=1, high=9)  # {"low": 1, "high": 9}, names become text keys
@@ -2203,6 +2538,11 @@ shared  # {"x": [1], "y": [1]}, both changed
 
 ### ! Missing keys: square brackets or get
 Square brackets stop with a KeyError. get never does. It gives None, or the default you pass.
+~~~ syntax
+d[key]  # KeyError if missing
+d.get(key)  # None if missing
+d.get(key, default)  # default if missing
+~~~
 ```
 tools["wrench"]  # KeyError
 tools.get("wrench")  # None
@@ -2251,6 +2591,11 @@ del d[k] : *removes* | !KeyError!
 Only square brackets, pop without a default and del can raise a KeyError.
 
 ### ! in checks the keys, not the values
+~~~ syntax
+key in d  # looks at the keys
+value in d.values()  # looks at the values
+(key, value) in d.items()  # looks at the pairs
+~~~
 ```
 "drill" in tools  # True
 "wrench" not in tools  # True
@@ -2270,6 +2615,12 @@ Do not test for a key with get alone. A stored 0, empty text or None looks the s
 ```
 
 ### Add, replace and remove entries
+~~~ syntax
+d[key] = value  # add or replace one
+d.update(other_dict)  # add or replace several
+d.pop(key)  # remove and return the value
+del d[key]  # remove
+~~~
 ```
 menu = {"soup": 6, "salad": 8}
 menu["cake"] = 5
@@ -2308,6 +2659,10 @@ menu.pop("pizza", None)  # None, no error
 
 ### ! get or setdefault
 Both give a default for a missing key. get leaves the dictionary alone. setdefault also stores the default.
+~~~ syntax
+d.get(key, default)  # only reads
+d.setdefault(key, default)  # reads, and stores default if missing
+~~~
 ```
 prefs = {"theme": "dark"}
 prefs.get("size", 12)  # 12
@@ -2323,6 +2678,12 @@ setdefault : "theme" | *"size"* // added with the value 12
 
 ### ! Loop over keys, values or both
 Looping over a dictionary gives the keys. Use items() when you need the values too, and unpack each pair.
+~~~ syntax
+for key in d:  # keys
+for value in d.values():  # values
+for key, value in d.items():  # both
+    action
+~~~
 ```
 rooms = {"den": 20, "attic": 35, "hall": 9}
 list(rooms)  # ["den", "attic", "hall"], keys
@@ -2455,6 +2816,10 @@ no : ![1, 2]! | !{"x": 1}! | !{1, 2}! | !(1, [2])!
 
 ### ! Second name or copy, for dictionaries
 It works as it does for lists. = adds a second name, and copy() makes a separate dictionary.
+~~~ syntax
+second = d  # second name, same dictionary
+second = d.copy()  # separate dictionary
+~~~
 ```
 base = {"port": 80, "tags": ["web"]}
 alias = base
@@ -2495,6 +2860,11 @@ d["stops"].append(x) : *yes* | *yes* | no
 
 ### ! Count with a dictionary
 Start each new key at 0, then add 1.
+~~~ syntax
+counts = {}
+for name in items:
+    counts[name] = counts.get(name, 0) + 1
+~~~
 ```
 counts = {}
 for ch in "kayak":
@@ -2599,6 +2969,11 @@ first_once("noon")  # None
 
 ### ! Group into a dictionary of lists
 Give each new key an empty list, then append to it.
+~~~ syntax
+groups = {}
+for key, value in pairs:
+    groups.setdefault(key, []).append(value)
+~~~
 ```
 staff = [("Oslo", "Mia"), ("Lima", "Raj"), ("Oslo", "Zoe")]
 by_city = {}
@@ -2628,6 +3003,9 @@ auto["Rome"]  # [], careful, reading a missing key adds it
 ```
 
 ### ! Invert a dictionary: swap keys and values
+~~~ syntax
+{value: key for key, value in d.items()}  # swapped at the front
+~~~
 ```
 codes = {"Peru": "PE", "Chad": "TD"}
 {code: name for name, code in codes.items()}  # {"PE": "Peru", "TD": "Chad"}
@@ -2657,6 +3035,11 @@ The values must also be hashable, because they become keys.
 
 ### ! Two numbers that add up to a target
 The simple way checks every pair, O(n²). Remember what you have seen in a dictionary and one pass is enough, O(n).
+~~~ syntax
+need = target - number  # the partner you are looking for
+if need in seen:  # met before?
+seen[number] = position  # if not, remember this one
+~~~
 ```
 def find_pair(nums, target):
     seen = {}
@@ -2683,6 +3066,11 @@ Check for need before storing n. The other way round, 5 would pair with itself.
 
 ### A set keeps each value once
 Write values in curly braces, with no colons. Repeats are dropped without any error.
+~~~ syntax
+name = {value1, value2}  # no colons
+set(items)  # from a list or text
+set()  # empty
+~~~
 ```
 visited = {"Rome", "Bonn", "Rome", "Cork"}
 len(visited)  # 3
@@ -2772,6 +3160,11 @@ class Spot:
 
 ### ! Add and remove: add, discard and remove
 add puts in one value and does nothing if it is already there.
+~~~ syntax
+s.add(value)  # put in
+s.discard(value)  # take out, no error if missing
+s.remove(value)  # take out, KeyError if missing
+~~~
 ```
 access = {"read", "write"}
 access.add("share")
@@ -2816,6 +3209,10 @@ for p in ports: ports.discard(p)  # RuntimeError, Set changed size during iterat
 
 ### ! Checking in on a set is fast
 in reads the same for a set and a list. A set goes almost straight to the value by its hash, O(1) on average. A list is read item by item, O(n).
+~~~ syntax
+allowed = set(items)  # build it once
+value in allowed  # then each check is fast
+~~~
 ```
 blocked = {"spam.io", "ads.net"}
 "ads.net" in blocked  # True
@@ -2860,6 +3257,11 @@ len({frozenset({1, 2})})  # 1, a frozenset cannot change
 
 ### ! Remove duplicates from a list
 set() drops repeats but forgets the order. Use sorted() for sorted order, or dict.fromkeys to keep the original order.
+~~~ syntax
+set(items)  # no repeats, no order
+sorted(set(items))  # no repeats, sorted
+list(dict.fromkeys(items))  # no repeats, original order
+~~~
 ```
 queue = ["Zed", "Amy", "Zed", "Kai", "Amy"]
 len(set(queue))  # 3, how many different names
@@ -2916,6 +3318,12 @@ unique([[1, 2], [1, 2]])  # TypeError
 
 ### ! Combine two sets: union, intersection, difference
 Each operator builds a new set and leaves both originals alone.
+~~~ syntax
+a | b  # in either
+a & b  # in both
+a - b  # in a but not in b
+a ^ b  # in only one of them
+~~~
 ```
 kim = {"figs", "tea"}
 lou = {"tea", "rice"}
@@ -2957,6 +3365,11 @@ basket  # {"ink"}
 ```
 
 ### ! Compare two sets: subset, superset and no overlap
+~~~ syntax
+a <= b  # is all of a inside b?
+a >= b  # does a hold all of b?
+a.isdisjoint(b)  # do they share nothing?
+~~~
 ```
 needed = {"SQL", "Python"}
 has = {"SQL", "Python", "Excel"}
@@ -3047,6 +3460,11 @@ A slow operation inside a loop multiplies. in on a list inside a loop is O(n²),
 
 ### ! Three shapes: list of dicts, dict of lists, dict of dicts
 Lists and dictionaries can hold each other. Pick the shape by how you will look things up.
+~~~ syntax
+[{key: value}, {key: value}]  # list of dicts
+{key: [value, value]}  # dict of lists
+{key: {key: value}}  # dict of dicts
+~~~
 ~~~ strip: Which shape for which job
 . shape : looks like | good for
 list of dicts : [{"name": "fern", "cm": 30}, ...] | rows, in order
@@ -3082,6 +3500,11 @@ devices["d2"]["room"]  # "hall", a key and then a key
 
 ### ! Read a nested value from the outside in
 Take one step at a time. Each pair of brackets works on what the step before gave you.
+~~~ syntax
+data[outer_key][inner_key]  # dict inside a dict
+data[position][key]  # dict inside a list
+data[key][position]  # list inside a dict
+~~~
 ```
 crew = {
     "Kim": {"role": "lead", "skills": ["SQL", "Excel"]},
@@ -3240,6 +3663,10 @@ With deepcopy, none of these lines would reach team. Say it like this: copy is s
 
 ### Split a long chain into steps
 Both versions read the same value. When a chain confuses you, give each step a name and print it.
+~~~ syntax
+step1 = data[key1]
+step2 = step1[key2]  # same as data[key1][key2]
+~~~
 ```
 order = {"items": [{"sku": "A1", "sizes": ["S", "M"]}]}
 order["items"][0]["sizes"][1]  # "M"
@@ -3263,6 +3690,9 @@ order["items"]["sku"]  # TypeError, a list needs a position
 
 ### ! Change one shape into another
 If you search a list of dicts by id again and again, each search reads the list, O(n). Build a dict of dicts once and each lookup is O(1) on average.
+~~~ syntax
+{row[id_key]: row for row in rows}  # one row for each id
+~~~
 ```
 rows = [{"id": 7, "city": "Oslo"}, {"id": 9, "city": "Lima"}, {"id": 4, "city": "Oslo"}]
 by_id = {r["id"]: r for r in rows}
@@ -3289,6 +3719,12 @@ rows[1]["city"]  # "Rome", changed too
 
 ### ! Count, total and group a list of dicts
 All three use the same loop. Take the field you group by as the key. Only the last line changes.
+~~~ syntax
+key = row[field]  # what you group by
+count[key] = count.get(key, 0) + 1
+total[key] = total.get(key, 0) + row[number_field]
+groups.setdefault(key, []).append(row[field2])
+~~~
 ```
 calls = [{"team": "north", "mins": 12}, {"team": "south", "mins": 5}, {"team": "north", "mins": 8}]
 count, total, group = {}, {}, {}
@@ -3384,6 +3820,10 @@ most_common([], "shop")  # []
 
 ### ! The best row in each group
 Keep one row per key and replace it when a better one comes along.
+~~~ syntax
+if key not in best or row[field] > best[key][field]:
+    best[key] = row  # first one, or a better one
+~~~
 ```
 runs = [{"who": "Ivy", "km": 5}, {"who": "Sam", "km": 8}, {"who": "Ivy", "km": 9}]
 best = {}
@@ -3402,6 +3842,10 @@ best : Ivy 5 | Ivy 5, Sam 8 | *Ivy 9, Sam 8*
 
 ### ! Join two lists of dicts
 Turn one list into a lookup by id, then loop over the other. This is O(n + m). A loop inside a loop would be O(n × m).
+~~~ syntax
+lookup = {row[id_key]: row[field] for row in table1}
+[(lookup.get(row[id_key]), row[field]) for row in table2]
+~~~
 ```
 users = [{"id": 1, "name": "Ana"}, {"id": 2, "name": "Raj"}]
 orders = [{"user": 2, "amt": 30}, {"user": 9, "amt": 12}, {"user": 2, "amt": 5}]
@@ -3417,6 +3861,11 @@ name_of : "Raj" | !no match! | "Raj"
 
 ### ! Rows that hold a list: loop inside a loop
 The outer loop takes each row and the inner loop takes each item in its list. To make a flat table, repeat the row's fields for every item.
+~~~ syntax
+for row in rows:  # each row
+    for item in row[list_key]:  # each item in its list
+        action
+~~~
 ```
 baskets = [{"who": "Ivy", "items": ["pen", "ink"]}, {"who": "Sam", "items": []}, {"who": "Lee", "items": ["pen"]}]
 flat = []
@@ -3439,6 +3888,10 @@ A row with an empty list disappears, so Sam is not in flat. If you must keep suc
 
 ### A row with a missing field
 Real records do not always have every key. Square brackets stop at the first gap. get carries on.
+~~~ syntax
+row.get(key)  # None if the field is missing
+row.get(key, default)  # default if missing
+~~~
 ```
 people = [{"name": "Kim", "age": 41}, {"name": "Lou"}]
 [p["age"] for p in people]  # KeyError
@@ -3450,6 +3903,10 @@ Using get("age", 0) here would count Lou as 0 and pull the average down to 20.5.
 
 ### ! JSON: nested data as text
 JSON is how web APIs and .json files carry lists and dicts. It is text, so you convert it before you use it.
+~~~ syntax
+json.loads(text)  # JSON text to Python data
+json.dumps(data)  # Python data to JSON text
+~~~
 ```
 import json
 raw = '{"city": "Oslo", "open": true, "fax": null, "hours": [9, 17]}'
@@ -4005,6 +4462,46 @@ tip.__doc__  # None
 docstring : *how to use the function* // for the person calling it
 comment : *why the code does something* // for the person editing it
 ~~~
+
+### ! A function can change a list you pass in
+The parameter points to the same object as the caller's name. If the function changes that object, the caller sees the change.
+~~~ syntax
+def function_name(items):
+    items.append(value)  # changes the caller's list
+    items = new_list  # only moves this name, the caller sees nothing
+function_name(my_list)  # items and my_list are now one list
+~~~
+```
+def add_song(songs, title):
+    songs.append(title)
+playlist = ["Halo"]
+add_song(playlist, "Vogue")  # None, nothing was returned
+playlist  # ["Halo", "Vogue"], changed by the function
+```
+~~~ During the call: two names, one list
+playlist, songs -> "Halo" | "Vogue"
+~~~
+Giving the parameter a new list is different. The name inside moves to the new list, and the caller's list stays as it was.
+```
+def replace_all(songs):
+    songs = ["Jolene"]
+replace_all(playlist)  # None
+playlist  # ["Halo", "Vogue"], not affected
+```
+~~~ strip: Does the caller see it?
+songs.append(x) : *yes* // changes the list
+songs[0] = x : *yes* // changes the list
+songs += [x] : *yes* // changes the list
+songs = [x] : !no! // points the name at a new list
+~~~
+To leave the caller's list alone, build a new one and return it.
+```
+def with_song(songs, title):
+    return songs + [title]
+with_song(playlist, "Jolene")  # ["Halo", "Vogue", "Jolene"]
+playlist  # ["Halo", "Vogue"], unchanged
+```
+The same is true for dictionaries and sets. Text, numbers and tuples cannot change in place, so this cannot happen to them.
 
 ### ! Never use a list as a default argument
 The default is made once, when the function is defined, so every call shares it.
