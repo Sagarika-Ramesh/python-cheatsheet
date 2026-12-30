@@ -5610,6 +5610,46 @@ hotels.sort(key=rate, reverse=True)  # None
 hotels[0]["name"]  # "Reef", the list itself changed
 ```
 
+### ! lambda: a one line function
+Use lambda when a function is tiny and you need it in one place only, most often as a key. Parameters go before the colon, the result goes after it. Do not write return.
+~~~ syntax
+lambda parameter: result  # one parameter
+lambda a, b: result  # two parameters
+sorted(items, key=lambda item: what_to_compare)  # the usual place
+~~~
+Both min lines do the same thing, first with a def and then with lambda.
+```
+flights = [{"to": "Lima", "hours": 11}, {"to": "Bonn", "hours": 2}, {"to": "Doha", "hours": 6}]
+def hours(flight):
+    return flight["hours"]
+min(flights, key=hours)["to"]  # "Bonn"
+min(flights, key=lambda flight: flight["hours"])["to"]  # "Bonn"
+[f["to"] for f in sorted(flights, key=lambda f: f["hours"])]  # ["Bonn", "Doha", "Lima"]
+```
+~~~ strip: The same parts in both forms
+. part : name | parameter | result
+def : hours | flight | flight["hours"]
+lambda : ~none~ | *flight* | *flight["hours"]*
+~~~
+lambda only makes the function. sorted or min still does the calling, once for each item. You can also call one yourself to test it.
+```
+(lambda flight: flight["hours"])({"to": "Oslo", "hours": 3})  # 3
+(lambda a, b: a + b)(4, 5)  # 9
+```
+After the colon you can write one expression and nothing else. So an if else expression is fine, but = and for loops are not.
+```
+sorted([3, 8, 5, 2], key=lambda n: 0 if n % 2 == 0 else 1)  # [8, 2, 3, 5], even numbers first
+lambda n: total = n  # SyntaxError
+lambda n: return n  # SyntaxError, the result needs no return
+```
+RULE: If you want to give it a name, or it needs a second line, write a def.
+~~~ strip: Which one to write
+read one field for a key : *lambda* // key=lambda f: f["hours"]
+used in two or more places : *def*
+needs a loop or several steps : *def*
+a function that already exists : *just its name* // key=len, not key=lambda w: len(w)
+~~~
+
 ### Docstrings: say what a function is for
 A docstring is a note for whoever uses the function. Put it in quotes right under the def line. The result of a call stays the same, and help() can display the note.
 ~~~ syntax
