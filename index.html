@@ -4665,6 +4665,34 @@ The order is fixed: ordinary parameters, one star, parameters filled by name, tw
 def wrong(**options, *extras):  # SyntaxError
     return extras
 ```
+RULE: Can the count change from call to call? Use a star. Is it always the same few values? Give each one a name.
+Here any count makes sense, so a star fits.
+```
+def longest_word(*words):
+    return max(words, key=len)
+longest_word("fig", "banana")  # "banana"
+longest_word("kiwi", "fig", "cherry", "plum")  # "cherry"
+```
+A room always needs a width and a length. With a star, a forgotten value fails late, and the message does not say what is missing.
+```
+def room_area(*sides):
+    return sides[0] * sides[1]
+room_area(4)  # IndexError, tuple index out of range
+room_area(4, 5, 6)  # 20, wrong call but no error at all
+```
+With names, the def line shows what to pass and Python catches both mistakes at the call.
+```
+def room_area(width, length):
+    return width * length
+room_area(4, 5)  # 20
+room_area(4)  # TypeError, missing 1 required positional argument: 'length'
+room_area(4, 5, 6)  # TypeError, takes 2 positional arguments but 3 were given
+```
+~~~ strip: The same calls, with a star and with names
+. call : (4, 5) | (4) | (4, 5, 6)
+*sides : 20 | !unclear error! | !20, no error!
+width, length : 20 | *names length* | *too many values*
+~~~
 
 ### ! def must run before the call
 Python reads a file from top to bottom. Until it gets to the def, the function's name is unknown.
