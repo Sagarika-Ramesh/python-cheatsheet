@@ -4387,6 +4387,18 @@ type(to_minutes(1, 0)).__name__  # "int"
 to_minutes(2)  # TypeError, no argument for extra
 to_minutes(2, 15, 30)  # TypeError, one argument too many
 ```
+Forget the parentheses and you save the function, not a result. There is no error until you use it.
+```
+saved = to_minutes
+saved + 1  # TypeError, saved is a function
+saved(1, 5)  # 65, it is a second name for the same function
+```
+~~~ frames: After saved = to_minutes: two names, one function
+[Global]
+to_minutes : @f
+saved : @f
+@f = function to_minutes(hours, extra)
+~~~
 
 ### ! def must run before the call
 def is a statement that runs like any other line. The function's name exists only after Python reaches it.
@@ -4500,6 +4512,52 @@ mark : 85 | 65 | 40
 result : *"A"* | *"B"* | !None!
 ~~~
 Finish with a return that covers everything else, such as return "C".
+
+### ! return ends the call
+Python leaves the function as soon as it runs a return. Anything after it in the same block never runs.
+~~~ syntax
+def function_name(parameter):
+    return value  # the call ends here
+    action  # never runs, move it above return
+~~~
+```
+def pay(amount):
+    return amount * 2
+    print("saved")
+print(pay(5))  # prints 10
+```
+The same is true inside a loop: return ends the loop and the function. A common bug is a return False that sits inside the loop.
+```
+def has_refund(sales):
+    for s in sales:
+        if s < 0:
+            return True
+        return False
+has_refund([30, -5])  # False, wrong, it left after the first item
+```
+Move it below the loop, so it runs only when every item has been checked.
+```
+def has_refund(sales):
+    for s in sales:
+        if s < 0:
+            return True
+    return False
+has_refund([30, -5])  # True
+has_refund([30, 5])  # False
+```
+~~~ strip: Which items are read for [30, -5]
+. item : 30 | -5
+return False in the loop : !stops here! | ~not read~
+return False below the loop : no match | *match, True*
+~~~
+When the call ends, its names are gone. Only the returned value comes out.
+```
+def sale_price(price):
+    cut = price // 10
+    return price - cut
+sale_price(50)  # 45
+cut  # NameError, cut lived only inside the call
+```
 
 ### Docstrings: say what a function is for
 A string written as the first thing in the body is a docstring. It does not change what the function does. Python keeps it, so tools and help() can show it.
