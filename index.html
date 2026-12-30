@@ -5253,6 +5253,67 @@ def quiet():
 quiet()  # "done", nothing is printed
 ```
 
+### ! nonlocal: change a name in the function around
+A helper can read the outer function's names. But an = in the helper makes a new name of its own, just as it does with globals. nonlocal tells Python to use the outer one.
+~~~ syntax
+def outer():
+    name = value1
+    def inner():
+        nonlocal name  # use outer's name, do not make a new one
+        name = value2  # changes outer's name
+    inner()
+~~~
+Without nonlocal, += needs a value that the helper's own laps does not have.
+```
+def race():
+    laps = 0
+    def finish_lap():
+        laps += 1
+    finish_lap()
+    return laps
+race()  # UnboundLocalError, laps is local to finish_lap and empty
+```
+With a plain = there is no error, but the outer value does not change. This is easier to miss.
+```
+def race():
+    laps = 0
+    def finish_lap():
+        laps = 1
+    finish_lap()
+    return laps
+race()  # 0, finish_lap set its own laps
+```
+~~~ frames: Two names called laps, one in each frame
+[race]
+laps : 0
+returns : 0
+[finish_lap]
+laps : 1
+returns : None
+~~~
+With nonlocal, both functions share one laps.
+```
+def race():
+    laps = 0
+    def finish_lap():
+        nonlocal laps
+        laps += 1
+    finish_lap()
+    finish_lap()
+    return laps
+race()  # 2
+```
+~~~ strip: What laps means in finish_lap
+only read it : race's laps // no extra word needed
+laps = 1 : !a new local laps! // race's laps stays the same
+nonlocal laps : *race's laps* // = and += now change it
+~~~
+RULE: global means the file's own name. nonlocal means the one in the nearest outer function that has it, and one must have it.
+```
+def alone():  # SyntaxError, no function around it has laps
+    nonlocal laps
+```
+
 ### ! LEGB: which value a name gives
 The same name can exist in several places. Python goes outward from the line it is on and takes the first match. LEGB is the order: Local, Enclosing, Global, Built-in.
 ~~~ syntax
