@@ -6,7 +6,7 @@ entries, interview entries (`### !`), `RULE:` lines, code blocks, and pointer, s
 
 ## How entries are written
 - Sagarika pastes notes from a Python course. Fact check them first and say what is wrong or incomplete.
-- Never reuse the pasted example. Write a different one for each case.
+- Avoid plagiarism. Never reuse anything from the pasted notes: not the example, the def name, the variable names, the values, the heading or the sentences. Use a different def name and scenario for each case, and explain the idea in fresh words. Standard Python terms and error messages are fine.
 - If a point is already on the page, do not add it again. Extend the existing entry or leave it.
 - Before the first example, show the syntax with placeholder names in a `~~~ syntax` block.
 - Sagarika likes the `~~~ frames:` diagram (names on the left, objects on the right). Use it wherever a call, a shared object or a return is easier to see than to read.
