@@ -4594,6 +4594,78 @@ def bad(gift=False, city):  # SyntaxError, city has no default
     return city
 ```
 
+### ! Extra arguments: *args and **kwargs
+Use stars in the def line when you do not know how many values a call will send. One star packs the spare unlabeled values into a tuple. Two stars pack the spare labeled values into a dict.
+~~~ syntax
+def function_name(required, *args, **kwargs):
+    return value
+function_name(value1, value2, value3)  # args is (value2, value3)
+function_name(value1, name=value2)  # kwargs is {"name": value2}
+~~~
+Start with one star.
+```
+def pack_bag(owner, *items):
+    return len(items)
+pack_bag("Lena", "map", "torch")  # 2
+```
+~~~ frames: owner takes the first value, items takes the rest
+[pack_bag]
+owner : "Lena"
+items : @a
+returns : 2
+@a = tuple "map" | "torch"
+~~~
+Now add two stars for the labeled values.
+```
+def plan_trip(owner, *stops, **options):
+    return len(stops) + len(options)
+plan_trip("Omar", "Rome", "Pisa", days=5, train=True)  # 4
+```
+~~~ frames: No parameter is called days or train, so both go into options
+[plan_trip]
+owner : "Omar"
+stops : @a
+options : @b
+returns : 4
+@a = tuple "Rome" | "Pisa"
+@b = dict "days": 5 | "train": True
+~~~
+~~~ strip: Where each part of the call lands
+. in the call : "Omar" | "Rome" | "Pisa" | days=5 | train=True
+goes to : owner | *stops* | *stops* | *options* | *options*
+~~~
+With nothing spare, you get an empty tuple and an empty dict, not an error.
+```
+def show_extras(*args, **kwargs):
+    return args, kwargs
+show_extras()  # ((), {})
+show_extras(8)  # ((8,), {})
+show_extras(8, size="M")  # ((8,), {"size": "M"})
+```
+Inside the function, use them like any tuple and dict, without the stars.
+```
+def bill(*prices, **fees):
+    total = sum(prices)
+    for name, fee in fees.items():
+        total += fee
+    return total
+bill(10, 20, tip=4, delivery=3)  # 37
+bill(10)  # 10
+```
+RULE: The stars do the work, not the names. args and kwargs are only the usual names, so *prices and **fees work too.
+A label that matches a parameter fills that parameter and stays out of the dict. A parameter written after the one star can only be filled by name.
+```
+def order_tea(kind, *extras, size="small", **options):
+    return kind, extras, size, options
+order_tea("mint", "honey", size="large", ice=True)  # ("mint", ("honey",), "large", {"ice": True})
+order_tea("mint", "honey", "large")  # ("mint", ("honey", "large"), "small", {}), no label, so it became an extra
+```
+The order is fixed: ordinary parameters, one star, parameters filled by name, two stars.
+```
+def wrong(**options, *extras):  # SyntaxError
+    return extras
+```
+
 ### ! def must run before the call
 Python reads a file from top to bottom. Until it gets to the def, the function's name is unknown.
 ~~~ syntax
