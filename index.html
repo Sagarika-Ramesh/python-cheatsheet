@@ -3868,6 +3868,38 @@ result : *"A"* | *"B"* | !None!
 ~~~
 Finish with a return that covers everything else, such as return "C".
 
+### Docstrings: say what a function is for
+A string written as the first thing in the body is a docstring. It does not change what the function does. Python keeps it, so tools and help() can show it.
+```
+def taxi_fare(km):
+    """Return the fare in dollars for a trip of km kilometres."""
+    return 3 + km * 2
+taxi_fare(5)  # 13
+taxi_fare.__doc__  # "Return the fare in dollars for a trip of km kilometres."
+```
+Write help(taxi_fare) to read it, with no parentheses after taxi_fare. Triple quotes let it run over several lines. Say what the function does, what it takes and what it returns.
+```
+def split_bill(total, people):
+    """Split a bill equally.
+    Takes the total in dollars and the number of people.
+    Returns the amount each person pays.
+    """
+    return total / people
+split_bill(90, 4)  # 22.5
+```
+A comment is not a docstring. Python throws comments away.
+```
+def tip(bill):
+    # Return a 20 percent tip.
+    return bill * 0.2
+tip(50)  # 10.0
+tip.__doc__  # None
+```
+~~~ strip: Which one to use
+docstring : *how to use the function* // for the person calling it
+comment : *why the code does something* // for the person editing it
+~~~
+
 ### ! Never use a list as a default argument
 The default is made once, when the function is defined, so every call shares it.
 ```
