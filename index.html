@@ -4744,7 +4744,7 @@ returns : @b
 The same is true for dictionaries and sets. Text, numbers and tuples cannot change in place, so this cannot happen to them.
 
 ### ! Never use a list as a default argument
-The default is made once, when the function is defined, so every call shares it.
+Its interview name is the mutable default trap. All calls end up sharing one list, and you get wrong results with no error message.
 ~~~ syntax
 def function_name(parameter=default):  # default is used if you pass nothing
 function_name()  # parameter is default
@@ -4804,6 +4804,27 @@ add_tag("sale")  # ["sale"]
 tags=[] : !"new"! | "sale" // shares the old list
 tags=None : _ | *"sale"* // starts fresh
 ~~~
+Numbers, text, None and tuples are safe defaults. They cannot be edited, so each call starts from the same value.
+```
+def ring_bell(times=0):
+    times += 1
+    return times
+ring_bell()  # 1
+ring_bell()  # 1, += gave times a new number, the default is still 0
+```
+~~~ strip: Is it safe as a default?
+0, "", None, () : *safe* // cannot change in place
+[], {}, set() : !trap! // can change in place
+~~~
+Timing matters for every default. Python reads it at def, so later changes to the name are ignored.
+```
+wage = 10
+def shift_pay(hours, rate=wage):
+    return hours * rate
+wage = 99
+shift_pay(2)  # 20, rate is still 10
+shift_pay(2, wage)  # 198, pass it to use the new value
+```
 
 ### ! Function questions in interviews
 RULE: Check for odd inputs first, give the answer back with return, and leave the input as you found it.
