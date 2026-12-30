@@ -5204,6 +5204,55 @@ visitors  # 10
 ```
 Reading a global that never changes, such as TAX_RATE, is fine. Write such names in capitals.
 
+### ! A helper function inside a function
+You can write a def in the body of another def. The helper is a local name, so only the outer function can call it by that name. The helper can see the outer function's names, which are its enclosing scope.
+~~~ syntax
+def outer(parameter):
+    def helper():  # made each time outer is called
+        return parameter  # can read outer's names
+    return helper()  # outer calls its helper
+~~~
+```
+def wrap_gift(item):
+    ribbon = "red"
+    def add_card(text):
+        return f"{item}, {ribbon} ribbon, {text}"
+    return add_card("Enjoy")
+wrap_gift("book")  # "book, red ribbon, Enjoy"
+add_card("Hi")  # NameError, add_card is local to wrap_gift
+```
+~~~ frames: add_card is a local name, just like ribbon
+[wrap_gift]
+item : "book"
+ribbon : "red"
+add_card : @f
+returns : "book, red ribbon, Enjoy"
+@f = function add_card(text)
+~~~
+Seeing works in one direction only, from the inside out.
+~~~ strip: Who can see each name
+. name : item | ribbon | text
+inside add_card : *yes* | *yes* | *yes*
+inside wrap_gift : *yes* | *yes* | !no!
+outside both : !no! | !no! | !no!
+~~~
+```
+def wrap_wrong(item):
+    def add_card(text):
+        return text
+    add_card("Enjoy")
+    return text
+wrap_wrong("book")  # NameError, text belongs to add_card
+```
+The inner def does not run its body. If you never call the helper, nothing in it happens.
+```
+def quiet():
+    def shout():
+        print("HEY")
+    return "done"
+quiet()  # "done", nothing is printed
+```
+
 ### Docstrings: say what a function is for
 A docstring is a note for whoever uses the function. Put it in quotes right under the def line. The result of a call stays the same, and help() can display the note.
 ~~~ syntax
