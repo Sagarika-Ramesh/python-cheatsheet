@@ -5163,6 +5163,47 @@ add_coupon("cake")
 coupons  # ["tea", "cake"]
 ```
 
+### ! global: when a function must reassign a global name
+Reading a global needs nothing special. To use = on it inside a function, say so first with global. Then the function has no local copy of that name.
+~~~ syntax
+def function_name():
+    global name  # first, on its own line
+    name = value  # now this changes the global
+~~~
+```
+visitors = 7
+def show_visitors():
+    return visitors
+show_visitors()  # 7, reading works without global
+def let_in():
+    global visitors
+    visitors = visitors + 1
+let_in()
+let_in()
+visitors  # 9, the global itself changed
+```
+~~~ strip: Do you need global?
+read it : no // return visitors
+assign with = or += : *yes* // visitors += 1
+change a list in place : no // names.append("Ira")
+~~~
+global goes on its own line, before the name is used.
+```
+def wrong():  # SyntaxError, global and = cannot share a line
+    global visitors = 0
+def wrong():  # SyntaxError, visitors is used before the global line
+    print(visitors)
+    global visitors
+```
+RULE: Prefer a parameter and return. With global, any function can change the value, so mistakes are hard to trace and the function is harder to test.
+```
+def let_in(visitors):
+    return visitors + 1
+visitors = let_in(visitors)
+visitors  # 10
+```
+Reading a global that never changes, such as TAX_RATE, is fine. Write such names in capitals.
+
 ### Docstrings: say what a function is for
 A docstring is a note for whoever uses the function. Put it in quotes right under the def line. The result of a call stays the same, and help() can display the note.
 ~~~ syntax
