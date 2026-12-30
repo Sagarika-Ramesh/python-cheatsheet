@@ -5078,11 +5078,34 @@ def add_step():
 add_step()  # 1
 add_step()  # 1, steps started again at 0
 ```
-if, for and while do not make a new scope, so names made in them stay.
+Indenting code does not make a new scope. if, for and while do not have one, so names made in them stay.
 ```
 for day in ["Mon", "Tue"]:
     note = day
 note  # "Tue", still here after the loop
+day  # "Tue", the loop name stays too
+```
+A comprehension is different. Its loop name exists only inside the brackets.
+```
+[pet.upper() for pet in ["cat", "dog"]]  # ["CAT", "DOG"]
+pet  # NameError, pet never left the brackets
+```
+~~~ strip: Does it get its own scope?
+def : *yes*
+class : *yes*
+comprehension : *yes* // for its loop name
+if, for, while : no // names stay after the block
+~~~
+RULE: A name made in an if exists only if that branch ran. Give it a value before the if.
+```
+rain = False
+if rain:
+    coat = "yellow"
+coat  # NameError, the if was skipped
+coat = None
+if rain:
+    coat = "yellow"
+coat is None  # True, safe either way
 ```
 
 ### ! UnboundLocalError: used before it has a value
