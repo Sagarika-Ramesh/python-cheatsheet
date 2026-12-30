@@ -4834,6 +4834,51 @@ returns : @b
 tags=[] : !"new"! | "sale" // shares the old list
 tags=None : _ | *"sale"* // starts fresh
 ~~~
+RULE: Check with is None. Do not write if not tags, because an empty list from the caller also counts as false.
+```
+def log_step(step, steps=None):
+    if not steps:
+        steps = []
+    steps.append(step)
+    return steps
+diary = []
+log_step("wake", diary)  # ["wake"]
+diary  # [], wrong, the step went into a different list
+```
+~~~ frames: With if not steps: the empty diary is swapped for a new list
+[Global]
+diary : @a
+[log_step]
+step : "wake"
+steps : @b
+returns : @b
+@a = list empty
+@b = list "wake"
+~~~
+```
+def log_step(step, steps=None):
+    if steps is None:
+        steps = []
+    steps.append(step)
+    return steps
+diary = []
+log_step("wake", diary)  # ["wake"]
+diary  # ["wake"], right, your own list was used
+```
+~~~ frames: With is None: diary and steps are one list
+[Global]
+diary : @a
+[log_step]
+step : "wake"
+steps : @a
+returns : @a
+@a = list "wake"
+~~~
+~~~ strip: Which list gets used
+. you pass : nothing | [] | ["run"]
+if steps is None : new list | *your list* | your list
+if not steps : new list | !new list! | your list
+~~~
 Numbers, text, None and tuples are safe defaults. They cannot be edited, so each call starts from the same value.
 ```
 def ring_bell(times=0):
