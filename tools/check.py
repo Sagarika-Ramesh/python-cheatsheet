@@ -30,6 +30,7 @@ def check_frames(lines):
         if kind == "function":
             args = v.__code__.co_varnames[:v.__code__.co_argcount]
             return f"{v.__name__}({', '.join(args)})" == re.sub(r"=[^,)]+", "", text)
+        if text == "empty": return len(v) == 0
         cells = text.split(" | ")
         if kind in ("dict", "set"): return v == ast.literal_eval("{" + ", ".join(cells) + "}")
         return list(v) == [ast.literal_eval(x) for x in cells]

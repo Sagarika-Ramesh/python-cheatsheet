@@ -10,6 +10,7 @@ entries, interview entries (`### !`), `RULE:` lines, code blocks, and pointer, s
 - If a point is already on the page, do not add it again. Extend the existing entry or leave it.
 - Before the first example, show the syntax with placeholder names in a `~~~ syntax` block.
 - Sagarika likes the `~~~ frames:` diagram (names on the left, objects on the right). Use it wherever a call, a shared object or a return is easier to see than to read.
+- When an object changes over several calls, draw one frames diagram per stage, starting from the beginning. Do not show only the final state.
 - Keep it simple and to the point: the core idea, one clear example, a diagram when it helps. No side details.
 - Add important interview points the notes miss, under the section they belong to.
 - No emojis and no dashes in the writing.

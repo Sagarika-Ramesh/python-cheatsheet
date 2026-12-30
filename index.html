@@ -128,7 +128,7 @@ HOW TO ADD AN ENTRY: edit the text below. No build step.
     [Global]          starts a frame. [add_song] is the last call of that function
     [defaults of f]   the default values the function f keeps
     name : 5          a simple value          name : @a   points to an object      returns : None
-    @a = list 1 | 2   the object: list, tuple, set, dict, or  @f = function add_song(songs, title)
+    @a = list 1 | 2   the object: list, tuple, set, dict (write empty if it has no items), or  @f = function add_song(songs, title)
   Strip diagram:      ~~~ strip: caption   starts it. One row per line:
     label : 1 | *2* | !3! | ~4~ | _   // note     *lit*  !left out!  ~skipped~  _ gap
     . label : 0 | 1   small plain text            =   lines joining the rows above and below
@@ -4754,23 +4754,40 @@ function_name(argument)  # parameter is argument
 def add_tag(tag, tags=[]):
     tags.append(tag)
     return tags
-add_tag("new")  # ["new"]
-add_tag("sale")  # ["new", "sale"], the first tag is still there
+add_tag.__defaults__  # ([],), the list starts empty
 ```
-The function itself keeps the default list between calls. __defaults__ lets you look at it. You do not need it in normal code.
-```
-add_tag.__defaults__  # (["new", "sale"],), a tuple with one value for each default
-```
-~~~ frames: The second call gets the list the function kept
+The function keeps this one list for as long as it exists. __defaults__ lets you look at it. You do not need it in normal code.
+~~~ frames: 1. Right after def: the default is an empty list
 [Global]
 add_tag : @f
+[defaults of add_tag]
+tags : @a
+@f = function add_tag(tag, tags=[])
+@a = list empty
+~~~
+```
+add_tag("new")  # ["new"]
+```
+~~~ frames: 2. First call: tags points to the kept list, and append adds to it
+[defaults of add_tag]
+tags : @a
+[add_tag, first call]
+tag : "new"
+tags : @a
+returns : @a
+@a = list "new"
+~~~
+```
+add_tag("sale")  # ["new", "sale"], the first tag is still there
+add_tag.__defaults__  # (["new", "sale"],), never replaced, it only grew
+```
+~~~ frames: 3. Second call: the same list again, no longer empty
 [defaults of add_tag]
 tags : @a
 [add_tag, second call]
 tag : "sale"
 tags : @a
 returns : @a
-@f = function add_tag(tag, tags=[])
 @a = list "new" | "sale"
 ~~~
 Use None and make the list inside.
@@ -4943,7 +4960,7 @@ IndentationError : spaces at the start of a line are wrong
     function s(t,a,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;svg.append(e);return e}
     lines.forEach(function(l){
       var m,i;
-      if(m=l.match(/^@(\w+) = (\w+) (.+)/)){ob[m[1]]={kind:m[2],cells:m[2]==='function'?[m[3]]:m[3].split(' | ')};order.push(m[1])}
+      if(m=l.match(/^@(\w+) = (\w+) (.+)/)){ob[m[1]]={kind:m[2],cells:m[2]==='function'?[m[3]]:m[3].split(' | '),none:m[3]==='empty'};order.push(m[1])}
       else if(m=l.match(/^\[(.+)\]$/))fr.push({t:m[1],rows:[]});
       else{i=l.indexOf(' : ');fr[fr.length-1].rows.push({n:l.slice(0,i),v:l.slice(i+3)})}});
     var FW=150,y=1,W=0;
@@ -4962,12 +4979,12 @@ IndentationError : spaces at the start of a line are wrong
       y+=h+12});
     var ox=FW+84,oy=1;
     order.forEach(function(k){
-      var o=ob[k],x=ox,ix=o.kind==='list'||o.kind==='tuple';
+      var o=ob[k],x=ox,ix=!o.none&&(o.kind==='list'||o.kind==='tuple');
       s('text',{x:ox,y:oy+12,'class':'ix'},o.kind);o.y=oy+18+H/2;
       o.cells.forEach(function(c,i){
         var w=c.length*CW+24;
         s('rect',{x:x,y:oy+18,width:w,height:H,'class':'ob'});
-        s('text',{x:x+w/2,y:oy+39,'text-anchor':'middle'},c);
+        s('text',{x:x+w/2,y:oy+39,'text-anchor':'middle','class':o.none?'toff':''},c);
         if(ix)s('text',{x:x+w/2,y:oy+63,'text-anchor':'middle','class':'ix'},i);
         x+=w});
       W=Math.max(W,x);oy+=ix?80:64});
