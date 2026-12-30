@@ -5085,6 +5085,13 @@ for day in ["Mon", "Tue"]:
 note  # "Tue", still here after the loop
 day  # "Tue", the loop name stays too
 ```
+Because the name stays, a loop can also replace a value you still need. Use a different name for the loop.
+```
+winner = "Nadia"
+for winner in ["Omar", "Pia"]:
+    pass
+winner  # "Pia", Nadia is lost
+```
 A comprehension is different. Its loop name exists only inside the brackets.
 ```
 [pet.upper() for pet in ["cat", "dog"]]  # ["CAT", "DOG"]
@@ -5183,7 +5190,7 @@ local variable 'coins' : there is an = for coins in this function
 not associated with a value : that line has not run yet
 ~~~
 Up to Python 3.10 the same error reads: local variable 'coins' referenced before assignment.
-RULE: Pass the value in and return the new one. Then the function does not depend on a global at all.
+RULE: Take the old number as a parameter and hand back the updated one. Then no global is involved.
 ```
 def earn(coins):
     return coins + 1
@@ -5850,6 +5857,63 @@ Second: explain *args and **kwargs.
 3 names : you may pick others, only the stars count
 4 in a call : the stars spread a list or dict out again
 5 used for : passing every argument on to another function
+~~~
+
+### ! Scope questions in interviews
+Question 1: what does each call give?
+```
+price = 10
+def with_tip():
+    return price + 2
+with_tip()  # 12
+price = 50
+with_tip()  # 52, it reads the price of now
+```
+Python looks up price each time the line runs. A default is the opposite: it is saved at def.
+```
+price = 10
+def with_tip(base=price):
+    return base + 2
+price = 50
+with_tip()  # 12, the default kept the old price
+```
+Question 2: does show see the city of the function that calls it?
+```
+city = "Rome"
+def show():
+    return city
+def trip():
+    city = "Oslo"
+    return show()
+trip()  # "Rome"
+```
+RULE: Look at where the def is written, not at where the call is. show is written at the top level, so after L it goes to G.
+~~~ strip: The search for city inside show
+L show : none
+E : none // no function is written around show
+G : *"Rome"* // found
+trip's city : ~"Oslo"~ // never searched, trip only calls show
+~~~
+Question 3: why does this fail, and how would you fix it?
+```
+likes = 0
+def add_like():
+    likes += 1
+add_like()  # UnboundLocalError
+```
+~~~ strip: Say it in this order
+1 reason : += assigns, so likes is local in the whole function
+2 result : the local likes is read while it is still empty
+3 best fix : take likes as a parameter and return likes + 1
+4 other fix : global likes, only when shared state is really needed
+~~~
+Question 4: global or return?
+~~~ strip: Compare them
+. ask : return | global
+what can change : *only what you assign* | !any call can change it!
+to test it : *pass a value, check the result* | !set up the global first!
+order of calls : *does not matter* | !can change the answer!
+good for : results | fixed values, such as MAX_SIZE
 ~~~
 
 ## Solving and debugging
