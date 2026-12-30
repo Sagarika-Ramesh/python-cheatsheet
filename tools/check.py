@@ -38,7 +38,8 @@ def check_frames(lines):
         checked += 1
         if l.startswith("["):
             f = l[1:-1].split(",")[0]
-            names = ns if f == "Global" else {**last[f][0], "returns": last[f][1]} if f in last else {}
+            g = ns.get(f[12:]) if f.startswith("defaults of ") else None
+            names = ns if f == "Global" else dict(zip(g.__code__.co_varnames[:g.__code__.co_argcount][::-1], g.__defaults__[::-1])) if g else {**last[f][0], "returns": last[f][1]} if f in last else {}
             ok = bool(names)
         else:
             n, t = l.split(" : ", 1)

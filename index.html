@@ -126,6 +126,7 @@ HOW TO ADD AN ENTRY: edit the text below. No build step.
                       Two spaces then # explains a line. Goes before the first example.
   Frames diagram:     ~~~ frames: caption   names on the left, objects on the right, at the end of a call
     [Global]          starts a frame. [add_song] is the last call of that function
+    [defaults of f]   the default values the function f keeps
     name : 5          a simple value          name : @a   points to an object      returns : None
     @a = list 1 | 2   the object: list, tuple, set, dict, or  @f = function add_song(songs, title)
   Strip diagram:      ~~~ strip: caption   starts it. One row per line:
@@ -4756,9 +4757,15 @@ def add_tag(tag, tags=[]):
 add_tag("new")  # ["new"]
 add_tag("sale")  # ["new", "sale"], the first tag is still there
 ```
-~~~ frames: The second call gets the list left over from the first
+The function itself keeps the default list between calls. __defaults__ lets you look at it. You do not need it in normal code.
+```
+add_tag.__defaults__  # (["new", "sale"],), a tuple with one value for each default
+```
+~~~ frames: The second call gets the list the function kept
 [Global]
 add_tag : @f
+[defaults of add_tag]
+tags : @a
 [add_tag, second call]
 tag : "sale"
 tags : @a
