@@ -5168,6 +5168,38 @@ tags : @a
 returns : @a
 @a = list "new" | "sale"
 ~~~
+A trickier version: one call in the middle brings its own list. Work out the results before you look.
+```
+def save_link(link, links=[]):
+    links.append(link)
+    return len(links)
+save_link("news")  # 1
+save_link("maps")  # 2, the kept list again
+save_link("mail", [])  # 1, this call brought its own list
+```
+~~~ frames: Third call: links points to the list you passed, and the kept list is not touched
+[defaults of save_link]
+links : @a
+[save_link, third call]
+link : "mail"
+links : @b
+returns : 1
+@a = list "news" | "maps"
+@b = list "mail"
+~~~
+```
+save_link("chat")  # 3, back to the kept list, which already had 2
+```
+~~~ frames: Fourth call: nothing passed, so links points to the kept list again
+[defaults of save_link]
+links : @a
+[save_link, fourth call]
+link : "chat"
+links : @a
+returns : 3
+@a = list "news" | "maps" | "chat"
+~~~
+RULE: For each call, first ask: did it pass a list? If yes, use that list. If no, add to the kept one.
 RULE: Write tags=None in the def line, then if tags is None: tags = [] as the first step inside.
 Why it works: None stands for "nothing was passed", and the line with [] runs again each time, so nothing is left over.
 ```
