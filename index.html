@@ -178,6 +178,23 @@ With a comma, print() converts the number and adds the space for you.
 "ha" * 1.5  # TypeError, needs a whole number
 ```
 
+### Single, double and triple quotes
+Single and double quotes make the same string. Pick the one that does not appear in your text. Triple quotes let the text run over several lines.
+~~~ syntax
+'text'  # same as "text"
+"text"  # handy when the text has an apostrophe
+"""line one
+line two"""  # three quotes on each side, either kind
+~~~
+```
+'plum' == "plum"  # True
+"Ravi's bike"  # "Ravi's bike", no clash with the apostrophe
+memo = """Water plants
+Feed cat"""
+memo  # "Water plants\nFeed cat", the line break is kept as \n
+memo.count("\n")  # 1
+```
+
 ## String methods
 In every entry, s is the string you are working on.
 
@@ -386,6 +403,37 @@ town.strip()  # "Dallas", then thrown away
 town  # "  Dallas "
 town = town.strip()  # "Dallas"
 ```
+
+### Changing text or a number moves the name
+int, float, bool and str objects are immutable. An operation gives you a result object, and = points the name at it. The old object is not altered.
+~~~ syntax
+name = name + more  # name now points to the result
+~~~
+```
+snack = "pop"
+first = snack
+```
+~~~ 1. After first = snack: two names, one string
+snack, first => "pop"
+~~~
+```
+snack = snack + "corn"
+snack  # "popcorn"
+first  # "pop", the old object is the same as before
+```
+~~~ 2. After snack = snack + "corn": only snack moved
+snack => "popcorn"
+first => "pop"
+~~~
+Numbers work the same way.
+```
+level = 4
+start_level = level
+level += 1
+level  # 5
+start_level  # 4
+```
+Python clears an object from memory once nothing refers to it. Here "pop" stays because first still uses it.
 
 ### Jupyter can hide that mistake
 A notebook displays the value of the last line in a cell, so an unsaved result looks like it worked.
@@ -765,6 +813,37 @@ text[start:stop]  # start is included, stop is not
 "monday"[:3]  # "mon"
 ```
 
+### Count from the end with negative positions
+-1 is the last character, -2 the one before it. A slice can use them too, and the stop is still left out.
+~~~ syntax
+text[-1]  # the last character
+text[-n:]  # the last n characters
+text[:-n]  # all but the last n
+~~~
+```
+gem = "topaz"
+gem[-1]  # "z"
+gem[-1:]  # "z", from the last position to the end
+gem[-3:]  # "paz"
+gem[:-1]  # "topa", stops before the last one
+gem[::-1]  # "zapot", here -1 is the step, so it reverses
+gem  # "topaz", a slice never changes it
+```
+~~~ strip: Every character has two positions
+. from the start : 0 | 1 | 2 | 3 | 4
+gem : t | o | p | a | z
+. from the end : -5 | -4 | -3 | -2 | -1
+gem[-1:] : t | o | p | a | *z*
+gem[-3:] : t | o | *p* | *a* | *z*
+gem[:-1] : *t* | *o* | *p* | *a* | !z!
+~~~
+RULE: Look at which side of the colons -1 is on. [-1:] starts at the last one, [:-1] stops before it, [::-1] walks backwards.
+An index past the end is an error, but a slice past the end is not.
+```
+gem[9]  # IndexError
+gem[2:9]  # "paz"
+```
+
 ### Backslashes in a Windows path
 \t is a tab and \n is a newline. Double the backslash or use a raw string.
 ~~~ syntax
@@ -817,6 +896,7 @@ round(number)  # nearest whole number
 ```
 8 / 2  # 4.0, / always gives a float
 7 // 2  # 3
+7.0 // 2  # 3.0, rounded down, but a float because 7.0 is one
 -7 // 2  # -4, // rounds down, not toward 0
 int(-3.7)  # -3, int cuts toward 0
 round(2.5)  # 2, a tie goes to the even number
@@ -824,6 +904,51 @@ round(3.5)  # 4
 round(2.675, 2)  # 2.67, the float is stored slightly below 2.675
 5 / 0  # ZeroDivisionError
 ```
+
+### ! % with a negative number
+Python rounds the division down first, then % is what is left. With a positive number on the right, the answer is never negative.
+~~~ syntax
+a % b  # same as a - (a // b) * b
+~~~
+```
+-11 / 4  # -2.75
+-11 // 4  # -3, rounded down
+-3 * 4  # -12
+-11 - (-12)  # 1
+-11 % 4  # 1, the same answer in one step
+11 % -4  # -1, the sign follows the number on the right
+```
+PostgreSQL cuts toward 0 instead, so the same sum gives a different answer there. math.fmod in Python cuts toward 0 too.
+```
+import math
+math.fmod(-11, 4)  # -3.0
+```
+~~~ strip: Where -2.75 goes, and what is left
+. step : divide | round | times 4 | left over
+Python : -2.75 | -3 | -12 | *1*
+PostgreSQL : -2.75 | -2 | -8 | *-3*
+~~~
+
+### ** is power, ^ is not
+^ compares the bits of two whole numbers and keeps a 1 where they differ. This is called XOR. It gives no error, so the wrong answer is easy to miss.
+~~~ syntax
+base ** exponent  # power
+a ^ b  # XOR on the bits
+~~~
+```
+5 ** 3  # 125
+5 ^ 3  # 6, not a power
+49 ** 0.5  # 7.0, a power of one half is the square root
+-3 ** 2  # -9, the power is done before the minus
+(-3) ** 2  # 9
+```
+~~~ strip: 5 ^ 3 looks at each bit
+. worth : 4 | 2 | 1
+5 : 1 | 0 | 1
+3 : 0 | 1 | 1
+5 ^ 3 : *1* | *1* | 0 // 4 + 2 = 6
+~~~
+In PostgreSQL, ^ does mean power.
 
 ## Booleans
 

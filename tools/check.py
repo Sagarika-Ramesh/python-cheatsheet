@@ -54,7 +54,7 @@ def run(lines):
     global checked, bad
     groups = []
     for l in lines:
-        if (l.startswith(" ") or l == "}") and groups:
+        if groups and (l.startswith(" ") or l == "}" or groups[-1][0].count('"""') % 2):
             groups[-1][0] += "\n" + l
         elif not l.startswith("#"):
             src, _, want = l.partition("  # ")
