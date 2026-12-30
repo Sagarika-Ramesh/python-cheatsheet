@@ -120,6 +120,8 @@ HOW TO ADD AN ENTRY: edit the text below. No build step.
   RULE: text          a highlighted rule
   Two circles:        ~~~ venn: caption    then   left name , right name
     only left , both , only right     then per picture   code : LBR letters to fill : title
+  Syntax pattern:     ~~~ syntax   starts it, ~~~ ends it. Placeholder names, not run by the checker.
+                      Two spaces then # explains a line. Goes before the first example.
   Strip diagram:      ~~~ strip: caption   starts it. One row per line:
     label : 1 | *2* | !3! | ~4~ | _   // note     *lit*  !left out!  ~skipped~  _ gap
     . label : 0 | 1   small plain text            =   lines joining the rows above and below
@@ -3508,6 +3510,13 @@ print(json.dumps({"a": [1]}, indent=2).count(chr(10)))  # prints 4
 
 ### ! A comprehension is a loop that builds a list
 The same work, written inside brackets. It still visits every item, and it makes a new list.
+~~~ syntax
+[expression for name in items]  # keep every item
+[expression for name in items if condition]  # keep only some
+expression  # what goes in the new list
+name  # stands for one item at a time
+condition  # True keeps the item
+~~~
 ```
 weights = [4, 11, 6]
 doubled = []
@@ -3587,6 +3596,12 @@ limit = 5
 ### ! Filter with if, choose with if else
 RULE: If there is an else, the whole if else goes at the front, before for. If there is only an if, it goes at the end.
 The filter decides whether an item is in the result. The choice decides what each item becomes.
+~~~ syntax
+[name for name in items if condition]  # filter, can drop items
+[a if condition else b for name in items]  # choice, keeps every item
+a  # used when the condition is True
+b  # used when it is False
+~~~
 The simplest case, with even numbers:
 ```
 [n for n in [1, 2, 3, 4] if n % 2 == 0]  # [2, 4], filter
@@ -3624,6 +3639,13 @@ choice, m > 6 : _ | *"high"* | *"ok"*
 
 ### Dict, set and generator versions
 Change the brackets to change what you build.
+~~~ syntax
+[expression for name in items]  # list
+{expression for name in items}  # set
+{key: value for name in items}  # dict
+{key: value for k, v in old.items()}  # dict from a dict
+sum(expression for name in items)  # generator inside a call
+~~~
 ```
 words = ["hi", "yo", "hey"]
 [len(w) for w in words]  # [2, 2, 3], a list
@@ -3696,6 +3718,10 @@ sum(g)  # 0, already used up
 
 ### ! Two loops in one comprehension
 Write them in the same order as nested loops, outer first.
+~~~ syntax
+[expression for outer in items for inner in outer]  # one flat list
+[[expression for inner in outer] for outer in items]  # a list of lists
+~~~
 ```
 grid = [[1, 2], [3]]
 [x for row in grid for x in row]  # [1, 2, 3]
@@ -3725,6 +3751,11 @@ a is last : x1 | y1 | x2 | y2
 
 ### ! When a normal loop is better
 RULE: Use a comprehension to build something. Do not use one just to run an action.
+~~~ syntax
+for name in items:
+    action(name)  # do something, build nothing
+[action(name) for name in items]  # avoid, builds a list nobody uses
+~~~
 ```
 [print(n) for n in [1, 2]]  # [None, None], a useless list
 ```
@@ -3811,6 +3842,11 @@ flatten a grid : [x for row in grid for x in row] // outer loop first
 
 ### ! Calling a function: parameters and arguments
 Parameters are the names in the definition. Arguments are the values in the call. When the call runs, each parameter points to its argument.
+~~~ syntax
+def function_name(parameter1, parameter2):  # define it once
+    return value  # what the call gives back
+result = function_name(argument1, argument2)  # call it
+~~~
 ```
 def to_minutes(hours, extra):
     return hours * 60 + extra
@@ -3839,6 +3875,11 @@ to_minutes(2, 15, 30)  # TypeError, one argument too many
 
 ### ! No return means None
 A function that ends without running a return gives back None. A return with nothing after it does the same.
+~~~ syntax
+def function_name(parameter):
+    action  # no return line
+result = function_name(argument)  # result points to None
+~~~
 ```
 def shout(word):
     print(word.upper())
@@ -3870,6 +3911,13 @@ Finish with a return that covers everything else, such as return "C".
 
 ### Docstrings: say what a function is for
 A string written as the first thing in the body is a docstring. It does not change what the function does. Python keeps it, so tools and help() can show it.
+~~~ syntax
+def function_name(parameter):
+    """What it does, takes and returns."""  # the docstring
+    return value
+function_name.__doc__  # read the docstring
+help(function_name)  # show it on the screen
+~~~
 ```
 def taxi_fare(km):
     """Return the fare in dollars for a trip of km kilometres."""
@@ -3902,6 +3950,11 @@ comment : *why the code does something* // for the person editing it
 
 ### ! Never use a list as a default argument
 The default is made once, when the function is defined, so every call shares it.
+~~~ syntax
+def function_name(parameter=default):  # default is used if you pass nothing
+function_name()  # parameter is default
+function_name(argument)  # parameter is argument
+~~~
 ```
 def add_tag(tag, tags=[]):
     tags.append(tag)
@@ -4020,6 +4073,7 @@ IndentationError : spaces at the start of a line are wrong
     svg.setAttribute('aria-label',cap+'. '+ops.map(function(l){var p=l.split(' : ');return p[0]+' keeps '+(p[1].split('').map(function(k){return it['LBR'.indexOf(k)].join(', ')}).join(', '))}).join('; '));
     fig.append(el('figcaption','',cap),svg);return fig}
   function diagram(cap,lines){
+    if(cap==='syntax'){var f=el('figure');f.append(el('figcaption','','Syntax'),code(lines));return f}
     if(cap.slice(0,6)==='venn: ')return venn(cap.slice(6),lines);
     if(cap.slice(0,7)==='strip: ')return strip(cap.slice(7),lines);
     var CW=8.45,H=32,NS='http://www.w3.org/2000/svg',fig=el('figure'),svg=document.createElementNS(NS,'svg');

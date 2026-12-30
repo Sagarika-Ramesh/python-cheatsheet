@@ -8,6 +8,7 @@ entries, interview entries (`### !`), `RULE:` lines, code blocks, and pointer, s
 - Sagarika pastes notes from a Python course. Fact check them first and say what is wrong or incomplete.
 - Never reuse the pasted example. Write a different one for each case.
 - If a point is already on the page, do not add it again. Extend the existing entry or leave it.
+- Before the first example, show the syntax with placeholder names in a `~~~ syntax` block.
 - Keep it simple and to the point: the core idea, one clear example, a diagram when it helps. No side details.
 - Add important interview points the notes miss, under the section they belong to.
 - No emojis and no dashes in the writing.
