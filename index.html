@@ -5253,6 +5253,64 @@ def quiet():
 quiet()  # "done", nothing is printed
 ```
 
+### ! LEGB: which value a name gives
+The same name can exist in several places. Python goes outward from the line it is on and takes the first match. LEGB is the order: Local, Enclosing, Global, Built-in.
+~~~ syntax
+name = value  # G, outside every function
+def outer():
+    name = value  # E, in the function around
+    def inner():
+        name = value  # L, in this function
+        return name  # looks in L, then E, then G, then B
+~~~
+Version 1: mood is set in L, E and G.
+```
+mood = "calm"
+def day():
+    mood = "busy"
+    def hour():
+        mood = "sleepy"
+        return mood
+    return hour()
+day()  # "sleepy", found in L
+```
+Version 2: take away the one in hour.
+```
+def day():
+    mood = "busy"
+    def hour():
+        return mood
+    return hour()
+day()  # "busy", nothing in L, found in E
+```
+Version 3: take away the one in day as well.
+```
+def day():
+    def hour():
+        return mood
+    return hour()
+day()  # "calm", nothing in L or E, found in G
+```
+~~~ strip: The search inside hour stops at the first match
+. level : L | E | G | B
+version 1 : *"sleepy"* | ~"busy"~ | ~"calm"~ | ~not there~
+version 2 : none | *"busy"* | ~"calm"~ | ~not there~
+version 3 : none | none | *"calm"* | ~not there~
+~~~
+If no level has it, you get a NameError. If B has it, you get the tool that comes with Python, such as len or sum.
+```
+def count_letters(word):
+    return len(word)  # len is not in L, E or G, so B
+count_letters("plum")  # 4
+```
+RULE: Do not name your own things list, sum, max, str or id. G comes before B, so your name hides the tool.
+```
+sum = 4 + 6
+sum([1, 2])  # TypeError, sum is now the number 10
+del sum
+sum([1, 2])  # 3, del removed your name, so B is found again
+```
+
 ### Docstrings: say what a function is for
 A docstring is a note for whoever uses the function. Put it in quotes right under the def line. The result of a call stays the same, and help() can display the note.
 ~~~ syntax
