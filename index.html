@@ -4694,6 +4694,57 @@ room_area(4, 5, 6)  # TypeError, takes 2 positional arguments but 3 were given
 width, length : 20 | *names length* | *too many values*
 ~~~
 
+### ! A bare * makes the caller write the name
+Sometimes a plain True or 5 in a call is hard to read. Put a * on its own in the def line, and each parameter to its right must be passed as name=value. These are called keyword-only parameters.
+~~~ syntax
+def function_name(by_place, *, by_name):  # the * is a divider, not a parameter
+    return value
+function_name(value1, by_name=value2)  # the name is required
+~~~
+First, without the star. Both calls work, but the first one does not say what True means.
+```
+def delete_file(path, forever=False):
+    return path, forever
+delete_file("a.txt", True)  # ("a.txt", True), what is True?
+delete_file("a.txt", forever=True)  # ("a.txt", True), clear
+```
+Now with the star. Only the clear call works.
+```
+def delete_file(path, *, forever=False):
+    return path, forever
+delete_file("a.txt", forever=True)  # ("a.txt", True)
+delete_file("a.txt")  # ("a.txt", False), the default still works
+delete_file("a.txt", True)  # TypeError, takes 1 positional argument but 2 were given
+```
+~~~ strip: The * splits the def line in two
+def line : path | ~*~ | forever=False
+how to pass : by place or name | ~divider~ | *by name only*
+~~~
+The same happens after *args, for a different reason: *args takes all the unlabeled values, so none are left for the parameters behind it. A bare * takes none, so a spare value is an error.
+```
+def tag_all(*names, mark="#"):
+    return names, mark
+tag_all("sun", "sea", "!")  # (("sun", "sea", "!"), "#"), the last one was collected too
+tag_all("sun", "sea", mark="!")  # (("sun", "sea"), "!")
+```
+~~~ strip: Where a spare unlabeled value goes
+. def line has : *names | *
+spare value : collected in a tuple | !TypeError!
+after it : *by name only* | *by name only*
+~~~
+Without a default, a keyword-only parameter is required.
+```
+def resize(photo, *, width):
+    return photo, width
+resize("cat.png")  # TypeError, missing 1 required keyword-only argument: 'width'
+resize("cat.png", width=300)  # ("cat.png", 300)
+```
+You have met this already: sorted(items, reverse=True) needs the name.
+```
+sorted([2, 5, 1], reverse=True)  # [5, 2, 1]
+sorted([2, 5, 1], True)  # TypeError
+```
+
 ### ! Stars in a call: spread a list or dict
 In a def line, stars pack values together. In a call, they do the opposite and spread them out. One star spreads by place, two stars spread by name.
 ~~~ syntax
