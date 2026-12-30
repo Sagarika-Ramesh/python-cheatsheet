@@ -5476,6 +5476,64 @@ after del sum : *B: the tool*
 ~~~
 In a notebook, the hidden name stays after you fix the cell. Run del sum or restart the kernel. Then pick a clearer name, such as bill_total, or add an underscore, as in sum_.
 
+### ! A function is a value you can pass around
+def makes a function object and gives it a name. After that you can treat it like any other value: give it a second name, keep it in a list, or hand it to another function. The parentheses are what run it.
+~~~ syntax
+function_name  # the function itself, nothing runs
+function_name(argument)  # runs it, gives the result
+second_name = function_name  # two names, one function
+other_function(function_name)  # hand it over, no parentheses
+~~~
+Give it a second name.
+```
+def shout(text):
+    return text.upper() + "!"
+loud = shout
+loud("go")  # "GO!"
+loud is shout  # True, one function
+```
+~~~ frames: Two names, one function
+[Global]
+shout : @f
+loud : @f
+@f = function shout(text)
+~~~
+Now let a second function do the calling. say_twice does not care which style it gets.
+```
+def whisper(text):
+    return text.lower() + "..."
+def say_twice(text, style):
+    return style(text) + " " + style(text)
+say_twice("Hey", shout)  # "HEY! HEY!"
+say_twice("Hey", whisper)  # "hey... hey..."
+```
+~~~ frames: In the last call, style is one more name for whisper
+[Global]
+whisper : @f
+[say_twice]
+text : "Hey"
+style : @f
+returns : "hey... hey..."
+@f = function whisper(text)
+~~~
+RULE: Pass the name without parentheses. With them, you pass the result, not the function.
+```
+say_twice("Hey", shout("Hey"))  # TypeError, 'str' object is not callable
+```
+~~~ strip: What the other function receives
+shout : *the function* // it can call it
+shout("Hey") : !"HEY!"! // only text, already finished
+~~~
+You can store functions in a list or dict and choose one later.
+```
+styles = {"loud": shout, "soft": whisper}
+styles["soft"]("Bye")  # "bye..."
+```
+You have used this already: sorted and max take a function as key.
+```
+sorted(["fig", "kiwi", "plum tart"], key=len, reverse=True)  # ["plum tart", "kiwi", "fig"]
+```
+
 ### Docstrings: say what a function is for
 A docstring is a note for whoever uses the function. Put it in quotes right under the def line. The result of a call stays the same, and help() can display the note.
 ~~~ syntax
