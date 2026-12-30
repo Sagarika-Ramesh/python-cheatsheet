@@ -721,6 +721,39 @@ for n in range(1, 4):
 
 ## Slices and paths
 
+### Square brackets have two jobs
+On their own, they make a list. Right after a value or a name, they look inside it. So slicing text does not make a list.
+~~~ syntax
+[value1, value2]  # on its own: makes a list
+name[position]  # after a name: takes one item
+name[start:stop:step]  # after a name: takes a slice
+~~~
+```
+city = "Oslo"
+city[0]  # "O"
+city[1:3]  # "sl", a slice of text is text
+[4, 7, 9][1:3]  # [7, 9], a slice of a list is a list
+[city]  # ["Oslo"], a list holding one string
+```
+~~~ strip: What comes before the brackets decides
+["O", "s"] : *makes a list* // nothing before them
+city[0] : *looks inside* // a name before them
+~~~
+A blank start, stop and step mean from the beginning, to the end, every character. So city[::] is the whole text, and == compares two strings with the same characters.
+```
+city[::]  # "Oslo"
+city == city[::]  # True, "Oslo" == "Oslo"
+city == city[::-1]  # False, "Oslo" == "olsO"
+city == ["O", "s", "l", "o"]  # False, text never equals a list
+list(city) == ["O", "s", "l", "o"]  # True, now both are lists
+```
+~~~ strip: Compared position by position
+city : O | s | l | o
+city[::] : *O* | *s* | *l* | *o* // all match, True
+city[::-1] : !o! | !l! | !s! | !O! // no match, False
+~~~
+To test for a palindrome, compare with [::-1]. Comparing with [::] is True for every string.
+
 ### Expecting a slice to include its stop
 The stop is the first position not taken.
 ~~~ syntax
