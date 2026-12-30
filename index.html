@@ -5538,6 +5538,51 @@ You have used this already: sorted and max take a function as key.
 sorted(["fig", "kiwi", "plum tart"], key=len, reverse=True)  # ["plum tart", "kiwi", "fig"]
 ```
 
+### ! key: sort by something other than the item
+You choose what to compare by giving sorted a function. It runs that function on every item, one time each, and compares the answers. The answers are only for comparing. Your items come back unchanged.
+~~~ syntax
+def rule(item):
+    return what_to_compare
+sorted(items, key=rule)  # small answers first, no parentheses after rule
+sorted(items, key=rule, reverse=True)  # large answers first
+~~~
+Start with a function Python already has.
+```
+temps = [-9, 4, -2, 7]
+sorted(temps)  # [-9, -2, 4, 7]
+sorted(temps, key=abs)  # [-2, 4, 7, -9], by distance from 0
+```
+~~~ strip: sorted compares the bottom row, then moves the top row
+items : -9 | 4 | -2 | 7
+abs gives : *9* | *4* | *2* | *7*
+~~~
+~~~ strip: After sorting
+result : -2 | 4 | 7 | -9
+abs gave : *2* | *4* | *7* | *9*
+~~~
+Write your own function to sort rows by one field.
+```
+orders = [("pen", 12), ("lamp", 3), ("desk", 8)]
+def stock(order):
+    return order[1]
+sorted(orders, key=stock)  # [("lamp", 3), ("desk", 8), ("pen", 12)], whole rows come back
+sorted(orders)  # [("desk", 8), ("lamp", 3), ("pen", 12)], without key, by the first field
+```
+When two items get the same answer, they keep the order they had before.
+```
+def tens(n):
+    return n // 10
+sorted([25, 11, 21, 18], key=tens)  # [11, 18, 25, 21], 25 stays ahead of 21
+```
+RULE: key gets the function, not a call. key=stock is right, key=stock() is an error.
+```
+sorted(orders, key=stock())  # TypeError, stock was called with no order
+```
+min, max and list.sort take key in the same way.
+```
+max(orders, key=stock)  # ("pen", 12), the row, not the number 12
+```
+
 ### Docstrings: say what a function is for
 A docstring is a note for whoever uses the function. Put it in quotes right under the def line. The result of a call stays the same, and help() can display the note.
 ~~~ syntax
