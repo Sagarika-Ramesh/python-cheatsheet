@@ -5578,9 +5578,36 @@ RULE: key gets the function, not a call. key=stock is right, key=stock() is an e
 ```
 sorted(orders, key=stock())  # TypeError, stock was called with no order
 ```
-min, max and list.sort take key in the same way.
+A method can be the key too. Write the type in front of it, because there is no single string to put there.
 ```
-max(orders, key=stock)  # ("pen", 12), the row, not the number 12
+"Uma".lower()  # "uma", the usual way
+str.lower("Uma")  # "uma", the same method, with the string passed in
+sorted(["ben", "Uma", "Ada"], key=str.lower)  # ["Ada", "ben", "Uma"]
+sorted(["ben", "Uma", "Ada"], key=lower)  # NameError, lower is not a name by itself
+sorted([3, "Uma"], key=str.lower)  # TypeError, str.lower only takes text
+```
+For a list of dicts, return the field you care about.
+```
+hotels = [{"name": "Reef", "rate": 90}, {"name": "Pine", "rate": 60}, {"name": "Dune", "rate": 75}]
+def rate(hotel):
+    return hotel["rate"]
+[h["name"] for h in sorted(hotels, key=rate)]  # ["Pine", "Dune", "Reef"], cheapest first
+```
+To get only the best row, use min or max with the same key. You do not need to sort.
+```
+min(hotels, key=rate)  # {"name": "Pine", "rate": 60}, the whole dict
+max(hotels, key=rate)["name"]  # "Reef"
+max([], key=rate)  # ValueError, no rows
+```
+~~~ strip: The same key, three jobs
+. call : gives you
+sorted(hotels, key=rate) : a new list, all rows
+min or max(hotels, key=rate) : one row
+hotels.sort(key=rate) : None // the list itself is now in order
+~~~
+```
+hotels.sort(key=rate, reverse=True)  # None
+hotels[0]["name"]  # "Reef", the list itself changed
 ```
 
 ### Docstrings: say what a function is for
