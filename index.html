@@ -5069,7 +5069,7 @@ To use a local value outside, return it and save it under a name.
 poster = make_sign("tulips")
 poster  # "Bloom: tulips"
 ```
-Each call gets a new box, so nothing is remembered from the last one.
+That box is called a frame. Each call gets a new one, so nothing is remembered from the last call.
 ```
 def add_step():
     steps = 0
@@ -5083,6 +5083,70 @@ if, for and while do not make a new scope, so names made in them stay.
 for day in ["Mon", "Tue"]:
     note = day
 note  # "Tue", still here after the loop
+```
+
+### ! UnboundLocalError: used before it has a value
+One = is enough to make a name local for the entire function, even on lines above it. If a line above needs the value, there is none yet, and the global is not used instead.
+~~~ syntax
+name = value1  # global
+
+def function_name():
+    name  # UnboundLocalError, because of the next line
+    name = value2  # makes name local in the whole function
+~~~
+Start with the harmless case. The function has its own coins, and the global one is not touched.
+```
+coins = 5
+def empty_purse():
+    coins = 0
+    return coins
+empty_purse()  # 0
+coins  # 5, a different name with the same spelling
+```
+~~~ frames: Two names called coins, in two boxes
+[Global]
+coins : 5
+[empty_purse]
+coins : 0
+returns : 0
+~~~
+Now read first and assign later.
+```
+def peek():
+    return coins
+peek()  # 5, no assignment, so this is the global
+def spend():
+    before = coins
+    coins = before - 2
+    return coins
+spend()  # UnboundLocalError, on the line before = coins
+```
+~~~ strip: Python looks for = first, then runs the lines
+1 at def : finds coins = ... // coins is local everywhere in spend
+2 line 1 : before = coins // reads the local coins
+3 result : !no value yet! // the global 5 is ignored
+~~~
++= has the same problem, because it reads the name and then assigns it.
+```
+def earn():
+    coins += 1
+    return coins
+earn()  # UnboundLocalError
+```
+RULE: Pass the value in and return the new one. Then the function does not depend on a global at all.
+```
+def earn(coins):
+    return coins + 1
+coins = earn(coins)
+coins  # 6
+```
+Changing a list is not an assignment, so a function can append to a global list without this error.
+```
+coupons = ["tea"]
+def add_coupon(name):
+    coupons.append(name)
+add_coupon("cake")
+coupons  # ["tea", "cake"]
 ```
 
 ### Docstrings: say what a function is for
