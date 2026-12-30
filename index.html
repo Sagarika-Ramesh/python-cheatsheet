@@ -4793,6 +4793,18 @@ One star works on anything you can loop over, so it is handy with print.
 print(*["red", "blue"])  # prints red blue
 print(*"sun")  # prints s u n
 ```
+If the def line has a star and your values are already in a list, the call needs a star too. Otherwise the whole list counts as one value.
+```
+def count_votes(*votes):
+    return len(votes)
+ballots = ["yes", "no", "yes"]
+count_votes(ballots)  # 1, wrong, and no error
+count_votes(*ballots)  # 3
+```
+~~~ strip: What votes holds in each call
+count_votes(ballots) : !["yes", "no", "yes"]! // one item, which is a list
+count_votes(*ballots) : "yes" | "no" | "yes" // three items
+~~~
 
 ### ! Pass every argument on to another function
 Pack with stars in the def line, then spread with stars in the call. The outer function does not need to know what the inner one takes. Decorators are built this way.
@@ -4846,6 +4858,18 @@ multiple values : filled by place, then again by name | *drop one of the two*
 takes 2 but 3 : too many unlabeled values | *remove or name one*
 unexpected keyword : no parameter has that name | *check the spelling*
 ~~~
+Two order mistakes are a SyntaxError instead. Python finds them while reading the file, before anything runs.
+```
+park(hours=2, "KA05")  # SyntaxError, positional argument follows keyword argument
+def park(hours=1, plate):  # SyntaxError, parameter without a default follows parameter with a default
+    return plate, hours
+```
+The second rule stops at the star. Behind it, parameters are matched by name, so their order is free.
+```
+def park(plate, *, covered=False, hours):
+    return plate, hours, covered
+park("KA05", hours=2)  # ("KA05", 2, False)
+```
 
 ### ! def must run before the call
 Python reads a file from top to bottom. Until it gets to the def, the function's name is unknown.
