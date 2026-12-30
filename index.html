@@ -4694,6 +4694,55 @@ room_area(4, 5, 6)  # TypeError, takes 2 positional arguments but 3 were given
 width, length : 20 | *names length* | *too many values*
 ~~~
 
+### ! Stars in a call: spread a list or dict
+In a def line, stars pack values together. In a call, they do the opposite and spread them out. One star spreads by place, two stars spread by name.
+~~~ syntax
+function_name(*items)  # same as function_name(items[0], items[1], ...)
+function_name(**settings)  # same as function_name(key1=value1, key2=value2, ...)
+~~~
+```
+def book_table(guest, seats, outside=False):
+    return guest, seats, outside
+booking = ["Nora", 4]
+book_table(booking)  # TypeError, the whole list went to guest, seats is missing
+book_table(*booking)  # ("Nora", 4, False), same as book_table("Nora", 4)
+```
+~~~ strip: One star matches by position
+booking : "Nora" | 4 | _
+=
+parameter : guest | seats | outside
+gets : *"Nora"* | *4* | False // outside keeps its default
+~~~
+With a dict, each key must be the name of a parameter. The order of the keys does not matter.
+```
+form = {"seats": 2, "guest": "Ali"}
+book_table(**form)  # ("Ali", 2, False), same as book_table(seats=2, guest="Ali")
+```
+~~~ strip: Two stars match by name
+. key : "seats" | "guest"
+form : 2 | "Ali"
+goes to : *seats* | *guest*
+~~~
+The wrong number of items is a TypeError. So is a key that matches no parameter, unless the function has **kwargs to collect it.
+```
+book_table(**{"guest": "Ali", "chairs": 2})  # TypeError, no parameter is called chairs
+book_table(*["Nora", 4, True, "window"])  # TypeError, four values for three parameters
+```
+You can mix stars with ordinary arguments.
+```
+extra = {"outside": True}
+book_table("Nora", *[4], **extra)  # ("Nora", 4, True)
+```
+RULE: One star on a dict spreads only its keys. Use two stars to pass the values.
+```
+book_table(*form)  # ("seats", "guest", False), the keys went in as values
+```
+One star works on anything you can loop over, so it is handy with print.
+```
+print(*["red", "blue"])  # prints red blue
+print(*"sun")  # prints s u n
+```
+
 ### ! def must run before the call
 Python reads a file from top to bottom. Until it gets to the def, the function's name is unknown.
 ~~~ syntax
