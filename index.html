@@ -5650,8 +5650,8 @@ needs a loop or several steps : *def*
 a function that already exists : *just its name* // key=len, not key=lambda w: len(w)
 ~~~
 
-### ! Sort by two fields with a tuple key
-Let the key give back a tuple, most important field first. The second field is used only when the first one is a tie.
+### ! lambda with a tuple: sort by two fields
+A lambda gives back one value, but that value can be a tuple. Put the most important field first. The second field is used only when the first one is a tie.
 ~~~ syntax
 key=lambda row: (row[first], row[second])  # both small to large
 key=lambda row: (row[first], -row[number])  # second one large to small
