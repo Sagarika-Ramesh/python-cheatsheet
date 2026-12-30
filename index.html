@@ -3873,6 +3873,64 @@ to_minutes(2)  # TypeError, no argument for extra
 to_minutes(2, 15, 30)  # TypeError, one argument too many
 ```
 
+### ! def must run before the call
+def is a statement that runs like any other line. The function's name exists only after Python reaches it.
+~~~ syntax
+def function_name(parameter):  # first, this creates the name
+    return value
+function_name(argument)  # then, the call can find it
+~~~
+```
+add_tax(100)  # NameError, def has not run yet
+def add_tax(price):
+    return price + price // 10
+add_tax(100)  # 110
+```
+The body is not run at def. It runs at the call, so a function can use another one written below it.
+```
+def order_total(price):
+    return price + delivery(price)
+def delivery(price):
+    return 0 if price > 50 else 5
+order_total(20)  # 25, both names exist by the time of this call
+```
+~~~ strip: What happens, in order
+1 def order_total : name created // the body waits
+2 def delivery : name created // the body waits
+3 order_total(20) : *body runs* // it finds delivery
+~~~
+
+### Naming a function
+Same rules as variable names: lowercase words joined by underscores. A function does something, so start with a verb, or ask a question if it returns True or False.
+~~~ syntax
+def verb_noun(parameter):  # does something
+def is_something(parameter):  # answers True or False
+def has_something(parameter):  # answers True or False
+~~~
+```
+def count_vowels(word):
+    return sum(ch in "aeiou" for ch in word)
+def has_digit(text):
+    return any(ch.isdigit() for ch in text)
+count_vowels("banana")  # 3
+has_digit("room 7")  # True
+```
+RULE: Do not name a function after a built in such as sum, max or list. Yours hides the built in for the rest of the file.
+```
+def sorted(items):
+    return items
+sorted([3, 1, 2])  # [3, 1, 2], your version ran, nothing is sorted
+del sorted
+sorted([3, 1, 2])  # [1, 2, 3], the built in is back
+```
+~~~ strip: Pick a name that says what it does
+send_invoice : *good* // a verb and a noun
+is_paid : *good* // a question
+SendInvoice : !avoid! // this style is for classes
+data : !avoid! // does not say what it does
+list : !avoid! // hides the built in
+~~~
+
 ### ! No return means None
 A function that ends without running a return gives back None. A return with nothing after it does the same.
 ~~~ syntax
