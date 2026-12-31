@@ -5819,6 +5819,66 @@ left floor : *a parameter* // each lambda has its own
 right floor : the loop name // read once, right now
 ~~~
 
+### ! Decorator: what the @ line above a def does
+A decorator adds something to a function without editing its body. It receives your function, wraps it in a new one, and the name then leads to the new one.
+~~~ syntax
+@decorator
+def function_name():
+    return value
+function_name = decorator(function_name)  # the @ line saves you from writing this
+~~~
+First the long way, without @.
+```
+def polite(func):
+    def wrapper(thing):
+        return "Please " + func(thing)
+    return wrapper
+def ask(thing):
+    return f"pass the {thing}"
+ask("salt")  # "pass the salt"
+ask = polite(ask)
+ask("salt")  # "Please pass the salt"
+```
+~~~ frames: ask now leads to wrapper, and wrapper keeps the old function as func
+[Global]
+ask : @w
+[polite]
+func : @f
+wrapper : @w
+returns : @w
+@f = function ask(thing)
+@w = function wrapper(thing)
+~~~
+With @ you get the same result in one line.
+```
+@polite
+def order(thing):
+    return f"bring {thing}"
+order("soup")  # "Please bring soup"
+```
+~~~ strip: What happens in order("soup")
+1 the name order : leads to wrapper
+2 wrapper runs : calls func("soup")
+3 the old order : gives "bring soup"
+4 wrapper adds : *"Please bring soup"*
+~~~
+A real decorator should fit any function, so its wrapper takes *args and **kwargs. @wraps keeps the original name, which helps when you read error messages.
+```
+order.__name__  # "wrapper", the original name is hidden
+from functools import wraps
+def polite(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        return "Please " + func(*args, **kwargs)
+    return wrapper
+@polite
+def carry(what, where="home"):
+    return f"take {what} {where}"
+carry("it", where="upstairs")  # "Please take it upstairs"
+carry.__name__  # "carry"
+```
+RULE: The decorator runs once, at the def. The wrapper runs at every call.
+
 ### Docstrings: say what a function is for
 A docstring is a note for whoever uses the function. Put it in quotes right under the def line. The result of a call stays the same, and help() can display the note.
 ~~~ syntax
