@@ -5733,6 +5733,80 @@ list(map(lambda b: b * 2, boards))  # [60, 122, 182]
 [to_inches(b) for b in boards if is_long(b)]  # [24, 36], both jobs in one line
 ```
 
+### ! Closure: a function that keeps a value
+Return the inner function instead of calling it. It takes along the outer names it uses, even though the outer call is over. An inner function with such saved names is a closure.
+~~~ syntax
+def make(setting):
+    def inner(value):
+        return result  # uses setting and value
+    return inner  # no parentheses: hand back the function
+my_function = make(setting)  # setting is saved
+my_function(value)  # only value is needed now
+~~~
+```
+def make_discount(percent):
+    def cut(price):
+        return price - price * percent // 100
+    return cut
+student = make_discount(10)
+student(200)  # 180, it still knows 10
+```
+~~~ frames: 1. make_discount(10) hands back a function, and student points to it
+[Global]
+student : @f
+[make_discount, first call]
+percent : 10
+cut : @f
+returns : @f
+[cut]
+percent : 10
+price : 200
+returns : 180
+@f = function cut(price)
+~~~
+Call the maker again and you get a second function with its own saved value.
+```
+staff = make_discount(30)
+staff(200)  # 140
+student(200)  # 180, not changed by the second call
+staff is student  # False, two functions
+```
+~~~ frames: 2. Two functions made by the same def, one keeps 10 and one keeps 30
+[Global]
+student : @f
+staff : @g
+[make_discount, second call]
+percent : 30
+cut : @g
+returns : @g
+@f = function cut(price)
+@g = function cut(price)
+~~~
+RULE: Return cut, not cut(). With parentheses you would call it right away, and it has no price yet.
+To change a saved value, use nonlocal. The function then remembers between calls, with no global.
+```
+def make_queue():
+    number = 0
+    def next_ticket():
+        nonlocal number
+        number += 1
+        return number
+    return next_ticket
+bakery = make_queue()
+bakery()  # 1
+bakery()  # 2
+bank = make_queue()
+bank()  # 1, its own number
+bakery()  # 3
+```
+A closure saves the name, not a copy of its value. In a loop, all the functions share one name and see its last value.
+```
+buttons = [lambda: n for n in [1, 2, 3]]
+[press() for press in buttons]  # [3, 3, 3]
+buttons = [lambda n=n: n for n in [1, 2, 3]]
+[press() for press in buttons]  # [1, 2, 3], a default is saved when each function is made
+```
+
 ### Docstrings: say what a function is for
 A docstring is a note for whoever uses the function. Put it in quotes right under the def line. The result of a call stays the same, and help() can display the note.
 ~~~ syntax
