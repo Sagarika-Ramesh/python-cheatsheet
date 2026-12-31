@@ -5820,64 +5820,78 @@ right floor : the loop name // read once, right now
 ~~~
 
 ### ! Decorator: what the @ line above a def does
-A decorator adds something to a function without editing its body. It receives your function, wraps it in a new one, and the name then leads to the new one.
+A decorator adds something to a function without changing its code. Think of gift wrap: the gift stays the same, and the wrap goes around it.
 ~~~ syntax
-@decorator
+@decorator  # put this one line above a def
 def function_name():
     return value
-function_name = decorator(function_name)  # the @ line saves you from writing this
 ~~~
-First the long way, without @.
+Step 1. Here is a plain function.
 ```
-def polite(func):
-    def wrapper(thing):
-        return "Please " + func(thing)
+def order():
+    return "one tea"
+order()  # "one tea"
+```
+Step 2. We want ", thanks" at the end, without touching order. So we write a new function that calls the old one and adds to it.
+```
+def add_thanks(func):
+    def wrapper():
+        return func() + ", thanks"
     return wrapper
-def ask(thing):
-    return f"pass the {thing}"
-ask("salt")  # "pass the salt"
-ask = polite(ask)
-ask("salt")  # "Please pass the salt"
 ```
-~~~ frames: ask now leads to wrapper, and wrapper keeps the old function as func
+~~~ strip: The three parts of add_thanks
+func : the old function // it comes in
+wrapper : calls func, then adds ", thanks"
+return wrapper : *the new function* // it goes out
+~~~
+Step 3. Pass order through it, and keep the new function under the same name.
+```
+order = add_thanks(order)
+order()  # "one tea, thanks"
+```
+~~~ frames: order now points to wrapper, and func still points to the old order
 [Global]
-ask : @w
-[polite]
+order : @w
+[add_thanks]
 func : @f
 wrapper : @w
 returns : @w
-@f = function ask(thing)
-@w = function wrapper(thing)
+@f = function order()
+@w = function wrapper()
 ~~~
-With @ you get the same result in one line.
+Step 4. The @ line does step 3 for you.
 ```
-@polite
-def order(thing):
-    return f"bring {thing}"
-order("soup")  # "Please bring soup"
+@add_thanks
+def ask():
+    return "the bill"
+ask()  # "the bill, thanks"
 ```
-~~~ strip: What happens in order("soup")
-1 the name order : leads to wrapper
-2 wrapper runs : calls func("soup")
-3 the old order : gives "bring soup"
-4 wrapper adds : *"Please bring soup"*
-~~~
-A real decorator should fit any function, so its wrapper takes *args and **kwargs. @wraps keeps the original name, which helps when you read error messages.
+RULE: @add_thanks above def ask means ask = add_thanks(ask).
+That is the whole idea. When the function takes arguments, wrapper must accept them and pass them on. *args and **kwargs do this for any function.
 ```
-order.__name__  # "wrapper", the original name is hidden
+def add_thanks(func):
+    def wrapper(*args, **kwargs):
+        return func(*args, **kwargs) + ", thanks"
+    return wrapper
+@add_thanks
+def buy(item, count):
+    return f"{count} {item}"
+buy("stamps", 3)  # "3 stamps, thanks"
+```
+One more thing for interviews: the function's name is now wrapper. Put @wraps(func) above def wrapper to keep the old name.
+```
+buy.__name__  # "wrapper"
 from functools import wraps
-def polite(func):
+def add_thanks(func):
     @wraps(func)
     def wrapper(*args, **kwargs):
-        return "Please " + func(*args, **kwargs)
+        return func(*args, **kwargs) + ", thanks"
     return wrapper
-@polite
-def carry(what, where="home"):
-    return f"take {what} {where}"
-carry("it", where="upstairs")  # "Please take it upstairs"
-carry.__name__  # "carry"
+@add_thanks
+def buy(item, count):
+    return f"{count} {item}"
+buy.__name__  # "buy"
 ```
-RULE: The decorator runs once, at the def. The wrapper runs at every call.
 
 ### Docstrings: say what a function is for
 A docstring is a note for whoever uses the function. Put it in quotes right under the def line. The result of a call stays the same, and help() can display the note.
