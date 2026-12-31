@@ -5799,13 +5799,25 @@ bank = make_queue()
 bank()  # 1, its own number
 bakery()  # 3
 ```
-A closure saves the name, not a copy of its value. In a loop, all the functions share one name and see its last value.
+The value is looked up at the call, not when the function is made. With make_discount you cannot tell, since percent stays the same afterwards. A loop name does change.
 ```
-buttons = [lambda: n for n in [1, 2, 3]]
-[press() for press in buttons]  # [3, 3, 3]
-buttons = [lambda n=n: n for n in [1, 2, 3]]
-[press() for press in buttons]  # [1, 2, 3], a default is saved when each function is made
+buttons = [lambda: floor for floor in [1, 2, 3]]
+[press() for press in buttons]  # [3, 3, 3], not [1, 2, 3]
 ```
+~~~ strip: All three read one floor, after the loop has ended
+. button : first | second | third
+floor when made : ~1~ | ~2~ | ~3~
+floor when called : !3! | !3! | !3!
+~~~
+To keep the value of that moment, save it as a default. Python fills in a default while it makes the function.
+```
+buttons = [lambda floor=floor: floor for floor in [1, 2, 3]]
+[press() for press in buttons]  # [1, 2, 3]
+```
+~~~ strip: floor=floor has two different names in it
+left floor : *a parameter* // each lambda has its own
+right floor : the loop name // read once, right now
+~~~
 
 ### Docstrings: say what a function is for
 A docstring is a note for whoever uses the function. Put it in quotes right under the def line. The result of a call stays the same, and help() can display the note.
